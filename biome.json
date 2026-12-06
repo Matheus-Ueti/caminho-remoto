@@ -7,7 +7,6 @@
       "!**/node_modules",
       "!**/.next",
       "!docs",
-      "!ferramentas",
       "!public",
       "!**/*.md",
       "!next-env.d.ts"

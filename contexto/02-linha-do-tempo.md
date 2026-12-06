@@ -1,0 +1,69 @@
+# Linha do tempo (05/12/2026)
+
+## 1. Leitura do handoff
+
+Foi lido todo o material de `D:\Downloads\caminho-remoto-handoff`:
+
+- `CLAUDE.md`: regras do projeto.
+- `docs/contexto-funcional.md`, `docs/plano-proposto.md` e `docs/decisoes-em-aberto.md`.
+- `docs/design/guia-visual.md` e `docs/design/telas.md`.
+- As 12 telas em `docs/design/telas-fonte/*.dc.html`, com o CSS, os textos e os estados de cada uma.
+- A imagem de referência e as imagens prontas de `public/assets/`.
+
+Também foram consultados, só para leitura:
+
+- O front antigo (`ProjetoClaudio\caminho-remoto`), de onde vieram os textos completos dos cursos e a lógica dos afiliados.
+- A API (`ProjetoClaudio\caminho-remoto-api`), para conferir CORS, rotas, o `/auth/eu` e o realm do Keycloak.
+
+## 2. Perguntas ao dono
+
+O handoff pedia aprovação do plano antes de criar a estrutura. Foram feitas quatro perguntas de uma vez:
+
+| Pergunta | Resposta |
+| --- | --- |
+| Estilo | CSS Modules |
+| Lint | Biome |
+| Tema do Keycloak | FreeMarker + CSS |
+| As cinco perguntas do plano | Seguir o que o design mostra, marcando cada ponto com `// DECISÃO EM ABERTO:` |
+
+No meio do trabalho, o dono pediu: "Lembre se sempre de manter uma arquitetura de pastas completamente organizada".
+
+## 3. Construção
+
+1. A pasta foi criada e o handoff copiado para dentro dela (`CLAUDE.md`, `docs/`, `ferramentas/`, `public/assets/`).
+2. As dependências aprovadas foram instaladas: `next`, `react`, `react-dom`, `typescript`, os tipos e o `@biomejs/biome`.
+3. Configuração: `tsconfig.json` estrito (incluindo `noUncheckedIndexedAccess`), `next.config.ts`, `biome.json`, `.gitignore` e `.env.example`.
+4. Base do código: CSS global (cores, papéis, animações), tipos por assunto, configuração, utilitários, dados de exemplo e memória do servidor.
+5. Serviços: vagas e login (API de verdade), filtros de vagas, cursos, vídeos, aluno, perfil, currículo, pontos, afiliados e compras.
+6. Ações de servidor dos formulários (afiliados e compra).
+7. Componentes: peças gerais (`ui/`), estrutura (cabeçalho, rodapé, colagem, bordas), sessão, área do aluno e um grupo por assunto.
+8. Rotas: grupo público `(site)`, grupo `(area-do-aluno)` e os redirecionamentos.
+9. Tema de login do Keycloak em `tema-keycloak/`.
+10. Documentação: `README.md`, `CLAUDE.md` e `docs/` atualizados.
+
+## 4. Testes e correções
+
+Os testes foram feitos com uma API falsa na porta 8080 (vagas de exemplo e login simulado) e o build de produção na porta 3000. Como a janela do navegador não aceitava redimensionar, o celular foi simulado com iframes de 390 e 360 px.
+
+Problemas encontrados e corrigidos:
+
+| Problema | Correção |
+| --- | --- |
+| Opção `recommended` do Biome obsoleta e padrões de pasta antigos | `biome migrate` (virou `preset`) e padrões `!pasta` |
+| Biome pedia o elemento `<search>` em vez de `role="search"` | O formulário de busca agora fica dentro de `<search>` |
+| Página inexistente respondia 200 em vez de 404 | Um `loading.tsx` em todo o grupo fazia a resposta sair em partes antes do `notFound()`. Agora ele existe só em `/vagas/[id]` |
+| Data da comissão aparecia no dia seguinte (venda gravada em UTC) | Datas formatadas no horário de Brasília; datas sem hora lidas ao meio-dia em UTC |
+| Nome do site quebrando linha no cabeçalho do celular | Fonte de 19 px até 420 px e menos espaço em "Entrar" |
+| "Olá, Ana" quebrando linha no celular logado | Saudação sem quebra de linha |
+| Campo com erro perdia a borda vermelha ao receber o foco | Borda vermelha mantida com o foco |
+| Coluna de filtros: "PJ" quebra de linha | Mantido, porque o CSS do design faz o mesmo na largura de 260 px |
+
+## 5. GitHub
+
+O dono criou o repositório vazio `Matheus-Ueti/caminho-remoto` e pediu o push. Antes, foi conferido com `git ls-remote` que ele estava vazio. O mesmo endereço era o do front antigo, e a pasta do front antigo ainda aponta para ele.
+
+O primeiro commit (`55d4e9c`) levou 285 arquivos. O segundo (`6f93f88`) trouxe a correção da saudação no celular. O `echo "# caminho-remoto" >> README.md` sugerido pelo GitHub não foi rodado, porque o projeto já tinha um README completo.
+
+## 6. Rodar para ver e esta pasta
+
+O dono pediu para ver o site rodando. Foram subidos o build de produção e a API falsa, agora com login simulado: "Entrar" grava um cookie de sessão e volta para `/aluno`, "Sair" apaga o cookie. A API falsa foi trazida para `ferramentas/api-falsa/`, para continuar existindo. Depois veio o pedido desta pasta de contexto.

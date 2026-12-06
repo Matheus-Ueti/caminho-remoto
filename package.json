@@ -12,7 +12,8 @@
     "start": "next start --port 3000",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "api-falsa": "node ferramentas/api-falsa/servidor.ts"
   },
   "dependencies": {
     "next": "^16.5.0",

@@ -6,7 +6,7 @@ Feito com **Next.js 16 (App Router), React 19 e TypeScript estrito**, estilo em 
 
 ## Como rodar
 
-Precisa de Node 20.9 ou mais novo.
+Precisa de Node 20.9 ou mais novo. Rode os comandos na raiz do projeto (onde está o `package.json`).
 
 ```bash
 npm install
@@ -15,7 +15,11 @@ npm run dev
 
 O site abre em http://localhost:3000. A porta precisa ser a 3000: é a única que a API aceita.
 
+> **PowerShell:** se aparecer "npm.ps1 não pode ser carregado porque a execução de scripts foi desabilitada", use `npm.cmd` no lugar de `npm` (ex.: `npm.cmd run dev`), ou rode no Prompt de Comando ou no Git Bash.
+
 Para as vagas e o login funcionarem, suba antes a API (porta 8080) e o Keycloak (porta 8180), como explica o README da API. Sem a API, o site abre do mesmo jeito e mostra o aviso de que as vagas não carregaram.
+
+**Para só ver o site, sem a API:** rode `npm run api-falsa` num terminal e `npm run dev` em outro. A API falsa responde na porta 8080 com as vagas de exemplo do design e um login simulado (detalhes em `ferramentas/README.md`).
 
 Os endereços padrão estão em `.env.example`. Só crie um `.env.local` se a API ou o front rodarem em outro lugar.
 
@@ -27,13 +31,15 @@ Os endereços padrão estão em `.env.example`. Só crie um `.env.local` se a AP
 | `npm run typecheck` | Confere os tipos do TypeScript |
 | `npm run lint` | Confere o código e a formatação (Biome) |
 | `npm run format` | Corrige a formatação e a ordem dos imports |
+| `npm run api-falsa` | API falsa na porta 8080, para ver o site sem a API Java |
 
 ## Organização das pastas
 
 ```
 caminho-remoto/
-├── docs/                      contexto, plano, decisões em aberto e o design (fonte da verdade)
-├── ferramentas/               script que gera as imagens de public/assets
+├── contexto/                  tudo o que foi feito na criação do projeto: decisões, arquitetura, testes
+├── docs/                      handoff: contexto funcional, plano, decisões em aberto e o design
+├── ferramentas/               API falsa para ver o site sem a API e o script das imagens
 ├── public/assets/             imagens prontas do design (papéis, fitas, selos, colagem)
 ├── tema-keycloak/             tema das telas de login, em FreeMarker + CSS
 └── src/
@@ -91,6 +97,7 @@ Botões de funções desenhadas que ainda não existem (enviar foto, baixar PDF 
 
 ## Documentação
 
+- `contexto/`: o que foi feito, as decisões, a arquitetura, as telas, como testar e as pendências. Comece por `contexto/README.md`.
 - `CLAUDE.md`: regras do projeto (código, integração, conteúdo e acessibilidade).
 - `docs/contexto-funcional.md`: o que o front faz e como conversa com a API.
 - `docs/decisoes-em-aberto.md`: o que já foi decidido e o que ainda depende do dono.

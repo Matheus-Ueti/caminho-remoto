@@ -1,0 +1,128 @@
+# Arquitetura
+
+## Pastas
+
+```
+caminho-remoto/
+├── CLAUDE.md                  regras do projeto
+├── README.md                  como rodar e onde cada coisa vai
+├── contexto/                  esta pasta: tudo o que foi feito
+├── docs/                      handoff: contexto funcional, plano, decisões e design
+├── ferramentas/
+│   ├── api-falsa/servidor.ts  API falsa para ver o site sem a API Java
+│   └── gerar_assets.py        recria as imagens de public/assets
+├── public/assets/             imagens prontas do design (WebP 2x)
+├── tema-keycloak/             tema das telas de login (FreeMarker + CSS)
+└── src/
+    ├── app/                   rotas (App Router)
+    │   ├── layout.tsx         html, fontes, "Pular para o conteúdo" e o provedor da sessão
+    │   ├── not-found.tsx      404 no estilo do Aviso
+    │   ├── error.tsx          erro no estilo do Aviso
+    │   ├── icon.svg           ícone da aba
+    │   ├── (site)/            públicas: cabeçalho + <main> + rodapé
+    │   ├── (area-do-aluno)/   precisam de login: cabeçalho + proteção + rodapé
+    │   ├── entrar/route.ts    redireciona para o login do Keycloak
+    │   ├── cadastro/route.ts  redireciona para o cadastro do Keycloak
+    │   └── s/[codigo]/route.ts link curto de afiliado
+    ├── componentes/
+    │   ├── ui/                Botao, Etiqueta, Carimbo, Fita, Selo, Icone, Campo, Titulos,
+    │   │                      CartaoDeEstado, AvisoDeExemplo, BotaoCopiar, BotaoEmBreve...
+    │   ├── estrutura/         Cabecalho, Rodape, ColagemDoTopo, BordaRasgada, MarcaDoSite, TelaDeAviso
+    │   ├── sessao/            ProvedorDaSessao (useSessao)
+    │   ├── area-do-aluno/     ProtecaoDaAreaDoAluno, AreaComMenuLateral, MenuLateralDoAluno,
+    │   │                      useCarregamento, ComDados, AvisoDaAreaDoAluno
+    │   ├── inicio/            seções da página inicial
+    │   ├── vagas/             busca, filtros, folha de caderno, paginação, detalhe da vaga
+    │   ├── cursos/            cartão e detalhe do curso, cor do papel por área
+    │   ├── videos/            cartão de Short com player sob demanda
+    │   ├── compra/            formulário da compra de demonstração
+    │   ├── aluno/ perfil/ curriculo/ pontos/ certificado/   telas da área do aluno
+    │   └── afiliado/          painel, formulários, link gerado, peças do programa
+    ├── servicos/              a única porta para os dados
+    ├── acoes/                 ações de servidor ('use server') dos formulários
+    ├── dados-mock/            dados de exemplo e memória do servidor
+    ├── configuracao/          site, api, afiliados, compras, estados
+    ├── tipos/                 um arquivo por assunto
+    ├── utilitarios/           formatação, texto, listas, validação
+    └── estilos/globais.css    cores, base, papéis rasgados, animações, impressão, movimento reduzido
+```
+
+## Camadas
+
+```
+rota (src/app)  →  componente (src/componentes)  →  serviço (src/servicos)  →  API ou dados-mock
+                                  ↑
+                     ação de servidor (src/acoes)  →  serviço
+```
+
+- **Rotas** montam a página e leem parâmetros e o endereço. Não buscam dados direto.
+- **Serviços** são a única porta para os dados. As telas chamam `buscarVagas()`, `buscarCursoPorSlug()`, `buscarResumoDoAluno()`... Quando a API tiver um dado que hoje é exemplo, só o serviço muda.
+- **Ações de servidor** conferem o formulário (`utilitarios/validacao.ts`) e chamam o serviço. Devolvem erros por campo, ou redirecionam.
+- **`dados-mock/`** é lido só pelos serviços. Tudo ali tem `// MOCK:`.
+
+## Fluxos
+
+### Login
+
+1. "Entrar" é um link para `{API}/oauth2/authorization/keycloak` ("Criar conta" acrescenta `?cadastro=true`).
+2. A API leva ao Keycloak, recebe a resposta, guarda a sessão no cookie `JSESSIONID` e manda a pessoa para `/aluno`.
+3. O `ProvedorDaSessao` chama `{API}/auth/eu` do navegador, com `credentials: 'include'`, ao abrir o site e a cada troca de página. A resposta vira logado, deslogado (401) ou fora do ar.
+4. "Sair" é um link para `{API}/auth/sair`. A API e o Keycloak encerram a sessão e voltam para `/`.
+
+Os tokens nunca chegam ao navegador. O servidor do front nunca chama o `/auth/eu`.
+
+### Área do aluno
+
+O `layout.tsx` de `(area-do-aluno)` envolve as páginas no `ProtecaoDaAreaDoAluno`:
+
+- **carregando:** esqueleto de papel;
+- **deslogado:** `location.replace` para o login da API;
+- **fora do ar:** cartão de erro com "Tentar de novo";
+- **logado:** a página.
+
+As páginas de aluno, perfil, currículo e pontos são componentes de cliente que carregam os dados pelos serviços com `useCarregamento` e mostram tudo pelo `ComDados` (esqueleto, erro ou conteúdo). As de afiliado são componentes de servidor, porque leem o cookie httpOnly do afiliado.
+
+### Vagas
+
+1. `/vagas` lê busca, filtros e página do endereço (`lerFiltros`).
+2. O topo (título, busca, sugestões) e o painel de filtros aparecem na hora. A lista fica num `Suspense` com a chave igual ao endereço, então o esqueleto aparece a cada mudança.
+3. `ResultadoDaBusca` chama `buscarVagas(busca)` na API, aplica `filtrarVagas` e `paginar` (20 por página) e escolhe o estado: lista, nenhum resultado, filtros sem resultado, catálogo vazio ou fora do ar.
+4. O painel de filtros (cliente) monta o novo endereço com `montarEnderecoDasVagas` e navega com `router.push`.
+
+### Afiliados
+
+1. **Cadastro** (`acoes/afiliados.ts`): cria o afiliado na memória e grava o cookie `afiliado_id` (1 ano, httpOnly).
+2. **Gerar link:** código de 6 caracteres; o link curto é `{SITE}/s/{codigo}`.
+3. **`/s/{codigo}`:** conta o clique, grava `link_de_afiliado` (30 dias, httpOnly) e redireciona para `/cursos/{slug}?utm_source=&utm_medium=afiliado&utm_campaign=` (mais `utm_content` com o vídeo). Código inexistente vai para `/`.
+4. **Compra** (`acoes/compras.ts`): registra a venda com o link do cookie. A comissão (30%, pendente) só existe se o link for do mesmo curso.
+5. **Painel:** totais, links com cliques e vendas, comissões com "Aprovar (teste)".
+
+## Estilo
+
+- **`estilos/globais.css`:**
+  - variáveis de cor e a largura do site;
+  - as classes de papel (`papel-branco`, `papel-creme`, `papel-azul`, `papel-salvia`, `papel-areia`, com `border-image` de 36 px, ou 26 px no celular);
+  - as animações (`entrada`, `atraso-1..5`, `fita`, `carimbo-animado`, `carimbo-ao-rolar`, `linha-surgindo`, `esqueleto` e as camadas da colagem);
+  - a animação por rolagem (`animation-timeline: view()`), a impressão e o `prefers-reduced-motion`.
+- **Cada componente tem o seu `.module.css`.** Valores que mudam por item (posição da fita, cor do rótulo de cada passo) vão em `style`.
+- **Fontes por `next/font/google`,** expostas como `--fonte-texto` (Figtree), `--fonte-datilografada` (Courier Prime) e `--fonte-manuscrita` (Caveat).
+- **Celular a partir de 760 px:**
+  - o menu do topo vira botão;
+  - a colagem tem altura fixa e o cartão sobe por cima;
+  - os filtros vão para trás do botão "Filtros";
+  - o menu lateral do aluno vira uma faixa que rola para o lado;
+  - as bordas de papel afinam para 26 px.
+
+## Acessibilidade
+
+- Áreas de toque de pelo menos 44 px, inclusive nos chips de 36 px (área estendida pelo `::after`).
+- Rótulo em todo campo; erros ligados por `aria-describedby`, com `aria-invalid`; foco vai para o primeiro campo com erro.
+- `aria-current` no menu, `aria-pressed` nos filtros, `role="progressbar"` com valores, `aria-live` na contagem de vagas, `role="status"` nos avisos e `role="alert"` nos erros.
+- Link "Pular para o conteúdo", ícones decorativos com `aria-hidden`, foco visível em azul.
+- Com `prefers-reduced-motion`, nada se mexe.
+
+## Qualidade
+
+- `tsconfig.json` estrito, com `noUncheckedIndexedAccess`, `noUnusedLocals` e `noUnusedParameters`. `allowJs` desligado.
+- Biome com o preset recomendado, `noExplicitAny` como erro e imports organizados. Não confere `docs/`, `public/` nem arquivos `.md`.
+- Nenhum `.js`, `.jsx`, `.mjs` ou `.cjs` escrito por nós. Nenhum `any`.

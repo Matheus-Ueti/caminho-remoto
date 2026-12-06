@@ -6,6 +6,7 @@ A API (Java 21 + Spring Boot, porta 8080) e o Keycloak (porta 8180) já existem 
 
 ## Leia antes de começar
 
+0. `contexto/README.md`: o que já foi construído, as decisões tomadas, como testar e o que está pendente.
 1. `README.md`: como rodar e a organização das pastas (onde cada coisa vai).
 2. `docs/contexto-funcional.md`: o que o front faz e como conversa com a API. É a fonte da verdade sobre comportamento.
 3. `docs/plano-proposto.md`: stack, rotas e serviços. **Aprovado em 05/12/2026**, com CSS Modules, Biome e o tema do Keycloak em FreeMarker + CSS.
