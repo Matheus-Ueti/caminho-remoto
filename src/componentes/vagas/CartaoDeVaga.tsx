@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { estiloDaMontagem } from '@/componentes/ui/estiloDaMontagem'
 import { Fita } from '@/componentes/ui/Fita'
 import { EtiquetasDaVaga } from '@/componentes/vagas/EtiquetasDaVaga'
 import { temSalario } from '@/servicos/filtrosDeVagas'
@@ -20,11 +21,15 @@ interface Propriedades {
   indice: number
 }
 
-/** Cartão de vaga da página inicial. */
+/** Cartão de vaga da página inicial. Ao entrar na tela, o papel cai e a fita cola. */
 export function CartaoDeVaga({ vaga, indice }: Propriedades) {
   const fita = FITAS[indice % FITAS.length] ?? FITAS[0]
   return (
-    <Link href={`/vagas/${encodeURIComponent(vaga.id)}`} className={estilos.cartao}>
+    <Link
+      href={`/vagas/${encodeURIComponent(vaga.id)}`}
+      className={`${estilos.cartao} montagem-ao-rolar`}
+      style={estiloDaMontagem(indice % 3)}
+    >
       <Fita {...fita} />
       <div className={`papel-branco ${estilos.papel}`}>
         <div>
@@ -41,7 +46,7 @@ export function CartaoDeVaga({ vaga, indice }: Propriedades) {
             <span className={estilos.semSalario}>Salário não informado</span>
           )}
           <span className={estilos.verVaga} aria-hidden="true">
-            Ver vaga →
+            Ver vaga <span className={estilos.seta}>→</span>
           </span>
         </div>
       </div>

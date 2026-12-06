@@ -60,6 +60,16 @@
   font-weight: 700;
 }
 
+/* A seta dá um passo para a frente, convidando a seguir o link. */
+.setaDaAcao {
+  transition: translate 0.2s ease;
+}
+
+.acaoDaSecao:hover .setaDaAcao,
+.acaoDaSecao:focus-visible .setaDaAcao {
+  translate: 4px 0;
+}
+
 .cabecaDaPagina {
   display: flex;
   flex-wrap: wrap;

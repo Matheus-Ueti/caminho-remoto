@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { EscritaAMao } from '@/componentes/ui/EscritaAMao'
 import { Icone } from '@/componentes/ui/Icone'
 import estilos from './Titulos.module.css'
 
@@ -36,7 +37,11 @@ interface PropriedadesDaSecao {
   acao?: { texto: string; endereco: string }
 }
 
-/** Cabeça de uma seção: anotação, título e, à direita, um texto curto ou um link "Ver todos". */
+/**
+ * Cabeça de uma seção: anotação, título e, à direita, um texto curto ou um link "Ver todos".
+ * Enquanto a anotação e o título entram na tela, a anotação se escreve e um carimbo
+ * ao lado do título bate logo depois.
+ */
 export function TituloDeSecao({
   id,
   anotacao,
@@ -47,8 +52,10 @@ export function TituloDeSecao({
 }: PropriedadesDaSecao) {
   return (
     <div className={estilos.cabecaDaSecao}>
-      <div>
-        <Anotacao>{anotacao}</Anotacao>
+      <div className="escrita-ao-rolar">
+        <Anotacao>
+          <EscritaAMao texto={anotacao} />
+        </Anotacao>
         <h2 id={id} className={estilos.tituloDaSecao}>
           {titulo}
           {junto}
@@ -58,7 +65,7 @@ export function TituloDeSecao({
       {acao && (
         <Link href={acao.endereco} className={estilos.acaoDaSecao}>
           {acao.texto}
-          <Icone nome="seta-direita" tamanho={18} espessura={2.2} />
+          <Icone nome="seta-direita" tamanho={18} espessura={2.2} className={estilos.setaDaAcao} />
         </Link>
       )}
     </div>

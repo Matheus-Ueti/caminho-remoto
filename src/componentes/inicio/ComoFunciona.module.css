@@ -25,7 +25,9 @@
   height: 132px;
 }
 
+/* A caixa acompanha o texto, para a máquina de escrever revelar uma letra por quadro. */
 .rotulo {
+  width: fit-content;
   margin: 0 0 4px;
   font-family: var(--fonte-datilografada), monospace;
   font-size: 13px;

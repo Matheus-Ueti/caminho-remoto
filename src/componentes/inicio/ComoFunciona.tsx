@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import type { CSSProperties } from 'react'
+import { estiloDaMontagem } from '@/componentes/ui/estiloDaMontagem'
 import { Fita } from '@/componentes/ui/Fita'
 import { TituloDeSecao } from '@/componentes/ui/Titulos'
 import estilos from './ComoFunciona.module.css'
@@ -43,6 +45,10 @@ const PASSOS = [
   },
 ] as const
 
+/**
+ * Os quatro passos. Cada cartão se monta ao entrar na tela: o papel cai, a fita cola,
+ * o ícone recortado é colado e o "PASSO" é datilografado.
+ */
 export function ComoFunciona() {
   return (
     <section
@@ -56,29 +62,40 @@ export function ComoFunciona() {
         descricao="Quatro passos, no seu ritmo. A candidatura acontece sempre no site original da vaga."
       />
       <ol className={estilos.passos}>
-        {PASSOS.map((passo, indice) => (
-          <li key={passo.titulo} className={estilos.passo}>
-            <Fita {...passo.fita} />
-            <div className={`${passo.papel} ${estilos.papel}`}>
-              <Image
-                src={`/assets/${passo.icone}.webp`}
-                alt=""
-                width={132}
-                height={132}
-                className={estilos.icone}
-              />
-              <div>
-                <p className={estilos.rotulo} style={{ color: passo.corDoRotulo }}>
-                  PASSO {indice + 1}
-                </p>
-                <h3 className={estilos.titulo}>{passo.titulo}</h3>
-                <p className={estilos.texto} style={{ color: passo.corDoTexto }}>
-                  {passo.texto}
-                </p>
+        {PASSOS.map((passo, indice) => {
+          const rotulo = `PASSO ${indice + 1}`
+          const estiloDoRotulo = { color: passo.corDoRotulo, '--letras': rotulo.length }
+          return (
+            <li
+              key={passo.titulo}
+              className={`${estilos.passo} montagem-ao-rolar`}
+              style={estiloDaMontagem(indice % 2)}
+            >
+              <Fita {...passo.fita} />
+              <div className={`${passo.papel} ${estilos.papel}`}>
+                <Image
+                  src={`/assets/${passo.icone}.webp`}
+                  alt=""
+                  width={132}
+                  height={132}
+                  className={`${estilos.icone} recorte-colado`}
+                />
+                <div>
+                  <p
+                    className={`${estilos.rotulo} datilografado`}
+                    style={estiloDoRotulo as CSSProperties}
+                  >
+                    {rotulo}
+                  </p>
+                  <h3 className={estilos.titulo}>{passo.titulo}</h3>
+                  <p className={estilos.texto} style={{ color: passo.corDoTexto }}>
+                    {passo.texto}
+                  </p>
+                </div>
               </div>
-            </div>
-          </li>
-        ))}
+            </li>
+          )
+        })}
       </ol>
     </section>
   )

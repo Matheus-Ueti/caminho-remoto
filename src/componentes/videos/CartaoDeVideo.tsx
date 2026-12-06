@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { estiloDaMontagem } from '@/componentes/ui/estiloDaMontagem'
 import { Fita } from '@/componentes/ui/Fita'
 import { Icone } from '@/componentes/ui/Icone'
 import { Selo } from '@/componentes/ui/Selo'
@@ -21,6 +22,10 @@ interface Propriedades {
   indice: number
   /** "retrato" nas listas; "paisagem" na lateral da página da vaga. */
   formato?: 'retrato' | 'paisagem'
+  /**
+   * Na faixa da página inicial, que tem a classe `montagem-ao-rolar`: os cartões pousam um depois
+   * do outro e o selo "em breve" carimba quando o cartão termina de cair.
+   */
   naFaixa?: boolean
   nivelDoTitulo?: 'h2' | 'h3'
   /** Texto embaixo do título, no lugar da área. */
@@ -40,7 +45,10 @@ export function CartaoDeVideo({
   const fita = FITAS[indice % FITAS.length] ?? FITAS[0]
 
   return (
-    <div className={[estilos.cartao, naFaixa && estilos.naFaixa].filter(Boolean).join(' ')}>
+    <div
+      className={[estilos.cartao, naFaixa && estilos.naFaixa].filter(Boolean).join(' ')}
+      style={naFaixa ? estiloDaMontagem(indice) : undefined}
+    >
       <Fita {...fita} topo={6} />
       <div className={`papel-branco ${estilos.papel}`}>
         <div
@@ -71,6 +79,7 @@ export function CartaoDeVideo({
               cor="mostarda"
               tamanho={formato === 'retrato' ? 86 : 80}
               rotacao={ROTACOES_DO_SELO[indice % ROTACOES_DO_SELO.length]}
+              animacao={naFaixa ? 'rolar' : undefined}
               className={estilos.emBreve}
             >
               <span className={estilos.textoEmBreve} aria-hidden="true">
