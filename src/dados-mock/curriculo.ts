@@ -1,5 +1,5 @@
 // MOCK: currículo de exemplo até a API guardar arquivos e currículos.
-// DECISÃO EM ABERTO: onde guardar foto e currículo (armazenamento de arquivos na API).
+// DECISÃO EM ABERTO: onde guardar o arquivo do currículo (a foto de perfil já fica no banco da API).
 import type { Curriculo } from '@/tipos/curriculo'
 
 export const curriculoDeExemplo: Curriculo = {

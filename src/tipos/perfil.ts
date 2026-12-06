@@ -28,8 +28,6 @@ export interface Endereco {
 export interface Perfil {
   dados: DadosPessoais
   endereco: Endereco
-  /** Endereço da foto, quando houver. */
-  foto?: string
 }
 
 export interface ItemDoPerfil {

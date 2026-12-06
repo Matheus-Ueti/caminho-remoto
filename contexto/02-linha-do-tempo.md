@@ -167,3 +167,26 @@ Verificação no site publicado:
 Depois da primeira rodada, o Claude parou de rodar o teste do login contra o site publicado: ele digita uma senha (de uma conta de teste) num site em produção, e isso fica para o dono. A rodada que falhou criou uma conta de teste `@example.com` no Keycloak publicado.
 
 Para não repetir a falha, o Keycloak passou a publicar só quando a pasta `keycloak/` da API muda (`buildFilter` no `render.yaml`).
+
+## 12. Foto de perfil no banco (06/12/2026, noite)
+
+O dono pediu: "na parte de foto eu conseguisse colocar a minha fotinha e segurar essa informação no banco de dados". Antes de começar, o Claude perguntou duas coisas, e o dono escolheu:
+
+- **Onde guardar:** no Postgres do Render que já existia para o Keycloak, numa área (schema) só da API, a `api`. A outra opção era um Postgres gratuito sem prazo (como o Neon), com a conta criada pelo dono.
+- **Bibliotecas na API:** `spring-boot-starter-jdbc`, o driver do PostgreSQL e o H2 (o banco desta máquina e dos testes, sem nada para instalar).
+
+| Passo | Resultado |
+| --- | --- |
+| API: tabela `api.foto_de_perfil` e as rotas `GET`, `PUT` e `DELETE /perfil/foto`, só para quem está logado | A dona da foto vem da sessão, nunca do endereço. JPG ou PNG, conferido pelos primeiros bytes, até 2 MB. 8 testes novos; os 20 da API passaram |
+| Front: `CartaoDaFoto` com "Enviar foto", "Usar a câmera", "Trocar foto" e "Remover foto"; a foto no menu lateral e no "Complete seu perfil" | A foto é reduzida no navegador para 640 px, em JPG (cerca de 100 KB), antes de enviar |
+| API falsa com a foto na memória, uma por sessão | Os testes no navegador rodam ao mesmo tempo sem ver a foto um do outro |
+| Testes: 18 de unidade e 2 no navegador novos; o teste do login real ganhou a foto | 135 de unidade e 22 no navegador passando |
+| Ensaio com a API Java e o Keycloak de verdade (API na 8097, Keycloak na 8181 e o site na 3098, repassando `/api`) | Criar conta, enviar uma foto de 3000 × 2000 px, a API guardar um JPG com menos de 300 KB, sair, entrar de novo, a foto continuar lá e ser removida |
+| API com o banco fora do ar | Sobe do mesmo jeito: as vagas respondem, e o log avisa que a foto não vai funcionar até o banco voltar |
+| `render.yaml`: a API, criada pelo painel, passou a ser descrita lá | Recebe os dados do banco direto do Render (`fromDatabase`), sem ninguém digitar a senha. As configurações repetem as do painel |
+
+Não deu para testar com um Postgres de verdade nesta máquina (não há Docker). O primeiro teste com o Postgres é o do Render, depois do merge.
+
+Com 8 testes ao mesmo tempo, o `teste:navegador` estourou o tempo em testes que não têm relação com a foto (a máquina estava com o Keycloak e um site rodando). Com 4 (`--workers=4`), os 22 passaram.
+
+O dono também quis ver as contas criadas no site publicado. O Claude não consegue ler esse banco: ele só aceita conexões dos serviços do Render, e o console do Keycloak pede a senha do administrador, que o Claude não digita. O dono tentou `admin` e `admin`, que é só a senha desta máquina. O caminho certo ficou em `07-pendencias.md`, "Cuidados".

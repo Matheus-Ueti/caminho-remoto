@@ -8,10 +8,10 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 - [ ] Cursos só da plataforma ou também de outros produtores
 - [ ] Quais 2 ou 3 profissões entram no MVP
 - [ ] Regra para ligar vaga e curso (a página da vaga mostra um curso de exemplo no lugar dela)
-- [ ] Banco de dados definitivo
+- [ ] Banco de dados definitivo. Provisório desde 06/12/2026: o Postgres gratuito do Render, para o Keycloak e para a foto de perfil (área `api`)
 - [ ] Manter o Keycloak ou trocar pelo Spring Authorization Server
 - [ ] Servidor de e-mail (libera "Esqueci minha senha" e a confirmação de e-mail)
-- [ ] Hospedagem. Provisória desde 06/12/2026, escolhida pelo dono: site na Vercel e API no Render, no plano gratuito. Falta publicar o Keycloak e escolher a hospedagem definitiva
+- [ ] Hospedagem. Provisória desde 06/12/2026, escolhida pelo dono: site na Vercel; API, Keycloak e banco no Render, no plano gratuito. Falta escolher a hospedagem definitiva
 - [ ] Meio de pagamento
 - [ ] Nome final do projeto e do repositório (`trampo-remoto` ou `caminho-remoto`)
 
@@ -34,19 +34,20 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 - [x] Testes automatizados no projeto: **Vitest e Playwright** (`testes/`)
 - [x] Vagas no site publicado: **hospedar a API Java no Render** (plano gratuito) e apontar a Vercel para ela
 - [x] Login no site publicado: o dono pediu para fazer funcionar sem esperar a aprovação dele. Ficou **Keycloak e banco Postgres no Render** (plano gratuito) e **a Vercel repassando `/api` para a API** (`contexto/06-como-rodar-e-testar.md`, "Site publicado")
+- [x] Foto de perfil: **guardar no banco**, no Postgres do Render que já existia para o Keycloak, numa área só da API (`api`). Bibliotecas aprovadas na API: `spring-boot-starter-jdbc`, o driver do PostgreSQL e o H2
 
 ## Surgidas na publicação (06/12/2026)
 
 - [ ] A API no plano gratuito do Render dorme sem visitas e leva cerca de 1 minuto para acordar. Saídas: o site guardar a última lista de vagas, um acesso automático a cada 10 minutos ou o plano pago (detalhes em `contexto/07-pendencias.md`)
 - [ ] Domínio próprio para o site (hoje `caminho-remoto.vercel.app`)
-- [ ] Banco do Keycloak: o Postgres gratuito do Render vence em 05/01/2027 e é apagado 14 dias depois, com as contas. Antes disso: um plano pago do banco no Render ou outro Postgres
+- [ ] Banco do Keycloak: o Postgres gratuito do Render vence em 05/01/2027 e é apagado 14 dias depois, com as contas e as fotos de perfil. Antes disso: um plano pago do banco no Render ou outro Postgres
 
 ## Surgidas durante o design (05/12/2026)
 
 **Área do aluno**
 - [ ] Pontos: regras, valores, níveis, selos e para que os pontos servem. Hoje o texto diz que eles "mostram o seu progresso", para não parecer promessa de ganho
 - [ ] Dados pessoais (LGPD): quais campos pedir de verdade (endereço completo ou só cidade e estado? CPF?), política de privacidade, consentimento no cadastro, "baixar meus dados" e "excluir conta"
-- [ ] Onde guardar foto e currículo (armazenamento de arquivos na API)
+- [ ] Onde guardar o arquivo do currículo (a foto de perfil já fica no banco da API)
 - [ ] "Baixar currículo em PDF" e "Adicionar ao LinkedIn": confirmar se entram no MVP
 - [ ] Afiliado reconhecido pelo login (como no design) em vez do cookie: depende de mudança na API
 
@@ -69,7 +70,7 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 
 ## Depende de mudança na API
 
-- Perfil, endereço, foto, currículo e pontos guardados na API (hoje `/auth/eu` devolve só id, nome e e-mail)
+- Perfil, endereço, currículo e pontos guardados na API (hoje `/auth/eu` devolve só id, nome e e-mail; a foto de perfil já é guardada)
 - Afiliados guardados em banco e reconhecidos pelo login
 - Cursos, matrículas e certificados vindos da API
 - Pagamento real

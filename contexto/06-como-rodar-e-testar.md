@@ -104,7 +104,7 @@ Variáveis na Vercel (Production e Preview, tipo Config):
 - **Plano gratuito:** a API e o Keycloak dormem depois de 15 minutos sem visitas e levam cerca de 1 minuto para acordar. Nesse tempo, o site mostra "Não conseguimos carregar as vagas agora" e o login demora.
 - As sessões ficam na memória da API: quando ela dorme ou é publicada de novo, quem estava logado precisa entrar outra vez (a conta continua no Keycloak).
 - A API publica sozinha a cada push na `main` dela; o Keycloak, só quando a pasta `keycloak/` muda. Cada publicação reinicia o serviço, e quem estiver no meio do login cai de volta no início. Depois de um merge na API, espere o deploy terminar antes de testar o login.
-- **O Postgres gratuito do Render vence em 05/01/2027** (30 dias depois de criado) e é apagado 14 dias depois, com as contas do Keycloak. Antes disso, é preciso passar para um plano pago ou para outro banco Postgres.
+- **O Postgres gratuito do Render vence em 05/01/2027** (30 dias depois de criado) e é apagado 14 dias depois, com as contas do Keycloak. Antes disso, é preciso passar para um plano pago ou para outro banco Postgres. As fotos de perfil ficam no mesmo banco (área `api`) e vão junto.
 
 ## Testes automatizados
 
@@ -113,12 +113,14 @@ Precisam de Node 22.12 ou mais novo (o Vitest pede). Nesta máquina: Node 26.
 ```powershell
 npm.cmd run teste            # Vitest: funções, serviços, ações e componentes (uns 5 s)
 npm.cmd run teste:assistir   # o mesmo, rodando de novo a cada arquivo salvo
-npm.cmd run teste:navegador  # Playwright: telas de verdade, no computador e no celular (uns 50 s)
+npm.cmd run teste:navegador  # Playwright: telas de verdade, no computador e no celular (uns 90 s)
 npm.cmd run teste:login      # Playwright: login real (Keycloak, API e site precisam estar rodando)
 ```
 
 - **`teste:navegador`** sobe sozinho a API falsa (porta 8099) e um build de produção do site (porta 3099, pasta `.next-testes`), e derruba os dois no fim. Não atrapalha o site, a API e o Keycloak que estiverem rodando. Usa o Google Chrome instalado. Quando um teste falha, a foto, o resumo da página e o rastro ficam em `test-results/`, e o relatório em `playwright-report/` (`npx playwright show-report`).
 - **`teste:login`** não sobe nada. Antes de começar, confere se o site (3000), a API (8080) e o Keycloak (8180) respondem, e avisa qual falta. Cada execução cria uma conta nova no realm `caminho-remoto` (e-mail `teste.automatico.…@example.com`). Elas podem ser apagadas no console do Keycloak, em **Users**.
+- **Máquina carregada:** com o Keycloak, a API ou um site rodando ao mesmo tempo, os 8 testes paralelos do padrão podem estourar o limite de 30 s. Em 06/12/2026, até testes sem relação com a mudança falharam assim. Rode com menos: `npx playwright test --workers=4`.
+- O **`teste:login`** também envia uma foto de perfil grande (3000 × 2000 px), confere que a API guardou um JPG reduzido, sai, entra de novo, vê a foto e a remove.
 - Os testes ficam em `testes/`: `unidade/` espelha as pastas de `src/`, `navegador/` tem um arquivo por assunto e `login-real/` tem o login de ponta a ponta.
 
 Para o tema de login, veja `tema-keycloak/README.md`.

@@ -1,8 +1,8 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { FotoDoAluno } from '@/componentes/area-do-aluno/FotoDoAluno'
 import { useCarregamento } from '@/componentes/area-do-aluno/useCarregamento'
 import { useSessao } from '@/componentes/sessao/ProvedorDaSessao'
 import { Icone, type NomeDoIcone } from '@/componentes/ui/Icone'
@@ -50,14 +50,7 @@ export function MenuLateralDoAluno() {
     <aside className={estilos.lateral}>
       <div className={`papel-branco entrada ${estilos.cartao}`}>
         <div className={estilos.perfil}>
-          {/* DECISÃO EM ABERTO: onde guardar a foto. Até lá, todo mundo aparece sem foto. */}
-          <Image
-            src="/assets/avatar-vazio.webp"
-            alt=""
-            width={58}
-            height={58}
-            className={estilos.avatar}
-          />
+          <FotoDoAluno tamanho={58} className={estilos.avatar} />
           <div>
             <p className={estilos.nome}>{nome}</p>
             {pontos.situacao === 'pronto' && (

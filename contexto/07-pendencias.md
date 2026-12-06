@@ -11,12 +11,12 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - Nome final ("Caminho Remoto" ou "Trampo Remoto"). Está só em `src/configuracao/site.ts`.
 - Pontos: regras, valores e para que servem.
 - Dados pessoais (LGPD): campos, política de privacidade, "baixar meus dados" e "excluir conta".
-- Onde guardar foto e currículo.
+- Onde guardar o arquivo do currículo (a foto de perfil fica no banco da API desde 06/12/2026).
 - "Baixar currículo em PDF" e "Adicionar ao LinkedIn" no MVP.
 - As cinco perguntas do plano, resolvidas de forma provisória seguindo o design (veja `03-decisoes.md`).
 - Textos dos termos de uso, da política de privacidade e das páginas institucionais.
 - Hospedagem definitiva. Hoje é provisória: site na Vercel; API, Keycloak e o banco do Keycloak no Render, no plano gratuito.
-- **O banco do Keycloak vence em 05/01/2027.** É o Postgres gratuito do Render, que dura 30 dias e é apagado 14 dias depois, com as contas. Antes disso: um plano pago do banco no Render ou outro Postgres (só muda o `render.yaml` da API e as variáveis `KC_DB_*`).
+- **O banco do Keycloak e da API vence em 05/01/2027.** É o Postgres gratuito do Render, que dura 30 dias e é apagado 14 dias depois, com as contas e as fotos de perfil. Antes disso: um plano pago do banco no Render ou outro Postgres (só muda o `render.yaml` da API: as variáveis `KC_DB_*` do Keycloak e `BANCO_*` da API).
 - Domínio próprio para o site.
 - **A API e o Keycloak do site publicado dormem** depois de 15 minutos sem visitas, e quem chega nesse tempo vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto (e o login demora). As saídas apresentadas ao dono:
   1. o site guarda a última lista de vagas e mostra ela enquanto a API acorda. É grátis e muda só `servicos/vagas.ts`, mas muda a decisão de buscar as vagas na hora, sem cópia no front (recomendada);
@@ -37,7 +37,7 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 
 ## Depende de mudança na API (repositório `caminho-remoto-api`)
 
-- Guardar perfil, endereço, foto, currículo e pontos (hoje o `/auth/eu` devolve só id, nome e e-mail).
+- Guardar perfil, endereço, currículo e pontos (hoje o `/auth/eu` devolve só id, nome e e-mail; a foto de perfil já é guardada).
 - Afiliados, links, cliques, vendas e comissões em banco, com o afiliado reconhecido pelo login.
 - Cursos, matrículas e certificados vindos da API.
 - Pagamento real.
@@ -50,6 +50,7 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 | Cursos | `servicos/cursos.ts` | |
 | Aluno, certificados | `servicos/aluno.ts` | do navegador, com `credentials: 'include'` |
 | Perfil | `servicos/perfil.ts` | do navegador |
+| Foto de perfil | `servicos/fotoDePerfil.ts` | já é de verdade, do navegador |
 | Currículo | `servicos/curriculo.ts` | do navegador |
 | Pontos | `servicos/pontos.ts` | do navegador |
 | Afiliados | `servicos/afiliados.ts` | |
@@ -58,6 +59,8 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 ## Não testado
 
 - O login completo no site publicado, do começo ao fim, com uma conta de verdade: foi comprovado até o passo da senha (sessão pelo repasse, segredo aceito pelo Keycloak), e o resto é o mesmo código do ensaio local, que passou. Falta o dono entrar uma vez em https://caminho-remoto.vercel.app.
+- A foto de perfil com o Postgres de verdade: foi testada com o H2 (nesta máquina e nos testes). O primeiro teste com o Postgres é o do Render, depois do merge da branch `foto-de-perfil`.
+- "Usar a câmera" num celular de verdade.
 - Celulares de verdade e leitores de tela.
 - "Esqueci minha senha" e a confirmação de e-mail, que dependem de um servidor de e-mail.
 
@@ -65,6 +68,8 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 - A API e o Keycloak do site publicado rodam no plano gratuito do Render e dormem sem visitas (detalhes em `06-como-rodar-e-testar.md`, "Site publicado"). As sessões ficam na memória da API: quando ela dorme, quem estava logado entra de novo.
 - Já existe uma conta de teste `@example.com` no Keycloak publicado, criada em 06/12/2026 por uma rodada do teste do login que falhou. O teste do login contra o site publicado cria uma conta dessas a cada vez. Apague-as pelo console (`https://caminho-remoto-keycloak.onrender.com/admin`, realm `caminho-remoto`, Users).
+- **Console do Keycloak publicado:** `https://caminho-remoto-keycloak.onrender.com/admin`, usuário `admin`. A senha não é `admin` (essa é só a desta máquina): é a variável `KC_BOOTSTRAP_ADMIN_PASSWORD`, em **Environment** do serviço `caminho-remoto-keycloak` no Render. Copie pelo botão de copiar, em vez de digitar. As contas ficam no realm `caminho-remoto`, em **Users**. O Claude não entra nesse console, porque não digita senhas.
+- **Ao juntar o PR da foto na API,** o Render passa a aplicar o `render.yaml` também na API (variáveis `SPRING_PROFILES_ACTIVE` e `BANCO_*`) e publica a API de novo. Depois do deploy, confira no log da API que não apareceu o aviso "Não foi possível preparar o banco de dados".
 - O tema de login publicado vem da `main` do front, no build da imagem do Keycloak. Depois de mudar o tema, faça **Manual Deploy** do `caminho-remoto-keycloak` no Render.
 - Prévias da Vercel (branches) usam a mesma API e o mesmo Keycloak do site publicado. O login numa prévia volta para o site publicado, não para a prévia.
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
@@ -75,10 +80,11 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Próximos passos sugeridos
 
-1. Decidir o que fazer com a API e o Keycloak que dormem no plano gratuito (três saídas acima).
-2. Antes de 05/01/2027, trocar o banco do Keycloak (o Postgres gratuito vence).
-3. "Esqueci minha senha" e confirmação de e-mail no Keycloak publicado: dependem de um servidor de e-mail.
-4. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
-5. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
-6. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
-7. Planejar com a API a troca dos dados de exemplo pelos de verdade, um serviço por vez.
+1. Juntar os PRs da branch `foto-de-perfil` (API e front), conferir o deploy no Render e enviar uma foto no site publicado.
+2. Decidir o que fazer com a API e o Keycloak que dormem no plano gratuito (três saídas acima).
+3. Antes de 05/01/2027, trocar o banco do Keycloak e da API (o Postgres gratuito vence, com as contas e as fotos).
+4. "Esqueci minha senha" e confirmação de e-mail no Keycloak publicado: dependem de um servidor de e-mail.
+5. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
+6. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
+7. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
+8. Planejar com a API a troca dos dados de exemplo pelos de verdade, um serviço por vez (o próximo pode ser o resto do perfil, que já tem onde ficar).
