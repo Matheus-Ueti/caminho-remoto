@@ -132,3 +132,25 @@ Só a variável não bastava. O site da Vercel busca as vagas pelo servidor dela
 Ficou em aberto o que fazer com a API que dorme. As três saídas estão em `07-pendencias.md`.
 
 Situação das branches no fim do dia: no front, PR #2 (`movimento-reduzido-suave`) e PR #3 (`login-e-testes`) abertos; na API, as branches `login-com-o-front-novo` e `hospedagem-no-render` enviadas, sem PR.
+
+## 11. Login no site publicado (06/12/2026, noite)
+
+O dono juntou os PRs e pediu: "va testando e completando ate a autenticação dar certo, se for preciso crie um dockerfile para subir em um banco ... faça as coisas sem a minha permissao".
+
+O problema principal não era o Keycloak, era o cookie: com o site em `vercel.app` e a API em `onrender.com`, o navegador não manda o cookie da sessão (`JSESSIONID`, `SameSite=Lax`) nas chamadas que o site faz à API. A saída escolhida foi a Vercel repassar `/api/...` para a API: para o navegador, tudo é do próprio site.
+
+| Passo | Resultado |
+| --- | --- |
+| API: endereço do site, do Keycloak, de retorno do login e cookie só em HTTPS por variável; realm com marcadores `${VAR:padrão}` | Os padrões continuam os desta máquina. Os 12 testes da API passaram |
+| Front: `API_URL` (servidor) e `NEXT_PUBLIC_API_URL=/api` (navegador), com o `rewrites` no `next.config.ts` | — |
+| Ensaio nesta máquina: Keycloak em modo de produção (8181), API (8097) e build de produção do site (3098), com o teste do login real | Duas falhas, corrigidas (abaixo). Depois, o teste passou inteiro |
+| Keycloak com a memória do plano gratuito | Cerca de 430 MB, dentro dos 512 MB |
+| `keycloak/Dockerfile`, `keycloak/iniciar-no-render.sh` e `render.yaml` na API | PR #2 da API. O Blueprint criou o banco Postgres, o Keycloak e o grupo com o segredo, todas as senhas geradas pelo Render |
+| Variáveis da API no Render e da Vercel | Preenchidas pelo Claude: só endereços. O segredo veio do grupo gerado pelo Render |
+
+As duas falhas do ensaio:
+
+1. **A sessão acabava logo depois do login.** Na primeira tentativa, a pessoa caía no início em vez da área do aluno; com o log detalhado da API, deu para ver a sessão criada e encerrada em seguida. O botão "Sair" usava o `<Link>` do Next, que carrega o endereço antes do clique. Com a API em `/api`, dentro do próprio site, isso chamava `/api/auth/sair` sozinho. Agora endereços da API viram `<a>` comum (`BotaoLink`), com teste.
+2. **`/entrar` dava erro 500.** O redirecionamento não aceita endereço relativo (`/api/...`). Agora ele é completado com o endereço do próprio site, com teste.
+
+Também no Render: o Keycloak ligava o modo cluster (portas 7800 e 57800), porque `KC_CACHE=local` estava só na etapa do build da imagem. Corrigido no `Dockerfile`.

@@ -15,8 +15,10 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - "Baixar currículo em PDF" e "Adicionar ao LinkedIn" no MVP.
 - As cinco perguntas do plano, resolvidas de forma provisória seguindo o design (veja `03-decisoes.md`).
 - Textos dos termos de uso, da política de privacidade e das páginas institucionais.
-- Hospedagem definitiva. Hoje é provisória, escolhida pelo dono em 06/12/2026: site na Vercel e API no Render, no plano gratuito.
-- **A API do site publicado dorme** depois de 15 minutos sem visitas, e quem chega nesse tempo vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto. As saídas apresentadas ao dono:
+- Hospedagem definitiva. Hoje é provisória: site na Vercel; API, Keycloak e o banco do Keycloak no Render, no plano gratuito.
+- **O banco do Keycloak vence em 05/01/2027.** É o Postgres gratuito do Render, que dura 30 dias e é apagado 14 dias depois, com as contas. Antes disso: um plano pago do banco no Render ou outro Postgres (só muda o `render.yaml` da API e as variáveis `KC_DB_*`).
+- Domínio próprio para o site.
+- **A API e o Keycloak do site publicado dormem** depois de 15 minutos sem visitas, e quem chega nesse tempo vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto (e o login demora). As saídas apresentadas ao dono:
   1. o site guarda a última lista de vagas e mostra ela enquanto a API acorda. É grátis e muda só `servicos/vagas.ts`, mas muda a decisão de buscar as vagas na hora, sem cópia no front (recomendada);
   2. um acesso automático a cada 10 minutos para a API não dormir. É grátis, mas gasta quase todas as 750 horas mensais do plano gratuito do Render, que são somadas por conta (a conta já tem outro serviço gratuito);
   3. o plano pago do Render, US$ 7 por mês: a API nunca dorme e sobe mais rápido.
@@ -39,8 +41,6 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - Afiliados, links, cliques, vendas e comissões em banco, com o afiliado reconhecido pelo login.
 - Cursos, matrículas e certificados vindos da API.
 - Pagamento real.
-- Juntar as branches `login-com-o-front-novo` e `hospedagem-no-render` da API, e trocar a branch do serviço no Render para `main`.
-- **Login no site publicado:** hospedar o Keycloak e configurar a API do Render com o endereço dele, o segredo do cliente e `autenticacao.front.origem` com o endereço da Vercel. Cuidado: com o site em `vercel.app` e a API em `onrender.com`, são sites diferentes, e o cookie de sessão (`SameSite=Lax`) não vai junto nos pedidos que o site faz à API. Vai ser preciso um domínio próprio com os dois embaixo dele, ou a Vercel repassando os pedidos à API.
 - Se o front mudar de porta ou de domínio: `autenticacao.front.origem` na API e `post.logout.redirect.uris` no Keycloak.
 
 Quando cada item da API existir, a mudança no front fica nos serviços:
@@ -62,9 +62,10 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Cuidados
 
-- A API do site publicado roda no plano gratuito do Render e dorme sem visitas: quem chega depois de 15 minutos parados vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto (detalhes em `06-como-rodar-e-testar.md`, "Site publicado").
-- Na Vercel, só `NEXT_PUBLIC_API_URL` está definida. Sem `NEXT_PUBLIC_SITE_URL`, o link curto de afiliado mostrado no site publicado começa com `http://localhost:3000`.
-- O serviço do Render publica a branch `hospedagem-no-render` da API. Depois de juntá-la na `main`, troque a branch em Settings › Build & Deploy do serviço.
+- A API e o Keycloak do site publicado rodam no plano gratuito do Render e dormem sem visitas (detalhes em `06-como-rodar-e-testar.md`, "Site publicado"). As sessões ficam na memória da API: quando ela dorme, quem estava logado entra de novo.
+- O teste do login contra o site publicado cria contas de teste `@example.com` no Keycloak publicado. Apague-as pelo console (`https://caminho-remoto-keycloak.onrender.com/admin`, realm `caminho-remoto`, Users).
+- O tema de login publicado vem da `main` do front, no build da imagem do Keycloak. Depois de mudar o tema, faça **Manual Deploy** do `caminho-remoto-keycloak` no Render.
+- Prévias da Vercel (branches) usam a mesma API e o mesmo Keycloak do site publicado. O login numa prévia volta para o site publicado, não para a prévia.
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
 - `docs/design/referencia-inspiracao.png` é a imagem de outra marca usada só como inspiração de estilo e foi junto para o GitHub. Se o repositório for público, avalie tirar.
 - A API falsa usa a porta 8080, a mesma da API de verdade. Pare uma antes de subir a outra. (Os testes no navegador usam a 8099 e não brigam com nenhuma das duas.)
@@ -73,9 +74,9 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Próximos passos sugeridos
 
-1. Juntar na `main`: no front, o PR #2 (`movimento-reduzido-suave`) e depois o #3 (`login-e-testes`); na API, `login-com-o-front-novo` e depois `hospedagem-no-render`.
-2. Decidir o que fazer com a API que dorme no plano gratuito (três saídas acima).
-3. Fazer o login funcionar no site publicado.
+1. Decidir o que fazer com a API e o Keycloak que dormem no plano gratuito (três saídas acima).
+2. Antes de 05/01/2027, trocar o banco do Keycloak (o Postgres gratuito vence).
+3. "Esqueci minha senha" e confirmação de e-mail no Keycloak publicado: dependem de um servidor de e-mail.
 4. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
 5. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
 6. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
