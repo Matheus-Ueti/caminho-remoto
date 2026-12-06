@@ -1,0 +1,408 @@
+.secao {
+  padding: 14px 16px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.apoio {
+  margin: 6px 0 20px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+/* Aviso de que a candidatura é no site da vaga. */
+.aviso {
+  position: relative;
+}
+
+.cartaoDoAviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.cartaoDoAviso svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cor-contrato-texto);
+}
+
+.textoDoAviso {
+  margin: 0;
+  color: #3d3220;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Arquivo */
+.arquivo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--cor-caixa);
+}
+
+.iconeDoArquivo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.dadosDoArquivo {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.nomeDoArquivo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.detalheDoArquivo {
+  margin: 3px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.soltarArquivo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 14px;
+  padding: 22px 16px;
+  border: 2px dashed rgba(36, 40, 43, 0.32);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+.soltarArquivo svg {
+  color: var(--cor-texto-secundario);
+}
+
+.textoDeSoltar {
+  margin: 6px 0 2px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ou {
+  margin: 0 0 12px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.formatos {
+  margin: 12px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+/* Montador */
+.contador {
+  margin: 6px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  text-align: right;
+}
+
+.bloco {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1.5px dashed var(--cor-tracejado);
+}
+
+.tituloDoBloco {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.apoioDoBloco {
+  margin: -6px 0 12px;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--cor-caixa);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tituloDoItem {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.detalheDoItem {
+  margin: 2px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.descricaoDoItem {
+  margin: 6px 0 0;
+  color: #33393e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.acoesDoItem {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.botaoRedondo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.botaoRedondo:hover {
+  background: rgba(36, 40, 43, 0.07);
+}
+
+.remover {
+  color: var(--cor-anotacao);
+}
+
+.adicionar {
+  margin-top: 10px;
+}
+
+.cursoDaPlataforma {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #e3ead9;
+}
+
+.textoDoCursoDaPlataforma {
+  flex: 1 1 220px;
+}
+
+.detalheVerde {
+  margin: 2px 0 0;
+  color: #31372d;
+  font-size: 14px;
+}
+
+.entrouSozinho {
+  color: var(--cor-salvia-texto);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comprovada,
+.propria {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.comprovada {
+  background: var(--cor-salvia-fundo);
+  color: var(--cor-salvia-texto);
+  font-weight: 700;
+}
+
+.propria {
+  border: 1.5px solid rgba(36, 40, 43, 0.35);
+  font-weight: 600;
+}
+
+.novaHabilidade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.campoDaHabilidade {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: 999px;
+  background: var(--cor-campo);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.campoDaHabilidade:focus {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 1px;
+}
+
+.erroDaHabilidade {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--cor-anotacao);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.erroDaHabilidade:empty {
+  display: none;
+}
+
+.duasColunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 18px 20px;
+}
+
+.idioma {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--cor-caixa);
+}
+
+.nomeDoIdioma {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.nivelDoIdioma {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px 16px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--cor-tracejado);
+}
+
+.status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--cor-salvia-texto);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.status:empty {
+  display: none;
+}
+
+/* Prévia do PDF */
+.tituloDaPrevia {
+  margin-bottom: 8px;
+}
+
+.linhaNaPrevia {
+  display: block;
+}
+
+.previa {
+  position: relative;
+  max-width: 620px;
+}
+
+.folhaDaPrevia {
+  padding: 18px 22px 16px;
+  color: #33393e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.nomeNaPrevia {
+  margin: 0;
+  color: var(--cor-texto);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.contatoNaPrevia {
+  margin: 2px 0 12px;
+}
+
+.rotuloNaPrevia {
+  margin: 0 0 4px;
+  color: var(--cor-texto);
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.textoNaPrevia {
+  margin: 0 0 12px;
+  white-space: pre-line;
+}
+
+.textoNaPrevia:last-child {
+  margin-bottom: 0;
+}

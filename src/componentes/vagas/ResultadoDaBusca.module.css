@@ -1,0 +1,39 @@
+.linhaDaContagem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 8px;
+}
+
+.contagem {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.filtrosAtivos {
+  margin-bottom: 4px;
+}
+
+.carregando {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 18px 14px;
+}
+
+.linhaCarregando {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tituloCarregando {
+  height: 18px;
+}
+
+.empresaCarregando {
+  height: 14px;
+}

@@ -1,0 +1,240 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.topo {
+  position: relative;
+}
+
+.cartaoPrincipal {
+  padding: 16px 18px;
+}
+
+.linhaDoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.area {
+  color: var(--texto-rotulo);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.resumo {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: var(--texto-apoio);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.resumoRapido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--texto-apoio);
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.resumoRapido li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.28);
+}
+
+.preco {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.notaDaCompra {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 14px;
+}
+
+.colunas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 22px 28px;
+}
+
+.principal {
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.lateral {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 380px;
+}
+
+.bloco {
+  padding: 12px 16px;
+}
+
+.subtitulo {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.texto {
+  margin: 0;
+  color: #33393e;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.autor {
+  margin: 12px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.marca {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--cor-oliva);
+  color: #ffffff;
+}
+
+.modulos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.2);
+}
+
+.modulo:first-child {
+  border-top: 0;
+}
+
+.numeroDoModulo {
+  display: block;
+  color: #5e4d36;
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.nomeDoModulo {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.aulas {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.totalDeAulas {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 2px solid var(--cor-texto);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.competencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.competencia {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #f7f3eb;
+  color: var(--cor-salvia-texto);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.apoioDaLateral {
+  margin: 4px 0 14px;
+  color: #31372d;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .lateral {
+    max-width: none;
+  }
+}

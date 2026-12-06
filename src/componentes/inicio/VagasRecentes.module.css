@@ -1,0 +1,21 @@
+.cartaoCarregando {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.linhaTitulo {
+  width: 70%;
+  height: 20px;
+}
+
+.linhaEmpresa {
+  width: 45%;
+  height: 14px;
+}
+
+.linhaEtiqueta {
+  width: 30%;
+  height: 22px;
+  border-radius: 999px;
+}

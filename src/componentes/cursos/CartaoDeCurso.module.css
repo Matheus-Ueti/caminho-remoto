@@ -1,0 +1,73 @@
+.cartao {
+  position: relative;
+}
+
+.papel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 14px 10px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.area {
+  color: var(--texto-rotulo);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.compacto .titulo {
+  font-size: 21px;
+  line-height: 1.2;
+}
+
+.detalhes,
+.comprova {
+  margin: 0;
+  color: var(--texto-apoio);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.comprova strong {
+  color: var(--cor-texto);
+}
+
+.pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.28);
+}
+
+.incluso {
+  display: block;
+  color: var(--texto-apoio);
+  font-size: 12px;
+}
+
+.preco {
+  font-size: 22px;
+  font-weight: 800;
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Certificado: Atendimento ao Cliente Remoto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#24282b}a:hover{color:#2f5f93}
+.cr-fundo{background:#f2eee6 url(../../../public/assets/papel-fundo.webp) repeat 0 0/512px 512px}
+.cr-borda-kraft{background:url(../../../public/assets/borda-kraft.webp) repeat-x 0 0/1200px 60px}
+.cr-kraft{background:#b98a5e url(../../../public/assets/kraft.webp) repeat 0 0/512px 512px}
+.cr-papel-branco{border:36px solid transparent;border-image:url(../../../public/assets/papel-branco.webp) 72 fill/36px stretch}
+.cr-papel-creme{border:36px solid transparent;border-image:url(../../../public/assets/papel-creme.webp) 72 fill/36px stretch}
+@keyframes cr-cair{from{opacity:0;translate:0 30px;rotate:-1.5deg}} @keyframes cr-colar{from{opacity:0;scale:1.3}} @keyframes cr-carimbar{from{opacity:0;scale:1.6;rotate:-14deg}}
+.cr-entrada{animation:cr-cair .8s cubic-bezier(.2,.8,.2,1) .2s backwards}.cr-d1{animation-delay:.32s}
+.cr-fita-entrada{animation:cr-colar .45s ease-out .9s backwards}.cr-carimbo{animation:cr-carimbar .55s cubic-bezier(.3,1.6,.5,1) 1.1s backwards}
+@supports (animation-timeline:view()){[class*="cr-papel-"]:not(.cr-entrada){animation:cr-cair linear backwards;animation-timeline:view();animation-range:entry 0% entry 75%}div:has(>img[src*="selo-mostarda"]){animation:cr-carimbar cubic-bezier(.3,1.6,.5,1) backwards;animation-timeline:view();animation-range:entry 30% entry 100%}}
+a[style*="999px"],button[style*="999px"]{transition:translate .15s ease,scale .15s ease}a[style*="999px"]:hover,button[style*="999px"]:hover{translate:0 -2px}a[style*="999px"]:active,button[style*="999px"]:active{scale:.97}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+.cr-desktop{display:none!important}
+.cr-menu{display:inline-flex!important}
+.cr-moldura{padding:22px 14px!important}
+[class*="cr-papel-"]{border-width:26px!important;border-image-width:26px!important}
+}
+</style>
+</helmet>
+<div class="cr-fundo" style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #24282b; overflow-x: hidden">
+
+<header style="position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 16px 24px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.02em"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#24282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29c6-2 9-5 8-9s3-7 8-7" stroke-dasharray="2.5 3.6"></path><path d="M18 13l6-6 6 6v8H18z" fill="#e4b23d"></path></svg>Caminho Remoto</a>
+<nav class="cr-desktop" aria-label="Principal" style="display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="Main.dc.html" style="text-decoration: none">Vagas</a>
+<a href="Main.dc.html" style="text-decoration: none">Cursos</a>
+<a href="Main.dc.html" style="text-decoration: none">Vídeos</a>
+<a href="Afiliado.dc.html" style="text-decoration: none">Afiliados</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="Aluno.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 700; text-decoration: none"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #c8d8ea; display: grid; place-items: center; font-size: 14px; font-weight: 800">M</span>Olá, Maria</a>
+<a href="Main.dc.html" class="cr-desktop" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #24282b; font-size: 15px; font-weight: 700; text-decoration: none">Sair</a>
+<button type="button" class="cr-menu" aria-label="Abrir menu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 2px solid #24282b; border-radius: 50%; background: transparent; color: #24282b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<main style="max-width: 1040px; margin: 0 auto; padding: 16px 24px 104px; display: flex; flex-direction: column; gap: 22px">
+
+<nav aria-label="Você está em" style="font-size: 14px; color: #474d53"><a href="Pontos.dc.html" style="font-weight: 700">Pontos e certificados</a> <span aria-hidden="true">›</span> Certificado</nav>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px">
+<div>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg)">parabéns pela conquista</p>
+<h1 style="margin: 0; font-size: clamp(30px, 3vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Seu certificado</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"></path></svg>Baixar PDF</button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg>Copiar link</button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Adicionar ao LinkedIn</button>
+</div>
+</div>
+
+<div style="position: relative">
+<img src="../../../public/assets/fita-1.webp" alt="" class="cr-fita-entrada" style="position: absolute; z-index: 2; top: 8px; left: 2%; width: 130px; transform: rotate(-24deg)">
+<img src="../../../public/assets/fita-1.webp" alt="" class="cr-fita-entrada" style="position: absolute; z-index: 2; top: 8px; right: 2%; width: 130px; transform: rotate(22deg)">
+<article aria-label="Certificado de conclusão" class="cr-papel-creme cr-entrada cr-d1" style="padding: 10px">
+<div class="cr-moldura" style="position: relative; padding: 40px 48px 34px; border: 4px double #8a7457; border-radius: 4px; text-align: center">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#24282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29c6-2 9-5 8-9s3-7 8-7" stroke-dasharray="2.5 3.6"></path><path d="M18 13l6-6 6 6v8H18z" fill="#e4b23d"></path></svg>Caminho Remoto</span>
+<span style="display: inline-block; transform: rotate(6deg); padding: 3px 10px; border: 2px solid #a8402a; border-radius: 6px; font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #a8402a">EXEMPLO</span>
+</div>
+<p style="margin: 0; font-family: 'Courier Prime', monospace; font-size: clamp(14px, 1.6vw, 18px); font-weight: 700; letter-spacing: 0.28em; color: #5e4d36">CERTIFICADO DE CONCLUSÃO</p>
+<p style="margin: 22px 0 0; font-size: 18px; color: #474d53">Certificamos que</p>
+<p style="margin: 2px auto 0; max-width: 560px; padding-bottom: 6px; border-bottom: 2px solid rgba(36,40,43,0.35); font-family: Caveat, cursive; font-size: clamp(46px, 6vw, 72px); line-height: 1.1; font-weight: 700">Maria Exemplo</p>
+<p style="margin: 18px 0 0; font-size: 18px; color: #474d53">concluiu o curso</p>
+<h2 style="margin: 6px 0 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">Atendimento ao Cliente Remoto</h2>
+<p style="margin: 10px 0 0; font-size: 17px; color: #33393e">com carga horária de 12 horas, em 21 de outubro de 2026.</p>
+<p style="margin: 22px 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5e4d36">Competências comprovadas</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<span style="padding: 6px 12px; border-radius: 999px; background: #dfe8d3; color: #2f3d1f; font-size: 14px; font-weight: 700">Atendimento ao cliente</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #dfe8d3; color: #2f3d1f; font-size: 14px; font-weight: 700">Comunicação escrita</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #dfe8d3; color: #2f3d1f; font-size: 14px; font-weight: 700">Ferramentas de helpdesk</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 24px; margin-top: 30px">
+<div style="flex: 1 1 200px; text-align: center">
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 30px; font-weight: 700; line-height: 1">Equipe Caminho Remoto</p>
+<p style="margin: 6px 0 0; padding-top: 6px; border-top: 1.5px solid rgba(36,40,43,0.45); font-size: 13px; color: #474d53">Coordenação dos cursos</p>
+</div>
+<div style="flex: 1 1 200px; text-align: center">
+<p style="margin: 0; font-size: 13px; color: #474d53">Código do certificado</p>
+<p style="margin: 2px 0 0; font-family: 'Courier Prime', monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.06em">CR-2026-000123</p>
+</div>
+<div style="flex: 1 1 200px; display: flex; justify-content: center">
+<img src="../../../public/assets/roseta.webp" alt="" class="cr-carimbo" style="width: 132px; height: 132px; transform: rotate(-6deg)">
+</div>
+</div>
+</div>
+</article>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px 18px">
+<section aria-labelledby="titulo-sobre" class="cr-papel-branco" style="padding: 12px 14px">
+<h2 id="titulo-sobre" style="margin: 0 0 10px; font-size: 20px; font-weight: 800">Sobre este certificado</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 15px">
+<dt style="color: #474d53">Curso</dt><dd style="margin: 0; font-weight: 700"><a href="Main.dc.html">Atendimento ao Cliente Remoto</a></dd>
+<dt style="color: #474d53">Carga horária</dt><dd style="margin: 0; font-weight: 700">12 horas</dd>
+<dt style="color: #474d53">Emitido em</dt><dd style="margin: 0; font-weight: 700">21/10/2026</dd>
+<dt style="color: #474d53">Código</dt><dd style="margin: 0; font-family: 'Courier Prime', monospace; font-weight: 700">CR-2026-000123</dd>
+</dl>
+</section>
+<section aria-labelledby="titulo-pontos-cert" class="cr-papel-branco" style="padding: 12px 14px; display: flex; align-items: center; gap: 14px">
+<div style="position: relative; flex: none; width: 92px; height: 92px; display: grid; place-items: center"><img src="../../../public/assets/selo-mostarda.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><span style="position: relative; font-size: 20px; font-weight: 800">+100</span></div>
+<div>
+<h2 id="titulo-pontos-cert" style="margin: 0; font-size: 20px; font-weight: 800">Você ganhou 100 pontos</h2>
+<p style="margin: 4px 0 8px; font-size: 14px; line-height: 1.5; color: #474d53">E desbloqueou o selo Primeiro certificado.</p>
+<a href="Pontos.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700">Ver meus pontos →</a>
+</div>
+</section>
+</div>
+
+</main>
+
+<footer class="cr-kraft" style="position: relative; padding: 64px 24px 36px; text-align: center; color: #1f1a14">
+<div class="cr-borda-kraft" aria-hidden="true" style="position: absolute; top: -34px; left: 0; right: 0; height: 60px"></div>
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vagas</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Cursos</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vídeos</a><span aria-hidden="true">•</span>
+<a href="Afiliado.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Afiliados</a>
+</nav>
+<div style="margin: 18px auto 0; display: flex; align-items: center; justify-content: center; gap: 14px">
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+<span style="display: inline-block; padding: 8px 22px; border: 2px solid #1f1a14; border-radius: 50%; font-size: 18px; font-weight: 800; transform: rotate(-2deg)">Caminho Remoto</span>
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

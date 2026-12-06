@@ -1,0 +1,81 @@
+/* <search> é recente: alguns navegadores ainda o tratam como elemento em linha. */
+.busca {
+  display: block;
+}
+
+.formulario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 18px;
+  border: 1.5px solid rgba(36, 40, 43, 0.22);
+  border-radius: 999px;
+  background: #ffffff;
+  text-align: left;
+}
+
+.formulario:focus-within {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.lupa {
+  flex: none;
+  color: var(--cor-texto-secundario);
+}
+
+.campo {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.botaoRedondo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cor-texto);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.botaoTexto {
+  flex: none;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor-texto);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.botaoRedondo,
+.botaoTexto {
+  transition:
+    translate 0.15s ease,
+    scale 0.15s ease;
+}
+
+.botaoRedondo:hover,
+.botaoTexto:hover {
+  translate: 0 -2px;
+}
+
+.botaoRedondo:active,
+.botaoTexto:active {
+  scale: 0.97;
+}

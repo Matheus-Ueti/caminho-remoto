@@ -1,0 +1,15 @@
+/* Tons de texto que mantêm o contraste sobre cada papel colorido. */
+.azul {
+  --texto-rotulo: #22405f;
+  --texto-apoio: #33393e;
+}
+
+.areia {
+  --texto-rotulo: #5e4210;
+  --texto-apoio: #3d4348;
+}
+
+.salvia {
+  --texto-rotulo: #34421f;
+  --texto-apoio: #31372d;
+}

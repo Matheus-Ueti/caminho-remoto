@@ -1,0 +1,19 @@
+# Dependências
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+
+# TypeScript
+*.tsbuildinfo
+
+# Variáveis de ambiente locais (o modelo fica em .env.example)
+.env
+.env*.local
+
+# Diversos
+.DS_Store
+*.pem
+npm-debug.log*

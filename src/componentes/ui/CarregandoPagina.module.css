@@ -1,0 +1,27 @@
+.area {
+  padding-top: 16px;
+  padding-bottom: 96px;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  padding: 14px 16px;
+}
+
+.titulo {
+  width: 55%;
+  height: 30px;
+}
+
+.linha {
+  width: 90%;
+  height: 14px;
+}
+
+.linhaCurta {
+  width: 62%;
+  height: 14px;
+}

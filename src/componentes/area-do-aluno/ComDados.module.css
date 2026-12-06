@@ -1,0 +1,21 @@
+.esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.titulo {
+  width: 50%;
+  height: 26px;
+}
+
+.linha {
+  width: 88%;
+  height: 14px;
+}
+
+.linhaCurta {
+  width: 60%;
+  height: 14px;
+}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Currículo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#24282b}a:hover{color:#2f5f93}
+.cr-fundo{background:#f2eee6 url(../../../public/assets/papel-fundo.webp) repeat 0 0/512px 512px}
+.cr-borda-kraft{background:url(../../../public/assets/borda-kraft.webp) repeat-x 0 0/1200px 60px}
+.cr-kraft{background:#b98a5e url(../../../public/assets/kraft.webp) repeat 0 0/512px 512px}
+.cr-papel-branco{border:36px solid transparent;border-image:url(../../../public/assets/papel-branco.webp) 72 fill/36px stretch}
+.cr-papel-creme{border:36px solid transparent;border-image:url(../../../public/assets/papel-creme.webp) 72 fill/36px stretch}
+.cr-papel-areia{border:36px solid transparent;border-image:url(../../../public/assets/papel-areia.webp) 72 fill/36px stretch}
+.cr-item:hover{background:rgba(36,40,43,.06)}
+.cr-campo:focus{outline:2px solid #2f5f93;outline-offset:1px;border-color:#2f5f93!important}
+@keyframes cr-cair{from{opacity:0;translate:0 30px;rotate:-1.5deg}} @keyframes cr-colar{from{opacity:0;scale:1.3}}
+@keyframes cr-encher{from{scale:0 1}} @keyframes cr-carimbar{from{opacity:0;scale:1.6;rotate:-14deg}}
+.cr-entrada{animation:cr-cair .8s cubic-bezier(.2,.8,.2,1) .2s backwards}.cr-d1{animation-delay:.32s}.cr-d2{animation-delay:.44s}.cr-d3{animation-delay:.56s}.cr-d4{animation-delay:.68s}
+[role="progressbar"]>div{transform-origin:0 50%;animation:cr-encher 1.2s cubic-bezier(.2,.8,.2,1) .35s backwards}
+@supports (animation-timeline:view()){[class*="cr-papel-"]:not(.cr-entrada){animation:cr-cair linear backwards;animation-timeline:view();animation-range:entry 0% entry 75%}img[src*="fita-1"],img[src*="fita-2"]{animation:cr-colar linear backwards;animation-timeline:view();animation-range:entry 40% entry 95%}}
+[class*="cr-papel-"]{transition:translate .25s ease,rotate .25s ease}a:hover>[class*="cr-papel-"],a[class*="cr-papel-"]:hover{translate:0 -5px;rotate:-.5deg}
+a[style*="999px"],button[style*="999px"]{transition:translate .15s ease,scale .15s ease}a[style*="999px"]:hover,button[style*="999px"]:hover{translate:0 -2px}a[style*="999px"]:active,button[style*="999px"]:active{scale:.97}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+.cr-desktop{display:none!important}
+.cr-menu{display:inline-flex!important}
+.cr-lateral{max-width:none!important}
+.cr-lateral-perfil{display:none!important}
+.cr-lateral-nav{flex-direction:row!important;overflow-x:auto;padding-bottom:4px}
+.cr-lateral-nav a{flex:none;white-space:nowrap}
+[class*="cr-papel-"]{border-width:26px!important;border-image-width:26px!important}
+}
+</style>
+</helmet>
+<div class="cr-fundo" style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #24282b; overflow-x: hidden">
+
+<header style="position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 16px 24px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.02em"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#24282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29c6-2 9-5 8-9s3-7 8-7" stroke-dasharray="2.5 3.6"></path><path d="M18 13l6-6 6 6v8H18z" fill="#e4b23d"></path></svg>Caminho Remoto</a>
+<nav class="cr-desktop" aria-label="Principal" style="display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="Main.dc.html" style="text-decoration: none">Vagas</a>
+<a href="Main.dc.html" style="text-decoration: none">Cursos</a>
+<a href="Main.dc.html" style="text-decoration: none">Vídeos</a>
+<a href="Afiliado.dc.html" style="text-decoration: none">Afiliados</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="Aluno.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 700; text-decoration: none"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #c8d8ea; display: grid; place-items: center; font-size: 14px; font-weight: 800">M</span>Olá, Maria</a>
+<a href="Main.dc.html" class="cr-desktop" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #24282b; font-size: 15px; font-weight: 700; text-decoration: none">Sair</a>
+<button type="button" class="cr-menu" aria-label="Abrir menu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 2px solid #24282b; border-radius: 50%; background: transparent; color: #24282b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 96px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 28px">
+
+<aside class="cr-lateral" style="flex: 1 1 250px; max-width: 290px">
+<div class="cr-papel-branco cr-entrada" style="padding: 8px 6px 6px">
+<div class="cr-lateral-perfil" style="display: flex; align-items: center; gap: 12px; padding: 0 6px 14px; border-bottom: 1.5px dashed rgba(36,40,43,0.22)">
+<img src="../../../public/assets/avatar-vazio.webp" alt="" style="flex: none; width: 58px; height: 58px">
+<div><p style="margin: 0; font-size: 17px; font-weight: 800">Maria Exemplo</p><p style="margin: 2px 0 0; font-size: 13px; color: #474d53">130 pontos · Nível 2</p></div>
+</div>
+<nav aria-label="Área do aluno" class="cr-lateral-nav" style="display: flex; flex-direction: column; gap: 4px; padding-top: 10px">
+<a href="Aluno.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"></path></svg>Meus cursos</a>
+<a href="Pontos.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>Pontos e certificados</a>
+<a href="MeuPerfil.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Meu perfil</a>
+<a href="Curriculo.dc.html" aria-current="page" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; background: #efe3c2; font-size: 15px; font-weight: 800; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Currículo</a>
+<a href="Afiliado.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Afiliados</a>
+</nav>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<div>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg)">tenha sempre à mão</p>
+<h1 style="margin: 0; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Currículo</h1>
+<p style="margin: 8px 0 0; max-width: 560px; font-size: 16px; line-height: 1.55; color: #474d53">Envie seu arquivo ou monte o currículo aqui mesmo. Seus certificados entram sozinhos.</p>
+</div>
+
+<div style="position: relative">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 2px; left: 28px; width: 96px; transform: rotate(-8deg)">
+<div class="cr-papel-areia cr-entrada cr-d1" style="display: flex; align-items: flex-start; gap: 12px; padding: 8px 12px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5e4210" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3d3220"><strong>A candidatura acontece no site de cada vaga.</strong> Lá você envia este currículo. A gente não manda seu currículo para nenhuma empresa.</p>
+</div>
+</div>
+
+<section aria-labelledby="titulo-arquivo" class="cr-papel-branco cr-entrada cr-d2" style="padding: 14px 16px">
+<h2 id="titulo-arquivo" style="margin: 0 0 14px; font-size: 22px; font-weight: 800">Arquivo do currículo</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 12px; border-radius: 12px; background: #f3eee3">
+<img src="../../../public/assets/icone-arquivo.webp" alt="" style="flex: none; width: 64px; height: 64px">
+<div style="flex: 1 1 220px; min-width: 0">
+<p style="margin: 0; font-size: 16px; font-weight: 800; overflow-wrap: anywhere">curriculo-maria-exemplo.pdf</p>
+<p style="margin: 3px 0 0; font-size: 14px; color: #474d53">PDF · 182 KB · enviado em 15/11/2026</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Baixar</button>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Substituir</button>
+<button type="button" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #a8402a; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Remover</button>
+</div>
+</div>
+<div style="margin-top: 14px; padding: 22px 16px; border: 2px dashed rgba(36,40,43,0.32); border-radius: 14px; text-align: center; background: rgba(255,255,255,0.35)">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#474d53" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 10l5-5 5 5"></path><path d="M5 15v4h14v-4"></path></svg>
+<p style="margin: 6px 0 2px; font-size: 16px; font-weight: 700">Arraste um novo arquivo para cá</p>
+<p style="margin: 0 0 12px; font-size: 14px; color: #474d53">ou</p>
+<button type="button" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Escolher arquivo</button>
+<p style="margin: 12px 0 0; font-size: 13px; color: #474d53">PDF ou Word (.docx), até 5 MB.</p>
+</div>
+</section>
+
+<section aria-labelledby="titulo-montar" class="cr-papel-branco" style="padding: 14px 16px">
+<h2 id="titulo-montar" style="margin: 0; font-size: 22px; font-weight: 800">Monte seu currículo aqui</h2>
+<p style="margin: 6px 0 20px; font-size: 14px; color: #474d53">Preencha uma vez e baixe em PDF sempre que precisar.</p>
+
+<label for="resumo" style="display: block; margin-bottom: 6px; font-size: 16px; font-weight: 800">Resumo profissional</label>
+<textarea id="resumo" class="cr-campo" rows="4" aria-describedby="contador-resumo" defaultValue="Trabalhei com atendimento ao público em loja e estou me preparando para atuar com atendimento remoto. Gosto de resolver problemas e me comunico bem por escrito." style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; line-height: 1.5; color: #24282b; resize: vertical"></textarea>
+<p id="contador-resumo" style="margin: 6px 0 0; font-size: 13px; color: #474d53; text-align: right">161 de 500 caracteres</p>
+
+<div style="margin-top: 22px; padding-top: 18px; border-top: 1.5px dashed rgba(36,40,43,0.22)">
+<h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 800">Experiências</h3>
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #f3eee3">
+<div><p style="margin: 0; font-size: 16px; font-weight: 800">Atendente de loja</p><p style="margin: 2px 0 0; font-size: 14px; color: #474d53">Loja Exemplo · presencial · mar/2021 a jun/2024</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #33393e">Atendimento no balcão e pelo WhatsApp, trocas e controle de estoque.</p></div>
+<div style="display: flex; gap: 4px; flex: none">
+<button type="button" aria-label="Editar experiência" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #24282b; display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+<button type="button" aria-label="Remover experiência" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #a8402a; display: grid; place-items: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"></path></svg></button>
+</div>
+</div>
+<button type="button" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px dashed rgba(36,40,43,0.45); border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar experiência</button>
+</div>
+
+<div style="margin-top: 22px; padding-top: 18px; border-top: 1.5px dashed rgba(36,40,43,0.22)">
+<h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 800">Formação</h3>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="padding: 12px 14px; border-radius: 12px; background: #f3eee3"><p style="margin: 0; font-size: 16px; font-weight: 800">Ensino médio completo</p><p style="margin: 2px 0 0; font-size: 14px; color: #474d53">Escola Estadual Exemplo · concluído em 2016</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: 12px; background: #e3ead9">
+<img src="../../../public/assets/selo-salvia.webp" alt="" style="flex: none; width: 40px; height: 40px">
+<div style="flex: 1 1 220px"><p style="margin: 0; font-size: 16px; font-weight: 800">Atendimento ao Cliente Remoto</p><p style="margin: 2px 0 0; font-size: 14px; color: #31372d">Caminho Remoto · 12 horas · certificado CR-2026-000123</p></div>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2f3d1f">Entrou sozinho</span>
+</div>
+</div>
+<button type="button" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px dashed rgba(36,40,43,0.45); border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar formação</button>
+</div>
+
+<div style="margin-top: 22px; padding-top: 18px; border-top: 1.5px dashed rgba(36,40,43,0.22)">
+<h3 style="margin: 0 0 4px; font-size: 16px; font-weight: 800">Habilidades</h3>
+<p style="margin: 0 0 12px; font-size: 13px; color: #474d53">As marcadas com ✓ foram comprovadas por um certificado.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: #dfe8d3; color: #2f3d1f; font-size: 14px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Atendimento ao cliente</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: #dfe8d3; color: #2f3d1f; font-size: 14px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Comunicação escrita</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: #dfe8d3; color: #2f3d1f; font-size: 14px; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"></path></svg>Ferramentas de helpdesk</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; border: 1.5px solid rgba(36,40,43,0.35); font-size: 14px; font-weight: 600">Pacote Office</span>
+<span style="display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 999px; border: 1.5px solid rgba(36,40,43,0.35); font-size: 14px; font-weight: 600">Digitação</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+<label for="nova-habilidade" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Nova habilidade</label>
+<input id="nova-habilidade" class="cr-campo" type="text" placeholder="Ex.: Excel avançado" style="flex: 1 1 220px; min-width: 0; box-sizing: border-box; min-height: 44px; padding: 8px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 999px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Adicionar</button>
+</div>
+</div>
+
+<div style="margin-top: 22px; padding-top: 18px; border-top: 1.5px dashed rgba(36,40,43,0.22); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px 20px">
+<div>
+<h3 style="margin: 0 0 10px; font-size: 16px; font-weight: 800">Idiomas</h3>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #f3eee3"><span style="font-size: 15px; font-weight: 700">Inglês</span><span style="font-size: 14px; color: #474d53">Básico</span></div>
+<button type="button" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px dashed rgba(36,40,43,0.45); border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar idioma</button>
+</div>
+<div>
+<label for="linkedin" style="display: block; margin-bottom: 6px; font-size: 16px; font-weight: 800">LinkedIn <span style="font-size: 14px; font-weight: 500; color: #474d53">(opcional)</span></label>
+<input id="linkedin" class="cr-campo" type="url" placeholder="linkedin.com/in/seu-nome" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 16px; border-top: 1.5px dashed rgba(36,40,43,0.22)">
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"></path></svg>Baixar em PDF</button>
+<button type="button" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Salvar currículo</button>
+</div>
+</section>
+
+<section aria-labelledby="titulo-previa">
+<h2 id="titulo-previa" style="margin: 0 0 8px; font-size: 22px; font-weight: 800">Prévia do PDF</h2>
+<div style="position: relative; max-width: 620px">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 2px; left: 50%; width: 120px; transform: translateX(-50%) rotate(1deg)">
+<div class="cr-papel-branco" style="padding: 18px 22px 16px; font-size: 13px; line-height: 1.5; color: #33393e">
+<p style="margin: 0; font-size: 24px; font-weight: 800; color: #24282b; letter-spacing: -0.01em">Maria Exemplo da Silva</p>
+<p style="margin: 2px 0 12px">São Paulo, SP · (11) 91234-5678 · maria@exemplo.com.br</p>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #24282b">RESUMO</p>
+<p style="margin: 0 0 12px">Trabalhei com atendimento ao público em loja e estou me preparando para atuar com atendimento remoto.</p>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #24282b">EXPERIÊNCIA</p>
+<p style="margin: 0 0 12px"><strong style="color: #24282b">Atendente de loja</strong>, Loja Exemplo (mar/2021 a jun/2024)</p>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #24282b">FORMAÇÃO E CURSOS</p>
+<p style="margin: 0">Ensino médio completo (2016)</p>
+<p style="margin: 0 0 12px">Atendimento ao Cliente Remoto, 12 h (certificado CR-2026-000123)</p>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #24282b">HABILIDADES</p>
+<p style="margin: 0">Atendimento ao cliente ✓ · Comunicação escrita ✓ · Ferramentas de helpdesk ✓ · Pacote Office · Digitação</p>
+</div>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="cr-kraft" style="position: relative; padding: 64px 24px 36px; text-align: center; color: #1f1a14">
+<div class="cr-borda-kraft" aria-hidden="true" style="position: absolute; top: -34px; left: 0; right: 0; height: 60px"></div>
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vagas</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Cursos</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vídeos</a><span aria-hidden="true">•</span>
+<a href="Afiliado.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Afiliados</a>
+</nav>
+<div style="margin: 18px auto 0; display: flex; align-items: center; justify-content: center; gap: 14px">
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+<span style="display: inline-block; padding: 8px 22px; border: 2px solid #1f1a14; border-radius: 50%; font-size: 18px; font-weight: 800; transform: rotate(-2deg)">Caminho Remoto</span>
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

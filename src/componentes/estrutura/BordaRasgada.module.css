@@ -1,0 +1,26 @@
+/* Faixas de 2400 × 120 que se repetem na horizontal: metade dentro, metade fora da seção. */
+.borda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: 1200px 60px;
+  pointer-events: none;
+}
+
+.cima {
+  top: -26px;
+  background-image: url(/assets/borda-papel-cima.webp);
+}
+
+.baixo {
+  bottom: -28px;
+  background-image: url(/assets/borda-papel-baixo.webp);
+}
+
+.kraft {
+  top: -34px;
+  background-image: url(/assets/borda-kraft.webp);
+}

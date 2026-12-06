@@ -1,0 +1,10 @@
+.formulario {
+  max-width: 640px;
+  padding: 14px 16px;
+}
+
+.titulo {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 800;
+}

@@ -1,0 +1,43 @@
+/* Peças do programa de afiliados usadas em mais de uma tela. */
+.comoFunciona {
+  padding: 12px 14px;
+}
+
+.subtitulo {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.passos {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.passos li + li {
+  margin-top: 6px;
+}
+
+.nota {
+  margin: 12px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dica {
+  position: relative;
+}
+
+.cartaoDaDica {
+  padding: 14px 14px 12px;
+}
+
+.textoDaDica {
+  margin: 0;
+  color: #33393e;
+  font-size: 15px;
+  line-height: 1.55;
+}

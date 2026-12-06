@@ -1,0 +1,57 @@
+.cartao {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cartao:hover {
+  color: inherit;
+}
+
+.papel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 12px 8px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.empresa {
+  margin: 4px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.25);
+}
+
+.salario {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.semSalario {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.verVaga {
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+}

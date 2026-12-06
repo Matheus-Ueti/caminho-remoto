@@ -1,0 +1,61 @@
+.paginacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.intervalo {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.passo,
+.numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 2px solid var(--cor-texto);
+  background: transparent;
+  color: var(--cor-texto);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.passo {
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.numero {
+  width: 44px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.numero[aria-current="page"] {
+  background: var(--cor-texto);
+  color: #ffffff;
+}
+
+.desligado {
+  opacity: 0.4;
+}
+
+.reticencias {
+  padding: 0 4px;
+  font-weight: 800;
+}

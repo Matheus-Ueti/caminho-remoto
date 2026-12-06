@@ -1,0 +1,14 @@
+.fundo,
+.camada {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: var(--posicao-da-colagem);
+  background-size: cover;
+  pointer-events: none;
+}
+
+.fundo {
+  background-color: #cbd9e6;
+  background-image: url(/assets/heroi-fundo.webp);
+}

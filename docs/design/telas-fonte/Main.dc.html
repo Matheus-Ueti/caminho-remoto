@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Caminho Remoto: página inicial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#24282b}a:hover{color:#2f5f93}
+.cr-fundo{background:#f2eee6 url(../../../public/assets/papel-fundo.webp) repeat 0 0/512px 512px}
+.cr-heroi-img{background:#cbd9e6 url(../../../public/assets/heroi-fundo.webp) no-repeat 72% 35%/cover}
+.cr-nuvem-a{background-image:url(../../../public/assets/heroi-nuvem-a.webp);animation:cr-deriva 11s ease-in-out infinite}
+.cr-nuvem-b{background-image:url(../../../public/assets/heroi-nuvem-b.webp);animation:cr-deriva 14s ease-in-out -5s infinite reverse}
+.cr-capelo{background-image:url(../../../public/assets/heroi-capelo.webp);animation:cr-boiar 2.4s steps(1,end) infinite}
+.cr-raios{background-image:url(../../../public/assets/heroi-raios.webp);animation:cr-piscar 1.8s steps(1,end) infinite}
+.cr-brilhos{background-image:url(../../../public/assets/heroi-brilhos.webp);animation:cr-piscar 2.6s steps(1,end) -1.2s infinite}
+.cr-borda-cima{background:url(../../../public/assets/borda-papel-cima.webp) repeat-x 0 0/1200px 60px}
+.cr-borda-baixo{background:url(../../../public/assets/borda-papel-baixo.webp) repeat-x 0 0/1200px 60px}
+.cr-borda-kraft{background:url(../../../public/assets/borda-kraft.webp) repeat-x 0 0/1200px 60px}
+.cr-kraft{background:#b98a5e url(../../../public/assets/kraft.webp) repeat 0 0/512px 512px}
+.cr-papel-branco{border:36px solid transparent;border-image:url(../../../public/assets/papel-branco.webp) 72 fill/36px stretch}
+.cr-papel-creme{border:36px solid transparent;border-image:url(../../../public/assets/papel-creme.webp) 72 fill/36px stretch}
+.cr-papel-azul{border:36px solid transparent;border-image:url(../../../public/assets/papel-azul.webp) 72 fill/36px stretch}
+.cr-papel-salvia{border:36px solid transparent;border-image:url(../../../public/assets/papel-salvia.webp) 72 fill/36px stretch}
+.cr-papel-areia{border:36px solid transparent;border-image:url(../../../public/assets/papel-areia.webp) 72 fill/36px stretch}
+.cr-busca:focus-within{box-shadow:0 0 0 3px rgba(47,95,147,.35)}
+.cr-rolagem{scrollbar-width:thin}
+.cr-camada{position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;background-position:72% 35%;background-size:cover}
+@keyframes cr-deriva{50%{translate:26px 0}} @keyframes cr-piscar{50%{opacity:.25}}
+@keyframes cr-boiar{0%{translate:0 0}25%{translate:4px -8px}50%{translate:0 -13px}75%{translate:-4px -6px}}
+@keyframes cr-cair{from{opacity:0;translate:0 30px;rotate:-1.5deg}} @keyframes cr-colar{from{opacity:0;scale:1.3}}
+.cr-entrada{animation:cr-cair .8s cubic-bezier(.2,.8,.2,1) .2s backwards}
+@supports (animation-timeline:view()){[class*="cr-papel-"]:not(.cr-entrada){animation:cr-cair linear backwards;animation-timeline:view();animation-range:entry 0% entry 75%}img[src*="fita-1"],img[src*="fita-2"]{animation:cr-colar linear backwards;animation-timeline:view();animation-range:entry 40% entry 95%}}
+[class*="cr-papel-"]{transition:translate .25s ease,rotate .25s ease}a:hover>[class*="cr-papel-"],a[class*="cr-papel-"]:hover{translate:0 -5px;rotate:-.5deg}
+a[style*="999px"],button[style*="999px"]{transition:translate .15s ease,scale .15s ease}a[style*="999px"]:hover,button[style*="999px"]:hover{translate:0 -2px}a[style*="999px"]:active,button[style*="999px"]:active{scale:.97}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+.cr-desktop{display:none!important}
+.cr-menu{display:inline-flex!important}
+.cr-heroi-img,.cr-camada{bottom:auto!important;height:340px}
+.cr-heroi-borda{top:312px!important;bottom:auto!important}
+.cr-heroi-conteudo{padding-top:250px!important;min-height:0!important}
+.cr-icone-passo{width:84px!important;height:84px!important}
+[class*="cr-papel-"]{border-width:26px!important;border-image-width:26px!important}
+}
+</style>
+</helmet>
+<div class="cr-fundo" style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #24282b; overflow-x: hidden">
+
+<header style="position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 16px 24px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#24282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29c6-2 9-5 8-9s3-7 8-7" stroke-dasharray="2.5 3.6"></path><path d="M18 13l6-6 6 6v8H18z" fill="#e4b23d"></path></svg>
+Caminho Remoto</a>
+<nav class="cr-desktop" aria-label="Principal" style="display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="#vagas" style="text-decoration: none">Vagas</a>
+<a href="#cursos" style="text-decoration: none">Cursos</a>
+<a href="#videos" style="text-decoration: none">Vídeos</a>
+<a href="#" style="text-decoration: none">Afiliados</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<sc-if value="{{ deslogado }}" hint-placeholder-val="{{ true }}">
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 700; text-decoration: none">Entrar</a>
+<a href="#" class="cr-desktop" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #24282b; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none">Criar conta</a>
+</sc-if>
+<sc-if value="{{ logado }}" hint-placeholder-val="{{ false }}">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 700; text-decoration: none"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #c8d8ea; display: grid; place-items: center; font-size: 14px; font-weight: 800">M</span>Olá, Maria</a>
+<a href="#" class="cr-desktop" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #24282b; font-size: 15px; font-weight: 700; text-decoration: none">Sair</a>
+</sc-if>
+<button type="button" class="cr-menu" aria-label="Abrir menu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 2px solid #24282b; border-radius: 50%; background: transparent; color: #24282b; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<section aria-labelledby="titulo-heroi" style="position: relative; z-index: 2">
+<div class="cr-heroi-img" style="position: absolute; inset: 0"></div>
+<div class="cr-camada cr-nuvem-a" aria-hidden="true"></div>
+<div class="cr-camada cr-nuvem-b" aria-hidden="true"></div>
+<div class="cr-camada cr-raios" aria-hidden="true"></div>
+<div class="cr-camada cr-brilhos" aria-hidden="true"></div>
+<div class="cr-camada cr-capelo" aria-hidden="true"></div>
+<div class="cr-borda-cima" aria-hidden="true" style="position: absolute; top: -26px; left: 0; right: 0; height: 60px"></div>
+<div class="cr-borda-baixo cr-heroi-borda" aria-hidden="true" style="position: absolute; bottom: -28px; left: 0; right: 0; height: 60px"></div>
+<div class="cr-heroi-conteudo" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px 84px; min-height: 600px; box-sizing: border-box; display: flex; align-items: flex-end">
+<div class="cr-papel-branco cr-entrada" style="width: 100%; max-width: 620px; box-sizing: border-box; padding: 10px 18px 14px; transform: rotate(-0.6deg)">
+<p style="margin: 0 0 6px; font-family: Caveat, cursive; font-size: 26px; font-weight: 700; color: #a8402a">vagas home office + cursos com certificado</p>
+<h1 id="titulo-heroi" style="margin: 0; font-size: clamp(34px, 3.6vw + 10px, 56px); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em">Ache a vaga.<br>Aprenda o que ela pede.</h1>
+<p style="margin: 16px 0 22px; max-width: 470px; font-size: 17px; line-height: 1.55; color: #474d53">Vagas de trabalho remoto do Brasil todo e cursos para estudar o que essas vagas costumam pedir.</p>
+<form role="search" onSubmit="{{ buscar }}" class="cr-busca" style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; border: 1.5px solid rgba(36,40,43,0.18); border-radius: 999px; background: #ffffff">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#474d53" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="busca-heroi" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Buscar vagas pelo título</label>
+<input id="busca-heroi" type="search" placeholder="Que vaga você procura? Ex.: atendimento" style="flex: 1; min-width: 0; padding: 10px 0; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: 15px; color: #24282b">
+<button type="submit" aria-label="Buscar vagas" style="flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #24282b; color: #ffffff; display: grid; place-items: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+<p style="margin: 12px 6px 0; font-size: 14px; color: #474d53">Experimente: <a href="#">atendimento</a> · <a href="#">administrativo</a> · <a href="#">dados</a></p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="titulo-como" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 26px">
+<div>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg)">do jeito mais simples</p>
+<h2 id="titulo-como" style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; letter-spacing: -0.02em">Como funciona</h2>
+</div>
+<p style="margin: 0; max-width: 400px; font-size: 16px; line-height: 1.55; color: #474d53">Quatro passos, no seu ritmo. A candidatura acontece sempre no site original da vaga.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px 22px">
+<div style="position: relative">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 118px; transform: translateX(-50%) rotate(-3deg)">
+<div class="cr-papel-creme" style="height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 12px 14px">
+<img class="cr-icone-passo" src="../../../public/assets/icone-vaga.webp" alt="" style="flex: none; width: 132px; height: 132px">
+<div>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #5e4d36">PASSO 1</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; line-height: 1.15; font-weight: 800">Veja vagas remotas</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #474d53">Vagas home office do Brasil todo, atualizadas a cada 6 horas.</p>
+</div>
+</div>
+</div>
+<div style="position: relative">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 104px; transform: translateX(-50%) rotate(2deg)">
+<div class="cr-papel-azul" style="height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 12px 14px">
+<img class="cr-icone-passo" src="../../../public/assets/icone-estudo.webp" alt="" style="flex: none; width: 132px; height: 132px">
+<div>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #2c4a6b">PASSO 2</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; line-height: 1.15; font-weight: 800">Descubra o que estudar</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3d4348">Veja os temas que costumam aparecer nas vagas da área que você quer.</p>
+</div>
+</div>
+</div>
+<div style="position: relative">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 104px; transform: translateX(-50%) rotate(-2deg)">
+<div class="cr-papel-salvia" style="height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 12px 14px">
+<img class="cr-icone-passo" src="../../../public/assets/icone-certificado.webp" alt="" style="flex: none; width: 132px; height: 132px">
+<div>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #3c4a2e">PASSO 3</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; line-height: 1.15; font-weight: 800">Faça o curso</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3a4036">Estude no seu ritmo e receba o certificado quando terminar.</p>
+</div>
+</div>
+</div>
+<div style="position: relative">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 118px; transform: translateX(-50%) rotate(3deg)">
+<div class="cr-papel-areia" style="height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 12px 14px">
+<img class="cr-icone-passo" src="../../../public/assets/icone-candidatura.webp" alt="" style="flex: none; width: 132px; height: 132px">
+<div>
+<p style="margin: 0 0 4px; font-family: 'Courier Prime', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #6a4a18">PASSO 4</p>
+<h3 style="margin: 0 0 6px; font-size: 22px; line-height: 1.15; font-weight: 800">Candidate-se</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #474d53">A candidatura é feita no site original da vaga. A gente te leva até lá.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="vagas" aria-labelledby="titulo-vagas" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 26px">
+<div>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg)">atualizadas a cada 6 horas</p>
+<h2 id="titulo-vagas" style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; letter-spacing: -0.02em">Vagas home office recentes</h2>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 700">Ver todas as vagas <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px 20px">
+<a href="#" style="position: relative; display: block; color: inherit; text-decoration: none">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 8px; left: 26px; width: 92px; transform: rotate(-7deg)">
+<div class="cr-papel-branco" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 8px">
+<div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Atendente de Suporte ao Cliente</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Conecta Atendimento · Brasil</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #c8d8ea; color: #22405f; font-size: 12px; font-weight: 700">Home office</span><span style="padding: 5px 10px; border-radius: 999px; background: #efe1c0; color: #5e4210; font-size: 12px; font-weight: 700">CLT</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(36,40,43,0.25)"><span style="font-size: 16px; font-weight: 800">R$ 2.100/mês</span><span style="font-size: 14px; font-weight: 700">Ver vaga →</span></div>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; color: inherit; text-decoration: none">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 6px; right: 28px; width: 100px; transform: rotate(5deg)">
+<div class="cr-papel-branco" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 8px">
+<div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Assistente Administrativo Júnior</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Empresa não informada · São Paulo, SP</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #c8d8ea; color: #22405f; font-size: 12px; font-weight: 700">Home office</span><span style="padding: 5px 10px; border-radius: 999px; background: #efe1c0; color: #5e4210; font-size: 12px; font-weight: 700">PJ</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(36,40,43,0.25)"><span style="font-size: 14px; color: #474d53">Salário não informado</span><span style="font-size: 14px; font-weight: 700">Ver vaga →</span></div>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; color: inherit; text-decoration: none">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 8px; left: 30px; width: 92px; transform: rotate(-4deg)">
+<div class="cr-papel-branco" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 8px">
+<div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Analista de Dados Júnior</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Nuvem Análises · Brasil</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #c8d8ea; color: #22405f; font-size: 12px; font-weight: 700">Home office</span><span style="padding: 5px 10px; border-radius: 999px; background: #efe1c0; color: #5e4210; font-size: 12px; font-weight: 700">CLT</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(36,40,43,0.25)"><span style="font-size: 16px; font-weight: 800">R$ 3.400/mês</span><span style="font-size: 14px; font-weight: 700">Ver vaga →</span></div>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; color: inherit; text-decoration: none">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 6px; right: 34px; width: 100px; transform: rotate(4deg)">
+<div class="cr-papel-branco" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 8px">
+<div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Operador de Chat (Atendimento)</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Rede Bem Atender · Curitiba, PR</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #c8d8ea; color: #22405f; font-size: 12px; font-weight: 700">Home office</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(36,40,43,0.25)"><span style="font-size: 14px; color: #474d53">Salário não informado</span><span style="font-size: 14px; font-weight: 700">Ver vaga →</span></div>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; color: inherit; text-decoration: none">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 8px; left: 24px; width: 92px; transform: rotate(-6deg)">
+<div class="cr-papel-branco" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 8px">
+<div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Auxiliar Financeiro</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Contábil Norte · Belém, PA</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #c8d8ea; color: #22405f; font-size: 12px; font-weight: 700">Home office</span><span style="padding: 5px 10px; border-radius: 999px; background: #efe1c0; color: #5e4210; font-size: 12px; font-weight: 700">CLT</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(36,40,43,0.25)"><span style="font-size: 16px; font-weight: 800">R$ 1.950/mês</span><span style="font-size: 14px; font-weight: 700">Ver vaga →</span></div>
+</div>
+</a>
+<a href="#" style="position: relative; display: block; color: inherit; text-decoration: none">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 6px; right: 26px; width: 100px; transform: rotate(6deg)">
+<div class="cr-papel-branco" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 8px">
+<div><h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 800">Assistente de Vendas Interno</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Loja Digital Sul · Brasil</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; border-radius: 999px; background: #c8d8ea; color: #22405f; font-size: 12px; font-weight: 700">Home office</span><span style="padding: 5px 10px; border-radius: 999px; background: #efe1c0; color: #5e4210; font-size: 12px; font-weight: 700">PJ</span></div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1.5px dashed rgba(36,40,43,0.25)"><span style="font-size: 14px; color: #474d53">Salário não informado</span><span style="font-size: 14px; font-weight: 700">Ver vaga →</span></div>
+</div>
+</a>
+</div>
+</section>
+
+<section id="cursos" aria-labelledby="titulo-cursos" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 26px">
+<div>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg)">com certificado no final</p>
+<h2 id="titulo-cursos" style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; letter-spacing: -0.02em">Cursos para começar</h2>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 700">Ver todos os cursos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px 20px">
+<article style="position: relative">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 112px; transform: translateX(-50%) rotate(2deg)">
+<div class="cr-papel-azul" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #22405f">Atendimento</span><span style="display: inline-block; transform: rotate(-5deg); padding: 2px 8px; border: 2px solid #a8402a; border-radius: 6px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #a8402a">EXEMPLO</span></div>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em">Atendimento ao Cliente Remoto</h3>
+<p style="margin: 0; font-size: 14px; color: #33393e">12 horas · 26 aulas · Primeiro emprego</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #33393e"><strong style="color: #24282b">O certificado comprova:</strong> atendimento ao cliente, comunicação escrita e ferramentas de helpdesk.</p>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1.5px dashed rgba(36,40,43,0.28)"><div><span style="display: block; font-size: 12px; color: #33393e">Certificado incluso</span><span style="font-size: 22px; font-weight: 800">R$ 197,00</span></div><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #24282b; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none">Ver curso</a></div>
+</div>
+</article>
+<article style="position: relative">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 104px; transform: translateX(-50%) rotate(-3deg)">
+<div class="cr-papel-areia" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5e4210">Administrativo</span><span style="display: inline-block; transform: rotate(4deg); padding: 2px 8px; border: 2px solid #a8402a; border-radius: 6px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #a8402a">EXEMPLO</span></div>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em">Assistente Administrativo Digital</h3>
+<p style="margin: 0; font-size: 14px; color: #3d4348">16 horas · 28 aulas · Júnior</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3d4348"><strong style="color: #24282b">O certificado comprova:</strong> planilhas, organização administrativa e comunicação escrita.</p>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1.5px dashed rgba(36,40,43,0.28)"><div><span style="display: block; font-size: 12px; color: #3d4348">Certificado incluso</span><span style="font-size: 22px; font-weight: 800">R$ 247,00</span></div><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #24282b; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none">Ver curso</a></div>
+</div>
+</article>
+<article style="position: relative">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 112px; transform: translateX(-50%) rotate(-1deg)">
+<div class="cr-papel-salvia" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #34421f">Dados</span><span style="display: inline-block; transform: rotate(-3deg); padding: 2px 8px; border: 2px solid #a8402a; border-radius: 6px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #9a3a25">EXEMPLO</span></div>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.15; font-weight: 800; letter-spacing: -0.01em">Dados para Iniciantes</h3>
+<p style="margin: 0; font-size: 14px; color: #31372d">20 horas · 30 aulas · Júnior</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #31372d"><strong style="color: #24282b">O certificado comprova:</strong> planilhas, análise de dados básica e visualização de dados.</p>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1.5px dashed rgba(36,40,43,0.28)"><div><span style="display: block; font-size: 12px; color: #31372d">Certificado incluso</span><span style="font-size: 22px; font-weight: 800">R$ 297,00</span></div><a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #24282b; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none">Ver curso</a></div>
+</div>
+</article>
+</div>
+</section>
+
+<section id="videos" aria-labelledby="titulo-videos" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 22px">
+<div>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg)">dicas rápidas, direto dos Shorts</p>
+<h2 id="titulo-videos" style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; letter-spacing: -0.02em">Vídeos curtos <span style="display: inline-block; transform: rotate(-4deg); padding: 2px 8px; border: 2px solid #a8402a; border-radius: 6px; font-family: 'Courier Prime', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #a8402a">EXEMPLO</span></h2>
+</div>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 700">Ver todos os vídeos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="cr-rolagem" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px">
+<div style="position: relative; flex: 0 0 min(78%, 300px); scroll-snap-align: start">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 6px; left: 50%; width: 96px; transform: translateX(-50%) rotate(-3deg)">
+<div class="cr-papel-branco" style="padding: 8px 6px 8px">
+<div style="position: relative; aspect-ratio: 9 / 13; border-radius: 4px; background: #c8d8ea; display: flex; align-items: center; justify-content: center">
+<button type="button" disabled aria-label="Vídeo em breve" style="width: 64px; height: 64px; border: 0; border-radius: 50%; background: rgba(36,40,43,0.55); color: #ffffff; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+<div style="position: absolute; top: 8px; right: 6px; width: 86px; height: 86px; transform: rotate(10deg); display: grid; place-items: center"><img src="../../../public/assets/selo-mostarda.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><span style="position: relative; font-family: Caveat, cursive; font-size: 22px; font-weight: 700; line-height: 0.9; text-align: center">em<br>breve</span></div>
+</div>
+<p style="margin: 12px 4px 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #474d53">Atendimento</p>
+<h3 style="margin: 0 4px; font-size: 17px; line-height: 1.3; font-weight: 700">Como funciona um atendimento remoto?</h3>
+</div>
+</div>
+<div style="position: relative; flex: 0 0 min(78%, 300px); scroll-snap-align: start">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 6px; left: 50%; width: 106px; transform: translateX(-50%) rotate(3deg)">
+<div class="cr-papel-branco" style="padding: 8px 6px 8px">
+<div style="position: relative; aspect-ratio: 9 / 13; border-radius: 4px; background: #eedcbd; display: flex; align-items: center; justify-content: center">
+<button type="button" disabled aria-label="Vídeo em breve" style="width: 64px; height: 64px; border: 0; border-radius: 50%; background: rgba(36,40,43,0.55); color: #ffffff; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+<div style="position: absolute; top: 8px; right: 6px; width: 86px; height: 86px; transform: rotate(-8deg); display: grid; place-items: center"><img src="../../../public/assets/selo-mostarda.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><span style="position: relative; font-family: Caveat, cursive; font-size: 22px; font-weight: 700; line-height: 0.9; text-align: center">em<br>breve</span></div>
+</div>
+<p style="margin: 12px 4px 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #474d53">Administrativo</p>
+<h3 style="margin: 0 4px; font-size: 17px; line-height: 1.3; font-weight: 700">Como organizar uma rotina de trabalho em casa?</h3>
+</div>
+</div>
+<div style="position: relative; flex: 0 0 min(78%, 300px); scroll-snap-align: start">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 6px; left: 50%; width: 96px; transform: translateX(-50%) rotate(-2deg)">
+<div class="cr-papel-branco" style="padding: 8px 6px 8px">
+<div style="position: relative; aspect-ratio: 9 / 13; border-radius: 4px; background: #c3cfb4; display: flex; align-items: center; justify-content: center">
+<button type="button" disabled aria-label="Vídeo em breve" style="width: 64px; height: 64px; border: 0; border-radius: 50%; background: rgba(36,40,43,0.55); color: #ffffff; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+<div style="position: absolute; top: 8px; right: 6px; width: 86px; height: 86px; transform: rotate(6deg); display: grid; place-items: center"><img src="../../../public/assets/selo-mostarda.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><span style="position: relative; font-family: Caveat, cursive; font-size: 22px; font-weight: 700; line-height: 0.9; text-align: center">em<br>breve</span></div>
+</div>
+<p style="margin: 12px 4px 2px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #474d53">Dados</p>
+<h3 style="margin: 0 4px; font-size: 17px; line-height: 1.3; font-weight: 700">Por onde começar a estudar análise de dados?</h3>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="titulo-convite" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 128px">
+<div style="position: relative">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 2px; left: 6%; width: 120px; transform: rotate(-8deg)">
+<img src="../../../public/assets/fita-2.webp" alt="" style="position: absolute; z-index: 2; top: 2px; right: 6%; width: 104px; transform: rotate(7deg)">
+<div class="cr-papel-areia" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px 22px">
+<img src="../../../public/assets/icone-capelo.webp" alt="" style="flex: none; width: 150px; height: 150px">
+<div style="flex: 1 1 320px">
+<h2 id="titulo-convite" style="margin: 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Crie sua conta grátis</h2>
+<p style="margin: 8px 0 0; max-width: 460px; font-size: 16px; line-height: 1.55; color: #474d53">Acompanhe seus cursos, seu progresso e seus certificados em um só lugar.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #24282b; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">Criar conta</a>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid #24282b; font-size: 16px; font-weight: 700; text-decoration: none">Já tenho conta</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="cr-kraft" style="position: relative; padding: 72px 24px 40px; text-align: center; color: #1f1a14">
+<div class="cr-borda-kraft" aria-hidden="true" style="position: absolute; top: -34px; left: 0; right: 0; height: 60px"></div>
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="#vagas" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vagas</a><span aria-hidden="true">•</span>
+<a href="#cursos" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Cursos</a><span aria-hidden="true">•</span>
+<a href="#videos" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vídeos</a><span aria-hidden="true">•</span>
+<a href="#" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Afiliados</a>
+</nav>
+<div style="margin: 22px auto 0; display: flex; align-items: center; justify-content: center; gap: 14px">
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+<span style="display: inline-block; padding: 8px 22px; border: 2px solid #1f1a14; border-radius: 50%; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; transform: rotate(-2deg)">Caminho Remoto</span>
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+</div>
+<p style="margin: 20px auto 0; max-width: 520px; font-size: 13px; line-height: 1.5">As candidaturas acontecem no site original de cada vaga.</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"logado":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const logado = this.props.logado ?? false;
+    return {
+      logado: logado,
+      deslogado: !logado,
+      buscar: (evento) => { evento.preventDefault(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

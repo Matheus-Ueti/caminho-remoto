@@ -1,0 +1,43 @@
+.envoltorio {
+  position: relative;
+}
+
+.convite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 16px 22px;
+}
+
+.icone {
+  flex: none;
+  width: 150px;
+  height: 150px;
+}
+
+.textos {
+  flex: 1 1 320px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.texto {
+  max-width: 460px;
+  margin: 8px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

@@ -1,0 +1,91 @@
+/* Tela inteira no estilo do aviso do login: colagem ao fundo e um cartão branco por cima. */
+.tela {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.conteudo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100vh;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.voltar {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(247, 243, 235, 0.94);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.centro {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.cartao {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px 18px 16px;
+  transform: rotate(-0.5deg);
+}
+
+.selo {
+  margin: 24px 0 8px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(30px, 2.6vw + 10px, 42px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.texto {
+  margin: 10px 0 22px;
+  color: var(--cor-texto-secundario);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* `.tela` na frente para vencer o CSS dos componentes da colagem e da borda. */
+.tela .bordaDoCelular {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .tela .colagemNoCelular {
+    bottom: auto;
+    height: 230px;
+  }
+
+  .tela .bordaDoCelular {
+    display: block;
+    top: 202px;
+    bottom: auto;
+  }
+
+  .centro {
+    align-items: flex-start;
+    padding-top: 118px;
+  }
+}

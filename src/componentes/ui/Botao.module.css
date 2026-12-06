@@ -1,0 +1,112 @@
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    translate 0.15s ease,
+    scale 0.15s ease;
+}
+
+.botao:hover {
+  translate: 0 -2px;
+}
+
+.botao:active {
+  scale: 0.97;
+}
+
+.botao:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  translate: none;
+  scale: none;
+}
+
+/* Tamanhos: o menor ainda tem 44 px, o mínimo para o toque. */
+.pequeno {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.medio {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+
+.grande {
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.principal {
+  border: 0;
+  background: var(--cor-texto);
+  color: #ffffff;
+}
+
+.principal:hover {
+  color: #ffffff;
+}
+
+.secundario {
+  border: 2px solid var(--cor-texto);
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.perigoso {
+  border: 2px solid var(--cor-anotacao);
+  background: transparent;
+  color: var(--cor-anotacao);
+}
+
+.perigoso:hover {
+  color: var(--cor-anotacao);
+}
+
+.tracejado {
+  border: 2px dashed rgba(36, 40, 43, 0.45);
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.claro {
+  border: 0;
+  background: rgba(36, 40, 43, 0.07);
+  color: var(--cor-texto);
+}
+
+/* Parece um link sublinhado, mas continua com a área de toque de um botão. */
+.texto {
+  padding-inline: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cor-texto);
+  text-decoration: underline;
+}
+
+.textoPerigoso {
+  padding-inline: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--cor-anotacao);
+}
+
+.textoPerigoso:hover {
+  color: var(--cor-anotacao);
+}
+
+.larguraTotal {
+  width: 100%;
+}

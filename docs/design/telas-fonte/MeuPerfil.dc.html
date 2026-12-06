@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meu perfil: foto, dados pessoais e endereço</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#24282b}a:hover{color:#2f5f93}
+.cr-fundo{background:#f2eee6 url(../../../public/assets/papel-fundo.webp) repeat 0 0/512px 512px}
+.cr-borda-kraft{background:url(../../../public/assets/borda-kraft.webp) repeat-x 0 0/1200px 60px}
+.cr-kraft{background:#b98a5e url(../../../public/assets/kraft.webp) repeat 0 0/512px 512px}
+.cr-papel-branco{border:36px solid transparent;border-image:url(../../../public/assets/papel-branco.webp) 72 fill/36px stretch}
+.cr-papel-creme{border:36px solid transparent;border-image:url(../../../public/assets/papel-creme.webp) 72 fill/36px stretch}
+.cr-papel-areia{border:36px solid transparent;border-image:url(../../../public/assets/papel-areia.webp) 72 fill/36px stretch}
+.cr-item:hover{background:rgba(36,40,43,.06)}
+.cr-campo:focus{outline:2px solid #2f5f93;outline-offset:1px;border-color:#2f5f93!important}
+@keyframes cr-cair{from{opacity:0;translate:0 30px;rotate:-1.5deg}} @keyframes cr-colar{from{opacity:0;scale:1.3}}
+@keyframes cr-encher{from{scale:0 1}} @keyframes cr-carimbar{from{opacity:0;scale:1.6;rotate:-14deg}}
+.cr-entrada{animation:cr-cair .8s cubic-bezier(.2,.8,.2,1) .2s backwards}.cr-d1{animation-delay:.32s}.cr-d2{animation-delay:.44s}.cr-d3{animation-delay:.56s}.cr-d4{animation-delay:.68s}
+[role="progressbar"]>div{transform-origin:0 50%;animation:cr-encher 1.2s cubic-bezier(.2,.8,.2,1) .35s backwards}
+@supports (animation-timeline:view()){[class*="cr-papel-"]:not(.cr-entrada){animation:cr-cair linear backwards;animation-timeline:view();animation-range:entry 0% entry 75%}img[src*="fita-1"],img[src*="fita-2"]{animation:cr-colar linear backwards;animation-timeline:view();animation-range:entry 40% entry 95%}}
+[class*="cr-papel-"]{transition:translate .25s ease,rotate .25s ease}a:hover>[class*="cr-papel-"],a[class*="cr-papel-"]:hover{translate:0 -5px;rotate:-.5deg}
+a[style*="999px"],button[style*="999px"]{transition:translate .15s ease,scale .15s ease}a[style*="999px"]:hover,button[style*="999px"]:hover{translate:0 -2px}a[style*="999px"]:active,button[style*="999px"]:active{scale:.97}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+.cr-desktop{display:none!important}
+.cr-menu{display:inline-flex!important}
+.cr-lateral{max-width:none!important}
+.cr-lateral-perfil{display:none!important}
+.cr-lateral-nav{flex-direction:row!important;overflow-x:auto;padding-bottom:4px}
+.cr-lateral-nav a{flex:none;white-space:nowrap}
+[class*="cr-papel-"]{border-width:26px!important;border-image-width:26px!important}
+}
+</style>
+</helmet>
+<div class="cr-fundo" style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #24282b; overflow-x: hidden">
+
+<header style="position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 16px 24px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.02em"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#24282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29c6-2 9-5 8-9s3-7 8-7" stroke-dasharray="2.5 3.6"></path><path d="M18 13l6-6 6 6v8H18z" fill="#e4b23d"></path></svg>Caminho Remoto</a>
+<nav class="cr-desktop" aria-label="Principal" style="display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="Main.dc.html" style="text-decoration: none">Vagas</a>
+<a href="Main.dc.html" style="text-decoration: none">Cursos</a>
+<a href="Main.dc.html" style="text-decoration: none">Vídeos</a>
+<a href="Afiliado.dc.html" style="text-decoration: none">Afiliados</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="Aluno.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; font-size: 15px; font-weight: 700; text-decoration: none"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #c8d8ea; display: grid; place-items: center; font-size: 14px; font-weight: 800">M</span>Olá, Maria</a>
+<a href="Main.dc.html" class="cr-desktop" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid #24282b; font-size: 15px; font-weight: 700; text-decoration: none">Sair</a>
+<button type="button" class="cr-menu" aria-label="Abrir menu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 2px solid #24282b; border-radius: 50%; background: transparent; color: #24282b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 96px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 28px">
+
+<aside class="cr-lateral" style="flex: 1 1 250px; max-width: 290px">
+<div class="cr-papel-branco cr-entrada" style="padding: 8px 6px 6px">
+<div class="cr-lateral-perfil" style="display: flex; align-items: center; gap: 12px; padding: 0 6px 14px; border-bottom: 1.5px dashed rgba(36,40,43,0.22)">
+<img src="../../../public/assets/avatar-vazio.webp" alt="" style="flex: none; width: 58px; height: 58px">
+<div><p style="margin: 0; font-size: 17px; font-weight: 800">Maria Exemplo</p><p style="margin: 2px 0 0; font-size: 13px; color: #474d53">130 pontos · Nível 2</p></div>
+</div>
+<nav aria-label="Área do aluno" class="cr-lateral-nav" style="display: flex; flex-direction: column; gap: 4px; padding-top: 10px">
+<a href="Aluno.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"></path></svg>Meus cursos</a>
+<a href="Pontos.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14L7 22l5-3 5 3-1.5-8"></path></svg>Pontos e certificados</a>
+<a href="MeuPerfil.dc.html" aria-current="page" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; background: #efe3c2; font-size: 15px; font-weight: 800; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Meu perfil</a>
+<a href="Curriculo.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Currículo</a>
+<a href="Afiliado.dc.html" class="cr-item" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Afiliados</a>
+</nav>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+<div>
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg)">seus dados, do seu jeito</p>
+<h1 style="margin: 0; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Meu perfil</h1>
+<p style="margin: 8px 0 0; max-width: 520px; font-size: 16px; line-height: 1.55; color: #474d53">Mantenha seus dados atualizados. Você pode mudar tudo quando quiser.</p>
+</div>
+<div style="min-width: 220px; flex: 0 1 280px">
+<div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; margin-bottom: 6px"><span>Perfil completo</span><span>75%</span></div>
+<div role="progressbar" aria-label="Perfil completo" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="height: 12px; border-radius: 999px; background: rgba(36,40,43,0.12); overflow: hidden"><div style="width: 75%; height: 100%; border-radius: 999px; background: #4a7cb2"></div></div>
+</div>
+</div>
+
+<section aria-labelledby="titulo-foto" style="position: relative">
+<img src="../../../public/assets/fita-1.webp" alt="" style="position: absolute; z-index: 2; top: 4px; left: 50%; width: 116px; transform: translateX(-50%) rotate(-2deg)">
+<div class="cr-papel-branco cr-entrada cr-d1" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 14px 16px">
+<div style="position: relative; flex: none; width: 132px; height: 132px">
+<img src="../../../public/assets/avatar-vazio.webp" alt="Você ainda não tem foto de perfil" style="width: 132px; height: 132px">
+<span aria-hidden="true" style="position: absolute; right: 2px; bottom: 6px; width: 40px; height: 40px; border-radius: 50%; background: #24282b; color: #ffffff; display: grid; place-items: center; border: 3px solid #f7f3eb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<h2 id="titulo-foto" style="margin: 0; font-size: 22px; font-weight: 800">Foto de perfil</h2>
+<p style="margin: 6px 0 14px; font-size: 15px; line-height: 1.55; color: #474d53">Use uma foto do rosto, com boa luz e fundo simples. JPG ou PNG, até 5 MB.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>Enviar foto</button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Usar a câmera</button>
+</div>
+</div>
+<p style="flex: 1 1 100%; margin: 0; padding: 10px 14px; border-radius: 10px; background: #f6e3a8; font-size: 14px; color: #4a3610"><strong>Falta só a foto</strong> para completar seu perfil.</p>
+</div>
+</section>
+
+<section aria-labelledby="titulo-dados" class="cr-papel-branco cr-entrada cr-d2" style="padding: 14px 16px">
+<h2 id="titulo-dados" style="margin: 0; font-size: 22px; font-weight: 800">Dados pessoais</h2>
+<p style="margin: 6px 0 18px; font-size: 14px; color: #474d53">Campos com * são obrigatórios.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px 20px">
+<div>
+<label for="nome" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Nome completo *</label>
+<input id="nome" class="cr-campo" type="text" autoComplete="name" defaultValue="Maria Exemplo da Silva" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div>
+<label for="apelido" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Como prefere ser chamado(a)</label>
+<input id="apelido" class="cr-campo" type="text" autoComplete="nickname" defaultValue="Maria" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div>
+<label for="nascimento" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Data de nascimento</label>
+<input id="nascimento" class="cr-campo" type="text" inputMode="numeric" autoComplete="bday" placeholder="dd/mm/aaaa" defaultValue="14/03/1999" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div>
+<label for="telefone" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Telefone / WhatsApp *</label>
+<input id="telefone" class="cr-campo" type="tel" autoComplete="tel" aria-invalid="true" aria-describedby="erro-telefone" defaultValue="(11) 9123-456" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 2px solid #a8402a; border-radius: 10px; background: #fff8f4; font-family: inherit; font-size: 16px; color: #24282b">
+<p id="erro-telefone" style="display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 13px; font-weight: 700; color: #a8402a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Digite o telefone com DDD. Ex.: (11) 91234-5678</p>
+</div>
+<div>
+<label for="email" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">E-mail</label>
+<div style="position: relative">
+<input id="email" class="cr-campo" type="email" readOnly="{{ true }}" aria-describedby="ajuda-email" defaultValue="maria@exemplo.com.br" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 44px 10px 14px; border: 1.5px dashed rgba(36,40,43,0.3); border-radius: 10px; background: #efe9dd; font-family: inherit; font-size: 16px; color: #474d53">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#474d53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 14px; top: 15px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+</div>
+<p id="ajuda-email" style="margin: 6px 0 0; font-size: 13px; color: #474d53">Vem do seu login. Para trocar, use a <a href="#">conta de login</a>.</p>
+</div>
+<div>
+<label for="escolaridade" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Escolaridade</label>
+<select id="escolaridade" class="cr-campo" defaultValue="medio-completo" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+<option value="fundamental">Ensino fundamental</option>
+<option value="medio-cursando">Ensino médio (cursando)</option>
+<option value="medio-completo">Ensino médio completo</option>
+<option value="tecnico">Curso técnico</option>
+<option value="superior-cursando">Ensino superior (cursando)</option>
+<option value="superior-completo">Ensino superior completo</option>
+</select>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1.5px dashed rgba(36,40,43,0.22)">
+<button type="button" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Salvar dados pessoais</button>
+</div>
+</section>
+
+<section aria-labelledby="titulo-endereco" class="cr-papel-branco" style="padding: 14px 16px">
+<h2 id="titulo-endereco" style="margin: 0; font-size: 22px; font-weight: 800">Endereço</h2>
+<p style="margin: 6px 0 18px; font-size: 14px; color: #474d53">Digite o CEP e a gente preenche o resto para você.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin-bottom: 18px">
+<div style="flex: 0 1 220px">
+<label for="cep" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">CEP *</label>
+<input id="cep" class="cr-campo" type="text" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" defaultValue="01234-567" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<button type="button" style="min-height: 48px; padding: 0 20px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Buscar CEP</button>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 48px; font-size: 14px; font-weight: 600">Não sei meu CEP</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px 14px">
+<div style="flex: 3 1 300px">
+<label for="rua" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Rua ou avenida *</label>
+<input id="rua" class="cr-campo" type="text" autoComplete="address-line1" defaultValue="Rua das Flores" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div style="flex: 1 1 110px">
+<label for="numero" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Número *</label>
+<input id="numero" class="cr-campo" type="text" inputMode="numeric" defaultValue="123" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div style="flex: 2 1 200px">
+<label for="complemento" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Complemento <span style="font-weight: 500; color: #474d53">(opcional)</span></label>
+<input id="complemento" class="cr-campo" type="text" autoComplete="address-line2" defaultValue="Apto 12" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div style="flex: 2 1 200px">
+<label for="bairro" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Bairro *</label>
+<input id="bairro" class="cr-campo" type="text" defaultValue="Jardim Exemplo" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div style="flex: 2 1 200px">
+<label for="cidade" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Cidade *</label>
+<input id="cidade" class="cr-campo" type="text" autoComplete="address-level2" defaultValue="São Paulo" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+</div>
+<div style="flex: 1 1 120px">
+<label for="estado" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700">Estado *</label>
+<select id="estado" class="cr-campo" autoComplete="address-level1" defaultValue="SP" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+<option value="BA">BA</option>
+<option value="MG">MG</option>
+<option value="PR">PR</option>
+<option value="RJ">RJ</option>
+<option value="RS">RS</option>
+<option value="SP">SP</option>
+</select>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1.5px dashed rgba(36,40,43,0.22)">
+<button type="button" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Salvar endereço</button>
+</div>
+</section>
+
+<section aria-labelledby="titulo-privacidade" class="cr-papel-creme" style="padding: 14px 16px">
+<h2 id="titulo-privacidade" style="margin: 0; font-size: 22px; font-weight: 800">Privacidade e conta</h2>
+<p style="margin: 6px 0 8px; font-size: 14px; color: #474d53">Seus dados são seus. Veja <a href="#">como usamos seus dados</a>.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 0; border-bottom: 1.5px dashed rgba(36,40,43,0.22)">
+<div style="flex: 1 1 280px"><h3 style="margin: 0; font-size: 16px; font-weight: 800">E-mail e senha</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">São gerenciados na conta de login.</p></div>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #24282b; font-size: 15px; font-weight: 700; text-decoration: none">Abrir conta de login</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 0; border-bottom: 1.5px dashed rgba(36,40,43,0.22)">
+<div style="flex: 1 1 280px"><h3 style="margin: 0; font-size: 16px; font-weight: 800">Baixar meus dados</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Receba uma cópia de tudo o que guardamos sobre você.</p></div>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Baixar meus dados</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 0 4px">
+<div style="flex: 1 1 280px"><h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #a8402a">Excluir minha conta</h3><p style="margin: 4px 0 0; font-size: 14px; color: #474d53">Apaga sua conta, seus certificados e seus dados. Não dá para desfazer.</p></div>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #a8402a; border-radius: 999px; background: transparent; color: #a8402a; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Excluir conta</button>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="cr-kraft" style="position: relative; padding: 64px 24px 36px; text-align: center; color: #1f1a14">
+<div class="cr-borda-kraft" aria-hidden="true" style="position: absolute; top: -34px; left: 0; right: 0; height: 60px"></div>
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vagas</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Cursos</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vídeos</a><span aria-hidden="true">•</span>
+<a href="Afiliado.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Afiliados</a>
+</nav>
+<div style="margin: 18px auto 0; display: flex; align-items: center; justify-content: center; gap: 14px">
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+<span style="display: inline-block; padding: 8px 22px; border: 2px solid #1f1a14; border-radius: 50%; font-size: 18px; font-weight: 800; transform: rotate(-2deg)">Caminho Remoto</span>
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 4px;
+  padding-bottom: 96px;
+}
+
+.voltar {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: -10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.colunas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 22px 28px;
+}
+
+.formulario {
+  flex: 999 1 460px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.resumo {
+  flex: 1 1 280px;
+  max-width: 380px;
+  padding: 14px 16px;
+}
+
+.subtitulo {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.curso {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.detalhes {
+  margin: 4px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.linhas {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.2);
+  font-size: 15px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--cor-texto);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.nota {
+  margin: 12px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .resumo {
+    max-width: none;
+  }
+}

@@ -1,0 +1,90 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: 16px var(--margem-lateral) 104px;
+}
+
+.trilha {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.trilha a {
+  display: inline-block;
+  padding: 12px 0;
+  font-weight: 700;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.informacoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 8px 18px;
+}
+
+.bloco {
+  padding: 12px 14px;
+}
+
+.subtitulo {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.dados dt {
+  color: var(--cor-texto-secundario);
+}
+
+.dados dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.codigo {
+  font-family: var(--fonte-datilografada), monospace;
+}
+
+.pontos {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.textoDosPontos {
+  margin: 4px 0 8px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.verPontos {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.valorDoSelo {
+  font-size: 20px;
+  font-weight: 800;
+}

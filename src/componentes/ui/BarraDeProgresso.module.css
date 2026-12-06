@@ -1,0 +1,27 @@
+.trilho {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--cor-trilho);
+}
+
+.preenchimento {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.mostarda {
+  background: var(--cor-mostarda);
+}
+
+.oliva {
+  background: var(--cor-oliva);
+}
+
+.azul {
+  background: var(--cor-azul);
+}
+
+.escura {
+  background: var(--cor-texto);
+}

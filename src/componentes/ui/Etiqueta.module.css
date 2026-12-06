@@ -1,0 +1,51 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.azul {
+  background: var(--cor-azul-claro);
+  color: var(--cor-azul-claro-texto);
+}
+
+.bege {
+  background: var(--cor-contrato-fundo);
+  color: var(--cor-contrato-texto);
+}
+
+.salvia {
+  background: var(--cor-salvia-fundo);
+  color: var(--cor-salvia-texto);
+}
+
+.amarela {
+  background: var(--cor-pendente-fundo);
+  color: var(--cor-pendente-texto);
+}
+
+.coral {
+  background: #f4d3c6;
+  color: #6b2414;
+}
+
+.lilas {
+  background: #e8d5ee;
+  color: #4b2357;
+}
+
+.verde {
+  background: #d3ead7;
+  color: #1d4a28;
+}
+
+.cinza {
+  background: rgba(36, 40, 43, 0.08);
+  color: var(--cor-texto);
+}

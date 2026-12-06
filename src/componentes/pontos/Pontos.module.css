@@ -1,0 +1,378 @@
+.subtitulo {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.subtituloJunto {
+  margin-bottom: 6px;
+}
+
+.apoio {
+  margin: 0 0 14px;
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+}
+
+/* Nível */
+.nivel {
+  position: relative;
+}
+
+.cartaoDoNivel {
+  padding: 14px 16px;
+}
+
+.topoDoNivel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.iconeDoNivel {
+  flex: none;
+  width: 112px;
+  height: 112px;
+}
+
+.textoDoNivel {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.nomeDoNivel {
+  margin: 0;
+  color: var(--cor-contrato-texto);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 2px 0 0;
+}
+
+.numeroDoTotal {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.palavraPontos {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.carimbo {
+  align-self: flex-start;
+}
+
+.progressoDoNivel {
+  margin-top: 16px;
+}
+
+.legendaDoProgresso {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.faltam {
+  color: #3d4348;
+}
+
+.niveis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  font-size: 13px;
+  text-align: center;
+  list-style: none;
+}
+
+.bolinha {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.alcancado {
+  background: var(--cor-texto);
+  color: #ffffff;
+}
+
+.atual {
+  background: var(--cor-mostarda);
+  color: var(--cor-texto);
+  box-shadow: 0 0 0 4px rgba(36, 40, 43, 0.85);
+}
+
+.futuro {
+  border: 2px dashed #6b5a44;
+}
+
+.nomeDaBolinha {
+  display: block;
+  font-weight: 800;
+}
+
+.pontosDaBolinha {
+  color: #3d4348;
+}
+
+/* Conquistas */
+.conquistas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 18px 14px;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  list-style: none;
+}
+
+.selo {
+  margin: 0 auto;
+}
+
+.tituloDaConquista {
+  margin: 8px 0 2px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.detalheDaConquista {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+/* Certificados */
+.certificados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 8px 18px;
+}
+
+.certificado {
+  position: relative;
+}
+
+.cartaoDoCertificado {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 12px 12px 10px;
+}
+
+.topoDoCertificado {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.roseta {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.tituloDoCertificado {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.detalheDoCertificado {
+  margin: 4px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.codigo {
+  margin: 0;
+  color: #33393e;
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: 14px;
+}
+
+.peDoCertificado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.25);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.aCaminho {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px;
+  padding: 18px;
+  border: 2px dashed rgba(36, 40, 43, 0.32);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.textoACaminho {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.continuar {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Competências */
+.competencias {
+  padding: 12px 14px;
+}
+
+.tituloMenor {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.apoioVerde {
+  margin: 4px 0 14px;
+  color: #31372d;
+  font-size: 14px;
+}
+
+.listaDeCompetencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.competencia {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #f7f3eb;
+  color: var(--cor-salvia-texto);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Regras e histórico */
+.duasColunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: 8px 18px;
+}
+
+.bloco {
+  padding: 12px 14px;
+}
+
+.regras {
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 15px;
+  list-style: none;
+}
+
+.regra {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1.5px dashed rgba(36, 40, 43, 0.2);
+}
+
+.regra:last-child {
+  border-bottom: 0;
+}
+
+.nota {
+  margin: 10px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.tabela {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela th {
+  padding: 0 0 8px;
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.tabela td {
+  padding: 10px 8px 10px 0;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.2);
+}
+
+.tabela .data {
+  color: var(--cor-texto-secundario);
+  white-space: nowrap;
+}
+
+.tabela .valor {
+  padding-right: 0;
+  font-weight: 800;
+  text-align: right;
+}
+
+.tabela th.valor {
+  text-align: right;
+}
+
+.tabela tfoot td {
+  padding-top: 10px;
+  border-top: 2px solid var(--cor-texto);
+  font-weight: 800;
+}

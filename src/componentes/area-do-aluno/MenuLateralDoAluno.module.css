@@ -1,0 +1,95 @@
+.lateral {
+  flex: 1 1 250px;
+  max-width: 290px;
+}
+
+.cartao {
+  padding: 8px 6px 6px;
+}
+
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px 14px;
+  border-bottom: 1.5px dashed var(--cor-tracejado);
+}
+
+.avatar {
+  flex: none;
+  width: 58px;
+  height: 58px;
+}
+
+.nome {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.pontos {
+  margin: 2px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.exemplo {
+  color: var(--cor-anotacao);
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.navegacao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.item:hover {
+  background: rgba(36, 40, 43, 0.06);
+}
+
+.item[aria-current="page"] {
+  background: var(--cor-menu-ativo);
+  font-weight: 800;
+}
+
+/* No celular, o menu vira uma faixa que rola para o lado. */
+@media (max-width: 760px) {
+  .lateral {
+    max-width: none;
+  }
+
+  .perfil {
+    display: none;
+  }
+
+  .navegacao {
+    flex-direction: row;
+    padding-top: 0;
+    padding-bottom: 4px;
+    overflow-x: auto;
+  }
+
+  .item {
+    flex: none;
+    white-space: nowrap;
+  }
+}

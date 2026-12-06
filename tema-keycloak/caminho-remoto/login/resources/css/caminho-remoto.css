@@ -1,0 +1,529 @@
+/*
+ * Tema de login do Caminho Remoto. Mesmo visual do site: colagem de papel ao fundo,
+ * cartão de papel rasgado, fontes Figtree, Courier Prime e Caveat.
+ * As imagens ficam em ../img (cópias de public/assets do front).
+ */
+
+:root {
+  --cor-fundo: #f2eee6;
+  --cor-texto: #24282b;
+  --cor-texto-secundario: #474d53;
+  --cor-anotacao: #a8402a;
+  --cor-campo: #fffdf8;
+  --cor-campo-erro: #fff8f4;
+  --cor-borda-campo: rgba(36, 40, 43, 0.3);
+  --cor-tracejado: rgba(36, 40, 43, 0.22);
+  --cor-alerta-fundo: #f8e1d8;
+  --cor-alerta-texto: #6b2414;
+  --cor-foco: #2f5f93;
+  --borda-do-papel: 36px;
+  --posicao-da-colagem: 70% 40%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Figtree, system-ui, sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo) url(../img/papel-fundo.webp) repeat 0 0 / 512px 512px;
+}
+
+a {
+  color: var(--cor-texto);
+}
+
+a:hover {
+  color: var(--cor-foco);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Colagem do fundo ---------- */
+
+.cr-tela {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.cr-colagem,
+.cr-camada {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cr-camada {
+  background-repeat: no-repeat;
+  background-position: var(--posicao-da-colagem);
+  background-size: cover;
+}
+
+.cr-fundo-da-colagem {
+  background-color: #cbd9e6;
+  background-image: url(../img/heroi-fundo.webp);
+}
+
+.cr-nuvem-a {
+  background-image: url(../img/heroi-nuvem-a.webp);
+  animation: cr-deriva 11s ease-in-out infinite;
+}
+
+.cr-nuvem-b {
+  background-image: url(../img/heroi-nuvem-b.webp);
+  animation: cr-deriva 14s ease-in-out -5s infinite reverse;
+}
+
+.cr-raios {
+  background-image: url(../img/heroi-raios.webp);
+  animation: cr-piscar 1.8s steps(1, end) infinite;
+}
+
+.cr-brilhos {
+  background-image: url(../img/heroi-brilhos.webp);
+  animation: cr-piscar 2.6s steps(1, end) -1.2s infinite;
+}
+
+.cr-capelo {
+  background-image: url(../img/heroi-capelo.webp);
+  animation: cr-boiar 2.4s steps(1, end) infinite;
+}
+
+.cr-borda-baixo {
+  display: none;
+  position: absolute;
+  top: 202px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: url(../img/borda-papel-baixo.webp) repeat-x 0 0 / 1200px 60px;
+  pointer-events: none;
+}
+
+/* ---------- Página ---------- */
+
+.cr-conteudo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+.cr-voltar {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(247, 243, 235, 0.94);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cr-centro {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Cartão de papel rasgado (border-image em nove partes). */
+.cr-papel-branco {
+  border: var(--borda-do-papel) solid transparent;
+  border-image: url(../img/papel-branco.webp) 72 fill / var(--borda-do-papel) stretch;
+}
+
+.cr-cartao {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 18px 16px;
+  transform: rotate(-0.5deg);
+}
+
+.cr-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cr-anotacao {
+  margin: 22px 0 0;
+  color: var(--cor-anotacao);
+  font-family: Caveat, cursive;
+  font-size: 26px;
+  font-weight: 700;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.cr-titulo {
+  margin: 0;
+  font-size: clamp(34px, 3vw + 10px, 46px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.cr-subtitulo {
+  margin: 8px 0 20px;
+  color: var(--cor-texto-secundario);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ---------- Formulário ---------- */
+
+.cr-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cr-duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 16px 14px;
+}
+
+.cr-rotulo,
+.cr-cartao label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cr-linha-do-rotulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.cr-linha-do-rotulo .cr-rotulo {
+  margin-bottom: 0;
+}
+
+/* Campos das telas deste tema e das telas herdadas do tema "base". */
+.cr-entrada-de-texto,
+.cr-cartao input[type="text"],
+.cr-cartao input[type="email"],
+.cr-cartao input[type="password"],
+.cr-cartao input[type="tel"],
+.cr-cartao select {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: 10px;
+  background: var(--cor-campo);
+  color: var(--cor-texto);
+  font-family: inherit;
+  /* 16 px: no celular, menos que isso faz o navegador dar zoom no campo. */
+  font-size: 16px;
+}
+
+.cr-entrada-de-texto:focus,
+.cr-cartao input:focus,
+.cr-cartao select:focus {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 1px;
+  border-color: var(--cor-foco);
+}
+
+.cr-entrada-de-texto.cr-com-erro,
+.cr-entrada-de-texto.cr-com-erro:focus {
+  border: 2px solid var(--cor-anotacao);
+  background: var(--cor-campo-erro);
+}
+
+.cr-ajuda {
+  margin: 6px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cr-erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--cor-anotacao);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.cr-erro svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.cr-erro a {
+  color: var(--cor-anotacao);
+}
+
+.cr-termos {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cr-link-pequeno {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cr-link-forte {
+  font-weight: 800;
+}
+
+/* ---------- Botões ---------- */
+
+.cr-botao,
+.cr-cartao input[type="submit"],
+.cr-cartao button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor-texto);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    translate 0.15s ease,
+    scale 0.15s ease;
+}
+
+.cr-botao:hover,
+.cr-cartao input[type="submit"]:hover,
+.cr-cartao button:hover {
+  translate: 0 -2px;
+  color: #ffffff;
+}
+
+.cr-botao:active,
+.cr-cartao input[type="submit"]:active,
+.cr-cartao button:active {
+  scale: 0.97;
+}
+
+.cr-botao-secundario {
+  border: 2px solid var(--cor-texto);
+  background: transparent;
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+.cr-botao-secundario:hover {
+  color: var(--cor-texto);
+}
+
+.cr-largura-total {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+}
+
+.cr-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- Avisos ---------- */
+
+.cr-alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #efe9dd;
+  color: var(--cor-texto);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.cr-alerta svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.cr-alerta-error {
+  background: var(--cor-alerta-fundo);
+  color: var(--cor-alerta-texto);
+}
+
+.cr-alerta-success {
+  background: #dfe8d3;
+  color: #2f3d1f;
+}
+
+.cr-alerta-warning {
+  background: #f6e3a8;
+  color: #4a3610;
+}
+
+.cr-rodape-do-cartao {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--cor-tracejado);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* Selo redondo de papel das telas de aviso. */
+.cr-selo {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 24px 0 8px;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.cr-selo-mostarda {
+  background-image: url(../img/selo-mostarda.webp);
+}
+
+.cr-selo-azul {
+  background-image: url(../img/selo-azul.webp);
+}
+
+.cr-titulo-do-aviso {
+  font-size: clamp(30px, 2.6vw + 10px, 42px);
+  line-height: 1.08;
+}
+
+.cr-texto-do-aviso {
+  margin: 10px 0 22px;
+  color: var(--cor-texto-secundario);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.cr-detalhe {
+  margin: -10px 0 22px;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+/* ---------- Animações (stop-motion de papel) ---------- */
+
+@keyframes cr-deriva {
+  50% {
+    translate: 26px 0;
+  }
+}
+
+@keyframes cr-piscar {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes cr-boiar {
+  0% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 4px -8px;
+  }
+  50% {
+    translate: 0 -13px;
+  }
+  75% {
+    translate: -4px -6px;
+  }
+}
+
+@keyframes cr-cair {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+    rotate: -1.5deg;
+  }
+}
+
+@keyframes cr-carimbar {
+  from {
+    opacity: 0;
+    scale: 1.6;
+    rotate: -14deg;
+  }
+}
+
+.cr-entrada {
+  animation: cr-cair 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards;
+}
+
+.cr-carimbo {
+  animation: cr-carimbar 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.7s backwards;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 760px) {
+  :root {
+    --borda-do-papel: 26px;
+  }
+
+  .cr-colagem,
+  .cr-camada {
+    bottom: auto;
+    height: 230px;
+  }
+
+  .cr-borda-baixo {
+    display: block;
+  }
+
+  .cr-centro {
+    align-items: flex-start;
+    padding-top: 118px;
+  }
+}
+
+/* Movimento reduzido: com ele ligado, nada se mexe. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: precisa vencer qualquer animação da página. */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: precisa vencer qualquer transição da página. */
+    transition: none !important;
+  }
+}

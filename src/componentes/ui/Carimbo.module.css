@@ -1,0 +1,20 @@
+.carimbo {
+  display: inline-block;
+  flex: none;
+  padding: 2px 8px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  color: var(--cor-anotacao);
+  font-family: var(--fonte-datilografada), "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Sobre o papel sálvia, um tom mais escuro mantém o contraste. */
+.escuro {
+  color: #9a3a25;
+}

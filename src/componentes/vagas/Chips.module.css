@@ -1,0 +1,64 @@
+/* Chips de 36 px com área de toque estendida até 44 px pelo ::after. */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.chip::after {
+  position: absolute;
+  inset: -4px 0;
+  content: "";
+}
+
+.claro {
+  background: rgba(36, 40, 43, 0.07);
+  color: var(--cor-texto);
+  font-size: 14px;
+}
+
+.claro:hover {
+  color: var(--cor-texto);
+  background: rgba(36, 40, 43, 0.12);
+}
+
+.filtro {
+  background: var(--cor-pendente-fundo);
+  color: var(--cor-pendente-texto);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.filtro:hover {
+  color: var(--cor-pendente-texto);
+  text-decoration: line-through;
+}
+
+.contornado {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--cor-texto);
+  background: transparent;
+  color: var(--cor-texto);
+  font-size: 14px;
+}
+
+.contornado::after {
+  display: none;
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}

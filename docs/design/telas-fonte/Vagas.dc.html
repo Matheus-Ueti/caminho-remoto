@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vagas home office: busca e filtros</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#24282b}a:hover{color:#2f5f93}
+.cr-fundo{background:#f2eee6 url(../../../public/assets/papel-fundo.webp) repeat 0 0/512px 512px}
+.cr-borda-kraft{background:url(../../../public/assets/borda-kraft.webp) repeat-x 0 0/1200px 60px}
+.cr-kraft{background:#b98a5e url(../../../public/assets/kraft.webp) repeat 0 0/512px 512px}
+.cr-papel-branco{border:36px solid transparent;border-image:url(../../../public/assets/papel-branco.webp) 72 fill/36px stretch}
+.cr-papel-creme{border:36px solid transparent;border-image:url(../../../public/assets/papel-creme.webp) 72 fill/36px stretch}
+.cr-campo:focus,.cr-busca:focus-within{outline:2px solid #2f5f93;outline-offset:2px}
+.cr-so-celular{display:none}
+.cr-linha:hover{background:linear-gradient(180deg,transparent 14%,rgba(241,207,115,.42) 14%,rgba(241,207,115,.42) 86%,transparent 86%)}
+@keyframes cr-cair{from{opacity:0;translate:0 30px;rotate:-1.5deg}} @keyframes cr-colar{from{opacity:0;scale:1.3}}
+@keyframes cr-surgir{from{opacity:0;translate:0 10px}} @keyframes cr-brilho{to{background-position:-200% 0}}
+.cr-entrada{animation:cr-cair .8s cubic-bezier(.2,.8,.2,1) .2s backwards}.cr-d1{animation-delay:.32s}.cr-d2{animation-delay:.44s}
+.cr-linha{animation:cr-surgir .45s ease-out .4s backwards}.cr-linha:nth-child(2){animation-delay:.46s}.cr-linha:nth-child(3){animation-delay:.52s}.cr-linha:nth-child(4){animation-delay:.58s}.cr-linha:nth-child(n+5){animation-delay:.64s}
+.cr-esqueleto{border-radius:6px;background:linear-gradient(90deg,rgba(36,40,43,.08) 25%,rgba(36,40,43,.16) 50%,rgba(36,40,43,.08) 75%) 0 0/200% 100%;animation:cr-brilho 1.3s linear infinite}
+@supports (animation-timeline:view()){[class*="cr-papel-"]:not(.cr-entrada){animation:cr-cair linear backwards;animation-timeline:view();animation-range:entry 0% entry 75%}img[src*="fita-1"],img[src*="fita-2"]{animation:cr-colar linear backwards;animation-timeline:view();animation-range:entry 40% entry 95%}}
+a[style*="999px"],button[style*="999px"]{transition:translate .15s ease,scale .15s ease}a[style*="999px"]:hover,button[style*="999px"]:hover{translate:0 -2px}a[style*="999px"]:active,button[style*="999px"]:active{scale:.97}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+.cr-desktop{display:none!important}
+.cr-menu,.cr-so-celular{display:inline-flex!important}
+.cr-filtros{max-width:none!important}
+.cr-filtros-fechado{display:none!important}
+.cr-linha{padding-left:34px!important}
+[class*="cr-papel-"]{border-width:26px!important;border-image-width:26px!important}
+}
+</style>
+</helmet>
+<div class="cr-fundo" style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #24282b; overflow-x: hidden">
+
+<header style="position: relative; z-index: 3; max-width: 1200px; margin: 0 auto; padding: 16px 24px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; font-size: 22px; letter-spacing: -0.02em"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#24282b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29c6-2 9-5 8-9s3-7 8-7" stroke-dasharray="2.5 3.6"></path><path d="M18 13l6-6 6 6v8H18z" fill="#e4b23d"></path></svg>Caminho Remoto</a>
+<nav class="cr-desktop" aria-label="Principal" style="display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="Vagas.dc.html" aria-current="page" style="text-decoration: none; padding: 4px 0; border-bottom: 3px solid #e4b23d">Vagas</a>
+<a href="Main.dc.html" style="text-decoration: none">Cursos</a>
+<a href="Main.dc.html" style="text-decoration: none">Vídeos</a>
+<a href="Afiliado.dc.html" style="text-decoration: none">Afiliados</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="Entrar.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 700; text-decoration: none">Entrar</a>
+<a href="Cadastro.dc.html" class="cr-desktop" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #24282b; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none">Criar conta</a>
+<button type="button" class="cr-menu" aria-label="Abrir menu" style="display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 2px solid #24282b; border-radius: 50%; background: transparent; color: #24282b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<section aria-labelledby="titulo-vagas" style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 0">
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; font-weight: 700; color: #a8402a; transform: rotate(-2deg); transform-origin: left">atualizadas a cada 6 horas</p>
+<h1 id="titulo-vagas" style="margin: 0; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Vagas home office</h1>
+<form role="search" onSubmit="{{ buscar }}" class="cr-busca" style="margin-top: 18px; max-width: 760px; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; border: 1.5px solid rgba(36,40,43,0.22); border-radius: 999px; background: #ffffff">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#474d53" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="busca-vagas" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Buscar vagas pelo título</label>
+<input id="busca-vagas" type="search" value="{{ texto }}" onChange="{{ mudarTexto }}" placeholder="Busque pelo título. Ex.: atendimento" style="flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: 16px; color: #24282b">
+<button type="submit" style="flex: none; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Buscar</button>
+</form>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 12px; font-size: 14px; color: #474d53">
+<span>Experimente:</span>
+<sc-for list="{{ sugestoes }}" as="item" hint-placeholder-count="5">
+<button type="button" onClick="{{ item.usar }}" style="min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: rgba(36,40,43,0.07); color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ item.rotulo }}</button>
+</sc-for>
+</div>
+</section>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 96px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 28px">
+
+<aside aria-label="Filtros" class="cr-filtros {{ classeFiltros }}" style="flex: 1 1 260px; max-width: 300px">
+<div class="cr-papel-creme cr-entrada" style="padding: 10px 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 800">Filtros</h2>
+<button type="button" onClick="{{ limpar }}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer">Limpar</button>
+</div>
+
+<fieldset style="margin: 14px 0 0; padding: 0; border: 0">
+<legend style="margin-bottom: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5e4d36">Contrato</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ contratos }}" as="item" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ item.ativo }}" onClick="{{ item.escolher }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid {{ item.borda }}; background: {{ item.fundo }}; color: {{ item.cor }}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ item.rotulo }}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="margin: 18px 0 0; padding: 0; border: 0">
+<legend style="margin-bottom: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5e4d36">Nível</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ niveis }}" as="item" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ item.ativo }}" onClick="{{ item.escolher }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{ item.borda }}; background: {{ item.fundo }}; color: {{ item.cor }}; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ item.rotulo }}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<div style="margin-top: 18px">
+<label for="filtro-uf" style="display: block; margin-bottom: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5e4d36">Estado</label>
+<select id="filtro-uf" class="cr-campo" value="{{ uf }}" onChange="{{ mudarUf }}" aria-describedby="ajuda-uf" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; border: 1.5px solid rgba(36,40,43,0.3); border-radius: 10px; background: #fffdf8; font-family: inherit; font-size: 16px; color: #24282b">
+<option value="todos">Todos os estados</option>
+<option value="AM">AM</option>
+<option value="BA">BA</option>
+<option value="CE">CE</option>
+<option value="GO">GO</option>
+<option value="MG">MG</option>
+<option value="PA">PA</option>
+<option value="PE">PE</option>
+<option value="PR">PR</option>
+<option value="RJ">RJ</option>
+<option value="RS">RS</option>
+<option value="SC">SC</option>
+<option value="SP">SP</option>
+</select>
+<p id="ajuda-uf" style="margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #474d53">Vagas para todo o Brasil aparecem em qualquer estado.</p>
+</div>
+
+<label style="margin-top: 18px; display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 700; cursor: pointer">
+<input type="checkbox" checked="{{ soComSalario }}" onChange="{{ alternarSalario }}" style="width: 22px; height: 22px; margin: 0; accent-color: #24282b">
+Só vagas com salário informado
+</label>
+
+<p style="margin: 16px 0 0; padding-top: 12px; border-top: 1.5px dashed rgba(36,40,43,0.22); font-size: 13px; line-height: 1.5; color: #474d53">Contrato e nível são identificados pelo texto do anúncio e podem não aparecer em todas as vagas.</p>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 8px">
+<h2 aria-live="polite" style="margin: 0; font-size: 20px; font-weight: 800">{{ contagem }}</h2>
+<button type="button" class="cr-so-celular" onClick="{{ alternarFiltros }}" aria-expanded="{{ filtrosAbertos }}" style="align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>{{ rotuloBotaoFiltros }}</button>
+</div>
+
+<sc-if value="{{ temFiltrosAtivos }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px">
+<sc-for list="{{ filtrosAtivos }}" as="item" hint-placeholder-count="2">
+<button type="button" onClick="{{ item.remover }}" aria-label="Remover filtro {{ item.rotulo }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #f6e3a8; color: #4a3610; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer">{{ item.rotulo }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ mostrarLista }}" hint-placeholder-val="{{ true }}">
+<div class="cr-papel-branco cr-entrada cr-d1" style="padding: 4px 0">
+<div style="background: linear-gradient(90deg, transparent 38px, rgba(197,95,60,0.45) 38px, rgba(197,95,60,0.45) 40px, transparent 40px)">
+<sc-for list="{{ vagas }}" as="item" hint-placeholder-count="8">
+<a href="Vaga.dc.html" class="cr-linha" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 14px 14px 56px; border-bottom: 1.5px dashed rgba(36,40,43,0.18); color: inherit; text-decoration: none">
+<div style="flex: 1 1 260px; min-width: 0">
+<h3 style="margin: 0; font-size: 18px; line-height: 1.3; font-weight: 800">{{ item.titulo }}</h3>
+<p style="margin: 3px 0 0; font-size: 14px; color: #474d53">{{ item.empresa }} · {{ item.local }}</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 5px 10px; border-radius: 999px; background: #c8d8ea; color: #22405f; font-size: 12px; font-weight: 800">Home office</span>
+<sc-if value="{{ item.temContrato }}" hint-placeholder-val="{{ true }}"><span style="padding: 5px 10px; border-radius: 999px; background: #efe1c0; color: #5e4210; font-size: 12px; font-weight: 800">{{ item.contrato }}</span></sc-if>
+<sc-if value="{{ item.temNivel }}" hint-placeholder-val="{{ false }}"><span style="padding: 5px 10px; border-radius: 999px; background: #dfe8d3; color: #2f3d1f; font-size: 12px; font-weight: 800">{{ item.nivel }}</span></sc-if>
+</div>
+<div style="flex: 0 0 auto; min-width: 150px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right">
+<sc-if value="{{ item.temSalario }}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; font-weight: 800">{{ item.salario }}</span></sc-if>
+<sc-if value="{{ item.semSalario }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #474d53">Salário não informado</span></sc-if>
+<span style="font-size: 14px; font-weight: 700">Ver vaga →</span>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+
+<nav aria-label="Páginas" style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 14px; color: #474d53">{{ intervalo }}</p>
+<div style="display: flex; align-items: center; gap: 6px">
+<button type="button" onClick="{{ anterior }}" disabled="{{ semAnterior }}" style="min-height: 44px; padding: 0 14px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; opacity: {{ opacidadeAnterior }}">← Anterior</button>
+<sc-for list="{{ paginas }}" as="item" hint-placeholder-count="2">
+<button type="button" onClick="{{ item.ir }}" aria-current="{{ item.ariaAtual }}" aria-label="Página {{ item.numero }}" style="width: 44px; height: 44px; border: 2px solid #24282b; border-radius: 50%; background: {{ item.fundo }}; color: {{ item.cor }}; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">{{ item.numero }}</button>
+</sc-for>
+<button type="button" onClick="{{ proxima }}" disabled="{{ semProxima }}" style="min-height: 44px; padding: 0 14px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; opacity: {{ opacidadeProxima }}">Próxima →</button>
+</div>
+</nav>
+</sc-if>
+
+<sc-if value="{{ mostrarVazioBusca }}" hint-placeholder-val="{{ false }}">
+<div class="cr-papel-branco" style="padding: 18px 16px; text-align: center">
+<img src="../../../public/assets/icone-vaga.webp" alt="" style="width: 120px; height: 120px">
+<h3 style="margin: 6px 0 6px; font-size: 22px; font-weight: 800">Nenhuma vaga com esse texto no título</h3>
+<p style="margin: 0 auto 14px; max-width: 420px; font-size: 15px; line-height: 1.55; color: #474d53">Tente outra palavra, mais curta ou mais comum. Por exemplo:</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<sc-for list="{{ sugestoes }}" as="item" hint-placeholder-count="5">
+<button type="button" onClick="{{ item.usar }}" style="min-height: 44px; padding: 0 16px; border: 2px solid #24282b; border-radius: 999px; background: transparent; color: #24282b; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">{{ item.rotulo }}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ mostrarVazioFiltros }}" hint-placeholder-val="{{ false }}">
+<div class="cr-papel-branco" style="padding: 18px 16px; text-align: center">
+<img src="../../../public/assets/icone-vaga.webp" alt="" style="width: 120px; height: 120px">
+<h3 style="margin: 6px 0 6px; font-size: 22px; font-weight: 800">Nenhuma vaga com esses filtros</h3>
+<p style="margin: 0 auto 14px; max-width: 420px; font-size: 15px; line-height: 1.55; color: #474d53">Tire algum filtro para ver mais vagas.</p>
+<button type="button" onClick="{{ limpar }}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Limpar filtros</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ mostrarErro }}" hint-placeholder-val="{{ false }}">
+<div role="alert" class="cr-papel-branco" style="padding: 18px 16px; text-align: center">
+<div style="position: relative; width: 104px; height: 104px; margin: 0 auto; display: grid; place-items: center"><img src="../../../public/assets/selo-cinza.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#24282b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: relative"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0"></path><path d="M3 3l18 18"></path></svg></div>
+<h3 style="margin: 8px 0 6px; font-size: 22px; font-weight: 800">Não conseguimos carregar as vagas agora</h3>
+<p style="margin: 0 auto 14px; max-width: 440px; font-size: 15px; line-height: 1.55; color: #474d53">O problema é do nosso lado, não da sua busca. Tente de novo daqui a pouco.</p>
+<button type="button" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #24282b; color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer">Tentar de novo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ mostrarCarregando }}" hint-placeholder-val="{{ false }}">
+<div class="cr-papel-branco" aria-busy="true" aria-label="Carregando vagas" style="padding: 8px 14px">
+<div style="display: flex; flex-direction: column; gap: 22px; padding: 10px 0">
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="cr-esqueleto" style="width: 62%; height: 18px"></div><div class="cr-esqueleto" style="width: 40%; height: 14px"></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="cr-esqueleto" style="width: 54%; height: 18px"></div><div class="cr-esqueleto" style="width: 34%; height: 14px"></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="cr-esqueleto" style="width: 70%; height: 18px"></div><div class="cr-esqueleto" style="width: 44%; height: 14px"></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="cr-esqueleto" style="width: 48%; height: 18px"></div><div class="cr-esqueleto" style="width: 30%; height: 14px"></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div class="cr-esqueleto" style="width: 58%; height: 18px"></div><div class="cr-esqueleto" style="width: 38%; height: 14px"></div></div>
+</div>
+</div>
+</sc-if>
+
+<p style="margin: 22px 0 0; font-size: 13px; color: #474d53">A candidatura acontece no site original de cada vaga.</p>
+</main>
+</div>
+
+<footer class="cr-kraft" style="position: relative; padding: 64px 24px 36px; text-align: center; color: #1f1a14">
+<div class="cr-borda-kraft" aria-hidden="true" style="position: absolute; top: -34px; left: 0; right: 0; height: 60px"></div>
+<nav aria-label="Rodapé" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; font-family: 'Courier Prime', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase">
+<a href="Vagas.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vagas</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Cursos</a><span aria-hidden="true">•</span>
+<a href="Main.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Vídeos</a><span aria-hidden="true">•</span>
+<a href="Afiliado.dc.html" style="color: #1f1a14; text-decoration: none; padding: 10px 4px">Afiliados</a>
+</nav>
+<div style="margin: 18px auto 0; display: flex; align-items: center; justify-content: center; gap: 14px">
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+<span style="display: inline-block; padding: 8px 22px; border: 2px solid #1f1a14; border-radius: 50%; font-size: 18px; font-weight: 800; transform: rotate(-2deg)">Caminho Remoto</span>
+<span aria-hidden="true" style="width: 34px; height: 2px; background: #1f1a14"></span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["resultados","sem-resultado","carregando","fora-do-ar"],"default":"resultados"},"$preview":{"width":1280,"height":2650}}'>
+const VAGAS = [
+  { titulo: 'Atendente de Suporte ao Cliente', empresa: 'Conecta Atendimento', local: 'Brasil', uf: '', salario: 'R$ 2.100/mês', contrato: 'CLT', nivel: '' },
+  { titulo: 'Assistente Administrativo Júnior', empresa: 'Empresa não informada', local: 'São Paulo, SP', uf: 'SP', salario: '', contrato: 'PJ', nivel: 'Júnior' },
+  { titulo: 'Analista de Dados Júnior', empresa: 'Nuvem Análises', local: 'Brasil', uf: '', salario: 'R$ 3.400/mês', contrato: 'CLT', nivel: 'Júnior' },
+  { titulo: 'Operador de Chat (Atendimento)', empresa: 'Rede Bem Atender', local: 'Curitiba, PR', uf: 'PR', salario: '', contrato: '', nivel: '' },
+  { titulo: 'Auxiliar Financeiro', empresa: 'Contábil Norte', local: 'Belém, PA', uf: 'PA', salario: 'R$ 1.950/mês', contrato: 'CLT', nivel: '' },
+  { titulo: 'Assistente de Vendas Interno', empresa: 'Loja Digital Sul', local: 'Porto Alegre, RS', uf: 'RS', salario: '', contrato: 'PJ', nivel: '' },
+  { titulo: 'Estágio em Atendimento ao Cliente', empresa: 'Banco Exemplo', local: 'Belo Horizonte, MG', uf: 'MG', salario: 'R$ 1.200/mês (bolsa)', contrato: '', nivel: 'Estágio' },
+  { titulo: 'Analista de Suporte Técnico Pleno', empresa: 'SoftAjuda', local: 'Brasil', uf: '', salario: 'R$ 4.500/mês', contrato: 'CLT', nivel: 'Pleno' },
+  { titulo: 'Assistente de RH', empresa: 'Empresa não informada', local: 'Recife, PE', uf: 'PE', salario: '', contrato: 'CLT', nivel: '' },
+  { titulo: 'Digitador(a)', empresa: 'Dados Certos', local: 'Salvador, BA', uf: 'BA', salario: 'R$ 1.600/mês', contrato: 'PJ', nivel: '' },
+  { titulo: 'Atendente de SAC por WhatsApp', empresa: 'Farmácia Online Exemplo', local: 'Rio de Janeiro, RJ', uf: 'RJ', salario: 'R$ 1.900/mês', contrato: 'CLT', nivel: '' },
+  { titulo: 'Assistente Administrativo', empresa: 'Escritório Modelo', local: 'Campinas, SP', uf: 'SP', salario: 'R$ 2.000/mês', contrato: 'CLT', nivel: '' },
+  { titulo: 'Analista de Dados Pleno', empresa: 'Varejo em Números', local: 'Brasil', uf: '', salario: '', contrato: 'PJ', nivel: 'Pleno' },
+  { titulo: 'Representante de Atendimento Bilíngue', empresa: 'Global Help', local: 'Brasil', uf: '', salario: 'R$ 3.000/mês', contrato: 'CLT', nivel: '' },
+  { titulo: 'Auxiliar de Cobrança', empresa: 'Recupera Já', local: 'Goiânia, GO', uf: 'GO', salario: '', contrato: 'CLT', nivel: '' },
+  { titulo: 'Estágio em Dados', empresa: 'Startup Exemplo', local: 'Florianópolis, SC', uf: 'SC', salario: 'R$ 1.400/mês (bolsa)', contrato: '', nivel: 'Estágio' },
+  { titulo: 'Assistente Financeiro Júnior', empresa: 'Contas em Dia', local: 'São Paulo, SP', uf: 'SP', salario: 'R$ 2.300/mês', contrato: 'CLT', nivel: 'Júnior' },
+  { titulo: 'Atendente de E-commerce', empresa: 'Moda Virtual', local: 'Fortaleza, CE', uf: 'CE', salario: '', contrato: 'PJ', nivel: '' },
+  { titulo: 'Agente de Suporte Júnior', empresa: 'Plataforma Educa', local: 'Brasil', uf: '', salario: 'R$ 2.400/mês', contrato: 'CLT', nivel: 'Júnior' },
+  { titulo: 'Assistente de Marketing Digital', empresa: 'Agência Exemplo', local: 'Belo Horizonte, MG', uf: 'MG', salario: '', contrato: 'PJ', nivel: '' },
+  { titulo: 'Operador de Telemarketing Receptivo', empresa: 'Central Atende', local: 'Brasil', uf: '', salario: 'R$ 1.700/mês', contrato: 'CLT', nivel: '' },
+  { titulo: 'Analista Administrativo Pleno', empresa: 'Logística Exemplo', local: 'Curitiba, PR', uf: 'PR', salario: 'R$ 3.800/mês', contrato: 'CLT', nivel: 'Pleno' },
+  { titulo: 'Assistente de Atendimento ao Aluno', empresa: 'Escola Online Exemplo', local: 'Brasil', uf: '', salario: '', contrato: 'PJ', nivel: '' },
+  { titulo: 'Auxiliar Administrativo', empresa: 'Empresa não informada', local: 'Manaus, AM', uf: 'AM', salario: 'R$ 1.800/mês', contrato: 'CLT', nivel: '' }
+];
+const POR_PAGINA = 20;
+const SUGESTOES = ['atendimento', 'administrativo', 'dados', 'suporte', 'vendas'];
+
+function normalizar(texto) {
+  return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+
+function cores(ativo) {
+  return ativo
+    ? { fundo: '#24282b', cor: '#ffffff', borda: '#24282b' }
+    : { fundo: 'transparent', cor: '#24282b', borda: 'rgba(36,40,43,0.35)' };
+}
+
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { texto: '', termo: '', contrato: 'todos', nivel: 'todos', uf: 'todos', soComSalario: false, pagina: 1, filtrosAbertos: false };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const modo = this.props.estado ?? 'resultados';
+    const termo = modo === 'sem-resultado' ? 'piloto de avião' : s.termo;
+    const t = normalizar(termo);
+    const filtradas = VAGAS.filter((v) =>
+      (!t || normalizar(v.titulo).includes(t)) &&
+      (s.contrato === 'todos' || v.contrato === s.contrato) &&
+      (s.nivel === 'todos' || v.nivel === s.nivel) &&
+      (s.uf === 'todos' || v.uf === s.uf || v.uf === '') &&
+      (!s.soComSalario || v.salario !== '')
+    );
+    const total = filtradas.length;
+    const totalPaginas = Math.max(1, Math.ceil(total / POR_PAGINA));
+    const pagina = Math.min(Math.max(1, s.pagina), totalPaginas);
+    const inicio = (pagina - 1) * POR_PAGINA;
+    const vagas = filtradas.slice(inicio, inicio + POR_PAGINA).map((v) => ({
+      ...v, temContrato: v.contrato !== '', temNivel: v.nivel !== '', temSalario: v.salario !== '', semSalario: v.salario === ''
+    }));
+    const palavra = total === 1 ? 'vaga' : 'vagas';
+    const contagem = t ? `${total} ${palavra} com “${termo.trim()}” no título` : `${total} ${palavra} home office`;
+
+    const filtrosAtivos = [];
+    if (t) filtrosAtivos.push({ rotulo: `Título: ${termo.trim()}`, remover: () => this.setState({ texto: '', termo: '', pagina: 1 }) });
+    if (s.contrato !== 'todos') filtrosAtivos.push({ rotulo: s.contrato, remover: () => this.setState({ contrato: 'todos', pagina: 1 }) });
+    if (s.nivel !== 'todos') filtrosAtivos.push({ rotulo: s.nivel, remover: () => this.setState({ nivel: 'todos', pagina: 1 }) });
+    if (s.uf !== 'todos') filtrosAtivos.push({ rotulo: s.uf, remover: () => this.setState({ uf: 'todos', pagina: 1 }) });
+    if (s.soComSalario) filtrosAtivos.push({ rotulo: 'Com salário', remover: () => this.setState({ soComSalario: false, pagina: 1 }) });
+    const qtdFiltros = filtrosAtivos.length - (t ? 1 : 0);
+
+    const carregando = modo === 'carregando';
+    const foraDoAr = modo === 'fora-do-ar';
+    const normal = !carregando && !foraDoAr;
+
+    return {
+      texto: s.texto,
+      mudarTexto: (e) => this.setState({ texto: e.target.value }),
+      buscar: (e) => { e.preventDefault(); this.setState({ termo: s.texto, pagina: 1 }); },
+      sugestoes: SUGESTOES.map((p) => ({ rotulo: p, usar: () => this.setState({ texto: p, termo: p, pagina: 1 }) })),
+      contratos: ['todos', 'CLT', 'PJ'].map((c) => ({ rotulo: c === 'todos' ? 'Todos' : c, ativo: s.contrato === c, ...cores(s.contrato === c), escolher: () => this.setState({ contrato: c, pagina: 1 }) })),
+      niveis: ['todos', 'Estágio', 'Júnior', 'Pleno'].map((n) => ({ rotulo: n === 'todos' ? 'Todos' : n, ativo: s.nivel === n, ...cores(s.nivel === n), escolher: () => this.setState({ nivel: n, pagina: 1 }) })),
+      uf: s.uf,
+      mudarUf: (e) => this.setState({ uf: e.target.value, pagina: 1 }),
+      soComSalario: s.soComSalario,
+      alternarSalario: () => this.setState({ soComSalario: !s.soComSalario, pagina: 1 }),
+      limpar: () => this.setState({ contrato: 'todos', nivel: 'todos', uf: 'todos', soComSalario: false, pagina: 1 }),
+      classeFiltros: s.filtrosAbertos ? '' : 'cr-filtros-fechado',
+      filtrosAbertos: s.filtrosAbertos,
+      alternarFiltros: () => this.setState({ filtrosAbertos: !s.filtrosAbertos }),
+      rotuloBotaoFiltros: qtdFiltros > 0 ? `Filtros (${qtdFiltros})` : 'Filtros',
+      contagem: carregando ? 'Carregando vagas…' : (foraDoAr ? 'Vagas' : contagem),
+      filtrosAtivos: filtrosAtivos,
+      temFiltrosAtivos: normal && filtrosAtivos.length > 0,
+      vagas: vagas,
+      mostrarLista: normal && total > 0,
+      mostrarVazioBusca: normal && total === 0 && t !== '',
+      mostrarVazioFiltros: normal && total === 0 && t === '',
+      mostrarErro: foraDoAr,
+      mostrarCarregando: carregando,
+      intervalo: total > 0 ? `Mostrando ${inicio + 1} a ${Math.min(inicio + POR_PAGINA, total)} de ${total}` : '',
+      paginas: Array.from({ length: totalPaginas }, (_, i) => {
+        const numero = i + 1;
+        const atual = numero === pagina;
+        return { numero: numero, ariaAtual: atual ? 'page' : 'false', fundo: atual ? '#24282b' : 'transparent', cor: atual ? '#ffffff' : '#24282b', ir: () => this.setState({ pagina: numero }) };
+      }),
+      semAnterior: pagina <= 1,
+      semProxima: pagina >= totalPaginas,
+      opacidadeAnterior: pagina <= 1 ? '0.4' : '1',
+      opacidadeProxima: pagina >= totalPaginas ? '0.4' : '1',
+      anterior: () => this.setState({ pagina: Math.max(1, pagina - 1) }),
+      proxima: () => this.setState({ pagina: Math.min(totalPaginas, pagina + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

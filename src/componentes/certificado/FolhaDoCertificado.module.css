@@ -1,0 +1,152 @@
+.envoltorio {
+  position: relative;
+}
+
+.papel {
+  padding: 10px;
+}
+
+/* Moldura dupla, como a de um diploma impresso. */
+.moldura {
+  position: relative;
+  padding: 40px 48px 34px;
+  border: 4px double #8a7457;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.tipo {
+  margin: 0;
+  color: #5e4d36;
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: clamp(14px, 1.6vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.frase {
+  margin: 22px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 18px;
+}
+
+.nome {
+  max-width: 560px;
+  margin: 2px auto 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid rgba(36, 40, 43, 0.35);
+  font-family: var(--fonte-manuscrita), cursive;
+  font-size: clamp(46px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.curso {
+  margin: 6px 0 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.carga {
+  margin: 10px 0 0;
+  color: #33393e;
+  font-size: 17px;
+}
+
+.rotuloDasCompetencias {
+  margin: 22px 0 8px;
+  color: #5e4d36;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.competencias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.competencia {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cor-salvia-fundo);
+  color: var(--cor-salvia-texto);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 24px;
+  margin-top: 30px;
+}
+
+.coluna {
+  flex: 1 1 200px;
+  text-align: center;
+}
+
+.assinatura {
+  margin: 0;
+  font-family: var(--fonte-manuscrita), cursive;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cargo {
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1.5px solid rgba(36, 40, 43, 0.45);
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.rotuloDoCodigo {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.codigo {
+  margin: 2px 0 0;
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.roseta {
+  display: flex;
+  flex: 1 1 200px;
+  justify-content: center;
+}
+
+.imagemDaRoseta {
+  width: 132px;
+  height: 132px;
+  rotate: -6deg;
+}
+
+@media (max-width: 760px) {
+  .moldura {
+    padding: 22px 14px;
+  }
+}

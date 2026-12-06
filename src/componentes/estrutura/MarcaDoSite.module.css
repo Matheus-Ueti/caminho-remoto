@@ -1,0 +1,25 @@
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--cor-texto);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.pequena {
+  gap: 8px;
+  min-height: 0;
+  font-size: 16px;
+}
+
+/* Celular: o nome cabe numa linha ao lado de "Entrar" e do botão do menu. */
+@media (max-width: 420px) {
+  .marca:not(.pequena) {
+    gap: 8px;
+    font-size: 19px;
+  }
+}

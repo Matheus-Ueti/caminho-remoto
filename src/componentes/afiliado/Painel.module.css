@@ -1,0 +1,324 @@
+.acoesDoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 6px 14px;
+}
+
+.numero {
+  padding: 4px 6px;
+}
+
+.rotuloDoNumero {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rotuloAzul {
+  color: #22405f;
+}
+
+.rotuloSalvia {
+  color: #2f3d1f;
+}
+
+.rotuloAreia {
+  color: #5e4210;
+}
+
+.rotuloCreme {
+  color: #5e4d36;
+}
+
+.valorDoNumero {
+  margin: 4px 0 0;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.secao {
+  padding: 12px 14px;
+}
+
+.titulo {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela th {
+  padding: 0 10px 10px 0;
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.tabela td {
+  padding: 12px 10px 12px 0;
+  border-top: 1.5px dashed rgba(36, 40, 43, 0.2);
+  vertical-align: middle;
+}
+
+.tabela .numerico {
+  padding-right: 0;
+  font-weight: 800;
+  text-align: right;
+}
+
+.tabela th.numerico {
+  font-weight: 700;
+}
+
+.nomeDoCurso {
+  display: block;
+}
+
+.video {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+.linkCurto {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.textoDoLink {
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.vazio {
+  margin: 0 0 14px;
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.comissoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comissao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1.5px dashed rgba(36, 40, 43, 0.2);
+}
+
+.comissao:last-child {
+  border-bottom: 0;
+}
+
+.dataDaComissao {
+  flex: 0 0 96px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.cursoDaComissao {
+  flex: 1 1 200px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.valorDaComissao {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* "Aprovar (teste)": tracejado, para deixar claro que é só para testar. */
+.aprovar {
+  position: relative;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px dashed rgba(36, 40, 43, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aprovar::after {
+  position: absolute;
+  inset: -2px 0;
+  content: "";
+}
+
+.duasColunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: 8px 18px;
+}
+
+/* Formulários (cadastro e novo link) */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.grupo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.origens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.origem {
+  display: flex;
+  flex: 1 1 150px;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: 12px;
+  background: var(--cor-campo);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.origem:has(input:checked) {
+  border: 2px solid var(--cor-texto);
+  background: var(--cor-menu-ativo);
+}
+
+.origem:has(input:focus-visible) {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+.origem input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cor-texto);
+}
+
+.erro {
+  margin: 6px 0 0;
+  color: var(--cor-anotacao);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nota {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Link gerado */
+.linkGerado {
+  position: relative;
+}
+
+.cartaoDoLinkGerado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.linkGrande {
+  margin: 0;
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.detalhesDoLink {
+  margin: 0;
+  color: #31372d;
+  font-size: 14px;
+}
+
+/* Kit para Shorts */
+.modelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modelo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 12px 14px;
+}
+
+.topoDoModelo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tipoDoModelo {
+  margin: 0;
+  color: #5e4d36;
+  font-family: var(--fonte-datilografada), monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.textoDoModelo {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}

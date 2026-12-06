@@ -1,0 +1,89 @@
+.rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rotuloDestacado {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.opcional {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campo {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: 10px;
+  background: var(--cor-campo);
+  color: var(--cor-texto);
+  font-family: inherit;
+  /* 16 px: no celular, menos que isso faz o navegador dar zoom no campo. */
+  font-size: 16px;
+}
+
+.campo:focus {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 1px;
+  border-color: var(--cor-foco);
+}
+
+.textoLongo {
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.comErro,
+.comErro:focus {
+  border: 2px solid var(--cor-anotacao);
+  background: var(--cor-campo-erro);
+}
+
+/* Somente leitura (e-mail do login): borda tracejada, fundo mais escuro e cadeado. */
+.leitura {
+  position: relative;
+}
+
+.leitura .campo {
+  padding-right: 44px;
+  border-style: dashed;
+  background: var(--cor-campo-leitura);
+  color: var(--cor-texto-secundario);
+}
+
+.cadeado {
+  position: absolute;
+  top: 15px;
+  right: 14px;
+  color: var(--cor-texto-secundario);
+}
+
+.ajuda {
+  margin: 6px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.erro {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--cor-anotacao);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.erro svg {
+  flex: none;
+  margin-top: 1px;
+}

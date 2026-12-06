@@ -1,0 +1,126 @@
+.painel {
+  padding: 10px 12px;
+}
+
+.cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.limpar {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.grupo {
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo:first-of-type {
+  margin-top: 14px;
+}
+
+.legenda {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  color: #5e4d36;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opcao {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1.5px solid rgba(36, 40, 43, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.opcao[aria-pressed="true"] {
+  border-color: var(--cor-texto);
+  background: var(--cor-texto);
+  color: #ffffff;
+}
+
+.estado {
+  margin-top: 18px;
+}
+
+.selecao {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--cor-borda-campo);
+  border-radius: 10px;
+  background: var(--cor-campo);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.ajuda {
+  margin: 6px 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.caixa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.caixa input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--cor-texto);
+}
+
+.nota {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--cor-tracejado);
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}

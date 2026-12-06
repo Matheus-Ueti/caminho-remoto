@@ -1,0 +1,28 @@
+.envoltorio {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.redondo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(36, 40, 43, 0.07);
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.aviso {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aviso:empty {
+  display: none;
+}
