@@ -98,8 +98,22 @@ Não testado:
 - celulares de verdade (iPhone e Android);
 - leitores de tela.
 
+## Roteiro de teste das animações da página inicial (06/12/2026)
+
+Feito no Chrome, com o servidor de desenvolvimento e o build de produção, no computador e em 390 × 844 px (iframe). Como o Windows desta máquina está com movimento reduzido, a regra `prefers-reduced-motion` foi tirada só na aba de teste, pelo console. Para ver as animações, use o DevTools: Rendering → "Emulate CSS media feature prefers-reduced-motion" → `no-preference`.
+
+- [x] Ao abrir: as nuvens entram pelos lados, o cartão cai, o capelo desce e a anotação se escreve, terminando em uns 2 s.
+- [x] Ao rolar: as nuvens, as estrelinhas e o capelo sobem mais depressa que o fundo e ficam no lugar final depois de 720 px (440 px no celular).
+- [x] Títulos de seção: a anotação se escreve enquanto o título entra, e o carimbo de "Vídeos curtos" bate depois.
+- [x] Com a página no topo e o "Como funciona" no pé da tela, a anotação aparece inteira.
+- [x] Cartões: papel, fita, recorte, "PASSO" datilografado e carimbo, nessa ordem; cartões vizinhos pousam com atraso.
+- [x] Faixa de vídeos: os cartões caem e o selo "em breve" carimba (antes, nada se mexia ali).
+- [x] Build de produção: o CSS minificado mantém as regras, e as mesmas 89 animações aparecem.
+- [x] Com movimento reduzido: nenhuma animação, e tudo no estado final (palavras inteiras, fitas, carimbos e colagem no lugar).
+
 ## Problemas comuns
 
 - **"Port 3000 is in use":** outro servidor ainda está na porta, às vezes um processo antigo do Node. No PowerShell, `Get-NetTCPConnection -LocalPort 3000 -State Listen` mostra o processo (coluna `OwningProcess`), e `Stop-Process -Id <número>` encerra.
 - **Área do aluno com "Não conseguimos confirmar seu login agora":** a API (ou a API falsa) não está rodando na porta 8080.
 - **Vagas com "Não conseguimos carregar as vagas agora":** mesma causa.
+- **Nenhuma animação aparece:** o sistema está pedindo movimento reduzido, e o site respeita. No Windows, é a opção Configurações → Acessibilidade → Efeitos visuais → "Efeitos de animação". Para testar sem mudar o sistema, use o DevTools (Rendering → `prefers-reduced-motion` → `no-preference`).

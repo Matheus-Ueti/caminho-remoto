@@ -4,14 +4,23 @@ interface Propriedades {
   /** Por padrão, "Exemplo": todo dado de exemplo leva este carimbo. */
   texto?: string
   rotacao?: number
-  /** Cai com o efeito de carimbo ao abrir a página. */
-  animado?: boolean
+  /** "abrir": carimba ao abrir a página. "rolar": carimba ao entrar na tela. */
+  animacao?: 'abrir' | 'rolar'
   escuro?: boolean
 }
 
+const CLASSES_DA_ANIMACAO = {
+  abrir: 'carimbo-animado',
+  rolar: 'carimbo-ao-rolar',
+}
+
 /** Carimbo datilografado "EXEMPLO", em vermelho e levemente torto. */
-export function Carimbo({ texto = 'Exemplo', rotacao = -5, animado, escuro }: Propriedades) {
-  const classes = [estilos.carimbo, escuro && estilos.escuro, animado && 'carimbo-animado']
+export function Carimbo({ texto = 'Exemplo', rotacao = -5, animacao, escuro }: Propriedades) {
+  const classes = [
+    estilos.carimbo,
+    escuro && estilos.escuro,
+    animacao && CLASSES_DA_ANIMACAO[animacao],
+  ]
     .filter(Boolean)
     .join(' ')
   return (

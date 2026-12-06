@@ -18,7 +18,8 @@ export function ConviteParaCadastro() {
       aria-labelledby="titulo-convite"
       className={`${secao.secao} ${secao.ultima} limite-do-site`}
     >
-      <div className={estilos.envoltorio}>
+      {/* O cartão se monta ao entrar na tela, e o capelo boia como o da colagem do topo. */}
+      <div className={`${estilos.envoltorio} montagem-ao-rolar`}>
         <Fita tipo={1} largura={120} rotacao={-8} topo={2} esquerda="6%" />
         <Fita tipo={2} largura={104} rotacao={7} topo={2} direita="6%" />
         <div className={`papel-areia ${estilos.convite}`}>
@@ -27,7 +28,7 @@ export function ConviteParaCadastro() {
             alt=""
             width={150}
             height={150}
-            className={estilos.icone}
+            className={`${estilos.icone} boiando`}
           />
           <div className={estilos.textos}>
             <h2 id="titulo-convite" className={estilos.titulo}>

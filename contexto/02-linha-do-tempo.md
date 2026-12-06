@@ -67,3 +67,16 @@ O primeiro commit (`55d4e9c`) levou 285 arquivos. O segundo (`6f93f88`) trouxe a
 ## 6. Rodar para ver e esta pasta
 
 O dono pediu para ver o site rodando. Foram subidos o build de produção e a API falsa, agora com login simulado: "Entrar" grava um cookie de sessão e volta para `/aluno`, "Sair" apaga o cookie. A API falsa foi trazida para `ferramentas/api-falsa/`, para continuar existindo. Depois veio o pedido desta pasta de contexto.
+
+## 7. Animações da página inicial (06/12/2026)
+
+O dono pediu: "rode a aplicação, leia as documentações e adicione animações dentro da LP de acordo com a atmosfera do site". Com o site rodando (API falsa e servidor de desenvolvimento), a página inicial ganhou uma colagem que se monta: peças do topo que chegam e ganham profundidade, anotações que se escrevem, cartões que se montam ao entrar na tela e setas que andam no hover. Só CSS, sem biblioteca nova. Detalhes em `docs/design/guia-visual.md` (Animações), as decisões em `03-decisoes.md` e o roteiro de teste em `06-como-rodar-e-testar.md`.
+
+Problemas encontrados no caminho:
+
+| Problema | Correção |
+| --- | --- |
+| Os cartões da faixa de vídeos nunca animavam: o `view()` media a rolagem da própria faixa | A faixa virou a referência da montagem (`montagem-ao-rolar`) |
+| A anotação do "Como funciona" aparecia pela metade ao abrir a página num notebook | A escrita passou a acompanhar o bloco anotação + título |
+| As peças da colagem voltavam de repente ao lugar no fim da rolagem | Preenchimento `forwards` na profundidade, dentro do `@supports` |
+| Nenhuma animação aparecia no teste | O Windows desta máquina está com movimento reduzido. A regra foi tirada só na aba de teste, e o sistema não foi alterado |

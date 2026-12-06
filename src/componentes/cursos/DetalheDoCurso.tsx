@@ -29,7 +29,7 @@ export function DetalheDoCurso({ curso, videos }: Propriedades) {
           <div className={estilos.linhaDoTopo}>
             <span className={estilos.area}>{curso.area}</span>
             {/* MOCK: os cursos ainda são de exemplo. */}
-            <Carimbo animado escuro={cor === 'salvia'} />
+            <Carimbo animacao="abrir" escuro={cor === 'salvia'} />
           </div>
           <h1 className={estilos.titulo}>{curso.titulo}</h1>
           <p className={estilos.resumo}>{curso.resumo}</p>

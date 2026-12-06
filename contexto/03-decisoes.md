@@ -78,6 +78,14 @@ Cada uma segue as regras do `CLAUDE.md`. Nenhuma decide um item em aberto.
 - **Chips de 36 px têm a área de toque estendida até 44 px** por um `::after`. O desenho continua igual e a regra de acessibilidade é cumprida.
 - **Imagens com `next/image`,** que no celular entrega versões menores dos ícones de 640 px.
 
+### Animações da página inicial (06/12/2026)
+
+- **Presas à rolagem, e não a um tempo.** É o mesmo jeito que o site já usava para papéis, fitas e carimbos (`animation-timeline: view()`). Não precisa de JavaScript nem de biblioteca, e a cena anda junto com o dedo, como um stop-motion.
+- **O cartão inteiro é a referência da cena** (`view-timeline: --montagem`), e não cada peça. Assim o papel, a fita, o recorte e o carimbo seguem uma ordem fixa. Com a referência em cada peça, um carimbo pequeno no alto do cartão bateria antes de o papel terminar de cair.
+- **Na faixa de vídeos, a referência é a faixa.** Ela rola para o lado, e um `view()` lá dentro media essa rolagem: as animações dos cartões de vídeo nunca rodavam. Esse problema já existia antes desta mudança.
+- **A escrita do título acompanha o bloco anotação + título.** Presa só à anotação, ela aparecia pela metade ("do jeito mais si") ao abrir a página numa tela de notebook, com o "Como funciona" no pé da tela.
+- **A profundidade da colagem só fica parada no fim dentro do `@supports`.** Fora dele, a animação dura 0 s e, sem preenchimento, não muda nada. Com preenchimento, as peças ficariam deslocadas nos navegadores sem suporte.
+
 ### Datas, status e detalhes
 
 - **Datas sempre no horário de Brasília.** Momentos com fuso (ex.: a hora de uma venda) viram a data de Brasília; datas sem hora valem pelo dia escrito.

@@ -79,3 +79,13 @@
 .botaoTexto:active {
   scale: 0.97;
 }
+
+/* Botão de seta (página inicial): a seta dá um passo para a frente. */
+.botaoRedondo svg {
+  transition: translate 0.2s ease;
+}
+
+.botaoRedondo:hover svg,
+.botaoRedondo:focus-visible svg {
+  translate: 3px 0;
+}

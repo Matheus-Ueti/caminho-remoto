@@ -1,0 +1,4 @@
+/* Cada palavra é uma caixa própria, para a escrita ser recortada palavra por palavra. */
+.palavra {
+  display: inline-block;
+}

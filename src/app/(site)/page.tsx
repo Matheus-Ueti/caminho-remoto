@@ -48,7 +48,7 @@ export default async function PaginaInicial() {
         />
         <div className={secao.grade}>
           {cursos.map((curso, indice) => (
-            <CartaoDeCurso key={curso.slug} curso={curso} indice={indice} />
+            <CartaoDeCurso key={curso.slug} curso={curso} indice={indice} montagemAoRolar />
           ))}
         </div>
       </section>
@@ -64,10 +64,11 @@ export default async function PaginaInicial() {
             id="titulo-videos"
             anotacao="dicas rápidas, direto dos Shorts"
             titulo="Vídeos curtos"
-            junto={<Carimbo rotacao={-4} />}
+            junto={<Carimbo rotacao={-4} animacao="rolar" />}
             acao={{ texto: 'Ver todos os vídeos', endereco: '/videos' }}
           />
-          <div className={secao.faixa}>
+          {/* A faixa rola para o lado: é ela, e não cada cartão, que marca o ritmo da montagem. */}
+          <div className={`${secao.faixa} montagem-ao-rolar`}>
             {videos.map((video, indice) => (
               <CartaoDeVideo key={video.idDoYoutube} video={video} indice={indice} naFaixa />
             ))}

@@ -103,7 +103,9 @@ As páginas de aluno, perfil, currículo e pontos são componentes de cliente qu
   - variáveis de cor e a largura do site;
   - as classes de papel (`papel-branco`, `papel-creme`, `papel-azul`, `papel-salvia`, `papel-areia`, com `border-image` de 36 px, ou 26 px no celular);
   - as animações (`entrada`, `atraso-1..5`, `fita`, `carimbo-animado`, `carimbo-ao-rolar`, `linha-surgindo`, `esqueleto` e as camadas da colagem);
-  - a animação por rolagem (`animation-timeline: view()`), a impressão e o `prefers-reduced-motion`.
+  - as da página inicial: `colagem-animada` (chegada e profundidade da colagem), `escrita-ao-abrir` e `escrita-ao-rolar` (anotação que se escreve), `montagem-ao-rolar` com `recorte-colado` e `datilografado` (cartão que se monta) e `boiando`;
+  - a animação por rolagem (`animation-timeline: view()` e `scroll(root)`), a impressão e o `prefers-reduced-motion`.
+- **Peças das animações em `componentes/ui/`:** `EscritaAMao` divide a anotação em palavras (com a frase inteira para o leitor de tela) e `estiloDaMontagem(coluna)` dá o atraso e a inclinação de cada cartão da fileira.
 - **Cada componente tem o seu `.module.css`.** Valores que mudam por item (posição da fita, cor do rótulo de cada passo) vão em `style`.
 - **Fontes por `next/font/google`,** expostas como `--fonte-texto` (Figtree), `--fonte-datilografada` (Courier Prime) e `--fonte-manuscrita` (Caveat).
 - **Celular a partir de 760 px:**

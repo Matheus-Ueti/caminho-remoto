@@ -55,3 +55,14 @@
   font-size: 14px;
   font-weight: 700;
 }
+
+/* Enquanto o papel sobe, a seta dá um passo para a frente. */
+.seta {
+  display: inline-block;
+  transition: translate 0.2s ease;
+}
+
+.cartao:hover .seta,
+.cartao:focus-visible .seta {
+  translate: 4px 0;
+}

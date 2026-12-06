@@ -15,10 +15,12 @@ interface Propriedades {
   posicao: string
   /** Classe extra nas camadas, para mudar a altura no celular. */
   className?: string
+  /** Página inicial: as peças chegam em stop-motion ao abrir e ganham profundidade ao rolar. */
+  animada?: boolean
 }
 
 /** Colagem de papel do topo: caminho até a casa, nuvens, sol e o capelo boiando em stop-motion. */
-export function ColagemDoTopo({ posicao, className }: Propriedades) {
+export function ColagemDoTopo({ posicao, className, animada }: Propriedades) {
   const estilo = { '--posicao-da-colagem': posicao } as CSSProperties
   return (
     <>
@@ -27,7 +29,9 @@ export function ColagemDoTopo({ posicao, className }: Propriedades) {
         <div
           key={camada}
           aria-hidden="true"
-          className={[estilos.camada, camada, className].filter(Boolean).join(' ')}
+          className={[estilos.camada, camada, animada && 'colagem-animada', className]
+            .filter(Boolean)
+            .join(' ')}
           style={estilo}
         />
       ))}
