@@ -4,8 +4,12 @@
 import { randomBytes } from 'node:crypto'
 import { expect, type Page, test } from '@playwright/test'
 
-const API = 'http://localhost:8080'
-const KEYCLOAK = 'http://localhost:8180/realms/caminho-remoto'
+// Endereços desta máquina. Para testar outro lugar, defina as variáveis. No site publicado:
+// SITE=https://caminho-remoto.vercel.app API=https://caminho-remoto.vercel.app/api
+// KEYCLOAK=https://caminho-remoto-keycloak.onrender.com/realms/caminho-remoto
+const SITE = process.env.SITE ?? 'http://localhost:3000'
+const API = process.env.API ?? 'http://localhost:8080'
+const KEYCLOAK = process.env.KEYCLOAK ?? 'http://localhost:8180/realms/caminho-remoto'
 
 const sufixo = randomBytes(4).toString('hex')
 const conta = {
@@ -24,9 +28,9 @@ async function perguntarQuemEstaLogado(page: Page) {
 
 test.beforeAll(async ({ request }) => {
   const servicos = [
-    { nome: 'o site (npm run dev, porta 3000)', endereco: 'http://localhost:3000', esperado: 200 },
-    { nome: 'a API Java (porta 8080)', endereco: `${API}/auth/eu`, esperado: 401 },
-    { nome: 'o Keycloak (porta 8180)', endereco: KEYCLOAK, esperado: 200 },
+    { nome: 'o site', endereco: SITE, esperado: 200 },
+    { nome: 'a API Java', endereco: `${API}/auth/eu`, esperado: 401 },
+    { nome: 'o Keycloak', endereco: KEYCLOAK, esperado: 200 },
   ]
   for (const servico of servicos) {
     const status = await request
@@ -47,7 +51,7 @@ test('criar conta, sair, errar a senha e entrar de novo', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('banner').getByRole('link', { name: 'Criar conta', exact: true }).click()
 
-    await expect(page).toHaveURL(/localhost:8180\/realms\/caminho-remoto\//)
+    await expect(page).toHaveURL((endereco) => endereco.href.startsWith(`${KEYCLOAK}/`))
     await expect(page.getByRole('heading', { level: 1, name: 'Criar conta' })).toBeVisible()
     await page.getByLabel('Nome', { exact: true }).fill(conta.nome)
     await page.getByLabel('Sobrenome').fill(conta.sobrenome)
@@ -56,7 +60,7 @@ test('criar conta, sair, errar a senha e entrar de novo', async ({ page }) => {
     await page.getByLabel('Confirme a senha').fill(conta.senha)
     await page.getByRole('button', { name: 'Criar conta' }).click()
 
-    await expect(page).toHaveURL('http://localhost:3000/aluno')
+    await expect(page).toHaveURL(`${SITE}/aluno`)
     await expect(page.getByRole('heading', { level: 1, name: 'Olá, Teste!' })).toBeVisible()
   })
 
@@ -80,7 +84,7 @@ test('criar conta, sair, errar a senha e entrar de novo', async ({ page }) => {
 
   await test.step('sair encerra a sessão na API e no Keycloak', async () => {
     await page.getByRole('banner').getByRole('link', { name: 'Sair', exact: true }).click()
-    await expect(page).toHaveURL('http://localhost:3000/')
+    await expect(page).toHaveURL(`${SITE}/`)
     await expect(
       page.getByRole('banner').getByRole('link', { name: 'Entrar', exact: true }),
     ).toBeVisible()
@@ -102,7 +106,7 @@ test('criar conta, sair, errar a senha e entrar de novo', async ({ page }) => {
   await test.step('entrar com a senha certa volta para a área do aluno', async () => {
     await page.getByLabel('Senha').fill(conta.senha)
     await page.getByRole('button', { name: 'Entrar' }).click()
-    await expect(page).toHaveURL('http://localhost:3000/aluno')
+    await expect(page).toHaveURL(`${SITE}/aluno`)
     await expect(page.getByRole('heading', { level: 1, name: 'Olá, Teste!' })).toBeVisible()
   })
 })

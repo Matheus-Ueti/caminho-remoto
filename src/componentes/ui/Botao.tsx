@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Icone, type NomeDoIcone } from '@/componentes/ui/Icone'
+import { ENDERECO_DA_API } from '@/configuracao/api'
 import estilos from './Botao.module.css'
 
 export type VarianteDoBotao =
@@ -80,7 +81,12 @@ interface PropriedadesDoBotaoLink extends Aparencia {
   'aria-label'?: string
 }
 
-/** Link com cara de botão. Endereços de fora (API, Keycloak, sites de vagas) viram um <a> comum. */
+/**
+ * Link com cara de botão. Endereços de fora (Keycloak, sites de vagas) e os da API viram um <a> comum.
+ * No site publicado, a API fica em "/api", dentro do próprio site. Com o <Link> do Next, o link seria
+ * carregado antes do clique (e um GET em /api/auth/sair encerra a sessão) e aberto sem recarregar a
+ * página, quando o login precisa sair do site e ir até o Keycloak.
+ */
 export function BotaoLink({
   href,
   novaAba,
@@ -88,7 +94,7 @@ export function BotaoLink({
   ...aparencia
 }: PropriedadesDoBotaoLink) {
   const classes = montarClasses(aparencia)
-  const externo = /^https?:\/\//.test(href)
+  const externo = /^https?:\/\//.test(href) || href.startsWith(`${ENDERECO_DA_API}/`)
 
   if (externo || novaAba) {
     return (
