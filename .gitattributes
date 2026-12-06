@@ -1,0 +1,8 @@
+# Arquivos de texto sempre com LF, como o Biome exige.
+# Sem isto, o git do Windows (core.autocrlf=true) grava os arquivos em CRLF ao trocar de branch
+# ou dar pull, e o `npm run lint` passa a falhar em arquivos que ninguém mexeu.
+* text=auto eol=lf
+
+# Imagens nunca são convertidas.
+*.webp binary
+*.png binary
