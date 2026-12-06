@@ -13,9 +13,9 @@ Serve para quem continuar o projeto, pessoa ou Claude, entender o estado atual s
 | [03-decisoes.md](03-decisoes.md) | Decisões do dono e decisões técnicas, com o porquê |
 | [04-arquitetura.md](04-arquitetura.md) | Como o código está organizado e como as partes conversam |
 | [05-telas.md](05-telas.md) | Cada rota: tela do design, componentes, estados e dados |
-| [06-como-rodar-e-testar.md](06-como-rodar-e-testar.md) | Rodar com a API, rodar para ver sem a API e o roteiro de testes |
+| [06-como-rodar-e-testar.md](06-como-rodar-e-testar.md) | Rodar com a API e o Keycloak, rodar sem a API, os testes automatizados e os roteiros de teste |
 | [07-pendencias.md](07-pendencias.md) | O que falta decidir, o que depende da API e os próximos passos |
 
 ## Em uma frase
 
-Front em Next.js 16 + React 19 + TypeScript estrito, com o visual de colagem de papel rasgado do design, todas as telas desenhadas e as que faltavam, serviços como única porta para os dados (vagas e login de verdade pela API, o resto com dados de exemplo marcados), tema de login do Keycloak em FreeMarker + CSS, checado com TypeScript, Biome e build de produção, e enviado para https://github.com/Matheus-Ueti/caminho-remoto.
+Front em Next.js 16 + React 19 + TypeScript estrito, com o visual de colagem de papel rasgado do design, todas as telas desenhadas e as que faltavam, serviços como única porta para os dados (vagas e login de verdade pela API, o resto com dados de exemplo marcados), tema de login do Keycloak em FreeMarker + CSS, checado com TypeScript, Biome, testes automatizados (Vitest e Playwright) e build de produção, e enviado para https://github.com/Matheus-Ueti/caminho-remoto.

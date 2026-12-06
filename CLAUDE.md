@@ -24,7 +24,8 @@ A API (Java 21 + Spring Boot, porta 8080) e o Keycloak (porta 8180) já existem 
 - `src/acoes/`: ações de servidor dos formulários. `src/configuracao/`: valores que mudam num lugar só.
 - `src/tipos/`, `src/utilitarios/` e `src/estilos/globais.css` (cores, papéis rasgados e todas as animações: o CSS Modules renomeia `@keyframes`).
 - Dados da área do aluno são carregados no navegador (`useCarregamento`), porque quando vierem da API vão precisar do cookie de sessão.
-- Antes de terminar: `npm run typecheck`, `npm run lint` e `npm run build` sem erros.
+- `testes/`: todo teste automatizado fica aqui. `unidade/` (Vitest) espelha as pastas de `src/`; `navegador/` e `login-real/` usam o Playwright.
+- Antes de terminar: `npm run typecheck`, `npm run lint`, `npm run teste` e `npm run build` sem erros; `npm run teste:navegador` também, quando a mudança mexe em telas.
 
 ## Regras que não podem quebrar
 

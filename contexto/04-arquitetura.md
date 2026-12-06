@@ -13,6 +13,12 @@ caminho-remoto/
 │   └── gerar_assets.py        recria as imagens de public/assets
 ├── public/assets/             imagens prontas do design (WebP 2x)
 ├── tema-keycloak/             tema das telas de login (FreeMarker + CSS)
+├── testes/
+│   ├── unidade/               Vitest: funções, serviços, ações e componentes (espelha src/)
+│   ├── navegador/             Playwright: telas de verdade, com a API falsa
+│   └── login-real/            Playwright: login com o Keycloak, a API e o site de verdade
+├── vitest.config.mts          configuração dos testes de unidade
+├── playwright.config.ts       configuração dos testes no navegador (portas 3099 e 8099)
 └── src/
     ├── app/                   rotas (App Router)
     │   ├── layout.tsx         html, fontes, "Pular para o conteúdo" e o provedor da sessão
@@ -128,3 +134,6 @@ As páginas de aluno, perfil, currículo e pontos são componentes de cliente qu
 - `tsconfig.json` estrito, com `noUncheckedIndexedAccess`, `noUnusedLocals` e `noUnusedParameters`. `allowJs` desligado.
 - Biome com o preset recomendado, `noExplicitAny` como erro e imports organizados. Não confere `docs/`, `public/` nem arquivos `.md`.
 - Nenhum `.js`, `.jsx`, `.mjs` ou `.cjs` escrito por nós. Nenhum `any`.
+- **Testes de unidade (Vitest, `npm run teste`):** utilitários, filtros e páginas de vagas, serviços de vagas, login, cursos, afiliados e compras (com `fetch`, cookies e `redirect` simulados), as ações dos formulários, o link curto `/s/[codigo]` e componentes (escrita à mão, paginação, cartão de vaga, sessão e proteção da área do aluno).
+- **Testes no navegador (Playwright, `npm run teste:navegador`):** início, busca e filtros de vagas, vaga e vaga removida, 404, UTM do curso, login simulado e proteção da área do aluno, o ciclo inteiro do afiliado, movimento reduzido (nada se desloca) e o celular (menu, filtros, sem rolagem para o lado).
+- **Login real (Playwright, `npm run teste:login`):** criar conta, sair, senha errada e entrar, com o Keycloak, a API e o site rodando.

@@ -34,7 +34,7 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - Afiliados, links, cliques, vendas e comissões em banco, com o afiliado reconhecido pelo login.
 - Cursos, matrículas e certificados vindos da API.
 - Pagamento real.
-- Ativar o tema de login: `"loginTheme": "caminho-remoto"` no realm.
+- Juntar a branch `login-com-o-front-novo` da API (tema no realm e README).
 - Se o front mudar de porta ou de domínio: `autenticacao.front.origem` na API e `post.logout.redirect.uris` no Keycloak.
 
 Quando cada item da API existir, a mudança no front fica nos serviços:
@@ -51,20 +51,21 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Não testado
 
-- Login e cadastro com o Keycloak de verdade.
-- O tema de login num Keycloak de verdade.
 - Celulares de verdade e leitores de tela.
+- "Esqueci minha senha" e a confirmação de e-mail, que dependem de um servidor de e-mail.
 
 ## Cuidados
 
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
 - `docs/design/referencia-inspiracao.png` é a imagem de outra marca usada só como inspiração de estilo e foi junto para o GitHub. Se o repositório for público, avalie tirar.
-- A API falsa usa a porta 8080, a mesma da API de verdade. Pare uma antes de subir a outra.
+- A API falsa usa a porta 8080, a mesma da API de verdade. Pare uma antes de subir a outra. (Os testes no navegador usam a 8099 e não brigam com nenhuma das duas.)
+- Cada `npm run teste:login` cria uma conta de teste no Keycloak local. Apague as antigas de vez em quando (console › realm `caminho-remoto` › Users).
+- O tema de login vive neste repositório e é copiado para o Keycloak. Depois de mudar o tema, copie de novo (`tema-keycloak/README.md`).
 
 ## Próximos passos sugeridos
 
-1. Instalar o Keycloak em `ProjetoClaudio/keycloak`, subir a API e testar o login de ponta a ponta.
-2. Instalar o tema (`tema-keycloak/README.md`) e conferir as quatro telas de login.
+1. Juntar na `main`, nesta ordem, as branches `movimento-reduzido-suave` e `login-e-testes` do front, e a `login-com-o-front-novo` da API.
+2. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
 3. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
 4. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
 5. Planejar com a API a troca dos dados de exemplo pelos de verdade, um serviço por vez.
