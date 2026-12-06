@@ -22,20 +22,20 @@ Algumas telas têm **estados de teste** (os "Tweaks" do design). Eles estão dec
 
 ## Área do aluno (precisa de login)
 
-| Tela | Arquivo | Rota proposta | Observações |
+| Tela | Arquivo | Rota | Observações |
 | --- | --- | --- | --- |
 | Início do aluno | `Aluno.dc.html` | `/aluno` | Resumo, continuar curso, meus cursos, checklist do perfil |
-| Meu perfil | `MeuPerfil.dc.html` | `/perfil` | Foto, dados pessoais (com exemplo de erro de validação), endereço com CEP, privacidade |
+| Meu perfil | `MeuPerfil.dc.html` | `/perfil` | Foto, dados pessoais (com exemplo de erro de validação), endereço com CEP, privacidade. A foto é guardada no banco da API desde 06/12/2026 |
 | Currículo | `Curriculo.dc.html` | `/curriculo` | Arquivo, currículo montado na plataforma, prévia do PDF |
 | Pontos e certificados | `Pontos.dc.html` | `/pontos` | Nível, conquistas, certificados, competências, regras e histórico (valores de exemplo) |
-| Certificado | `Certificado.dc.html` | `/certificados/[codigo]` | Ainda não está decidido se é público |
+| Certificado | `Certificado.dc.html` | `/certificados/[codigo]` | Pública, como solução provisória (`decisoes-em-aberto.md`) |
 | Painel de afiliado | `Afiliado.dc.html` | `/afiliado/painel` | Cliques, vendas, comissões e links, com os avisos da seção 9 |
 
 ## Ainda sem desenho
 
 `/cursos`, `/cursos/[slug]`, `/checkout/[slug]` e a compra confirmada, `/videos`, `/afiliado`, `/afiliado/cadastro`, `/afiliado/novo-link`, `/afiliado/kit-shorts`, e as páginas de 404, erro e carregamento.
 
-Monte essas telas com os mesmos componentes (veja `guia-visual.md`) e mostre ao dono antes de considerar prontas.
+Foram montadas em 05/12/2026 com os mesmos componentes (veja `guia-visual.md`). Falta mostrá-las ao dono antes de considerá-las prontas.
 
 ## Capturas de tela
 

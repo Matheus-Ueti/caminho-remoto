@@ -2,7 +2,9 @@
 
 Conferido no código em 05/12/2026: front `caminho-remoto` (commit `ca5c227`) e API `caminho-remoto-api` (commit `6729d6b`), os dois de 11/11/2026.
 
-Este documento descreve o que o front faz e como ele conversa com a API. Não tem nada de visual: layout, cores, fontes e componentes serão definidos do zero. Antes de criar a estrutura do novo front, proponha o plano (stack, rotas e serviços) respeitando as seções 3.4 e 10, e espere aprovação.
+**Atualizado em 06/12/2026**, com o front novo pronto, o site publicado e a foto de perfil. As seções 2, 3, 8, 11 e 12 contam como está hoje. As seções 4 a 7 descrevem o **front antigo**, de onde veio o comportamento do novo; a seção 5.8 e as notas no fim das seções 7 e 8 dizem o que o novo faz diferente. O passo a passo do front novo está em `contexto/`.
+
+Este documento descreve o que o front faz e como ele conversa com a API. Não tem nada de visual: o visual está em `docs/design/`. O plano do front novo (stack, rotas e serviços) foi aprovado em 05/12/2026 e está em `plano-proposto.md`.
 
 ## 1. O produto
 
@@ -17,10 +19,11 @@ Este documento descreve o que o front faz e como ele conversa com a API. Não te
 
 | Parte | Tecnologia | Porta | Repositório |
 | --- | --- | --- | --- |
-| Front (será refeito) | Hoje: Next.js 16, React 19 e TypeScript | 3000 | `Matheus-Ueti/caminho-remoto` |
+| Front (refeito em 05/12/2026) | Next.js 16, React 19 e TypeScript | 3000 | `Matheus-Ueti/caminho-remoto` |
 | API | Java 21 e Spring Boot 4.1 | 8080 | `Matheus-Ueti/caminho-remoto-api` |
 | Login | Keycloak 26 (programa pronto; configuração no repositório da API) | 8180 | nenhum |
 | Fonte das vagas | Jooble Brasil, consumido pela API | — | — |
+| Banco (foto de perfil) | H2 na máquina de desenvolvimento; no Render, o mesmo Postgres do Keycloak, numa área só da API (`api`) | — | tabelas no repositório da API |
 
 | Área | Situação hoje | Onde a lógica roda |
 | --- | --- | --- |
@@ -28,9 +31,12 @@ Este documento descreve o que o front faz e como ele conversa com a API. Não te
 | Vagas | Real (cerca de 200) | API |
 | Cursos | Mock | front |
 | Compra | Simulada, sem pagamento | servidor do front |
-| Área do aluno, perfil e certificados | Mock | front |
+| Foto de perfil | Real, desde 06/12/2026 | API + banco |
+| Área do aluno, resto do perfil, currículo, pontos e certificados | Mock, com nome e e-mail do login | front |
 | Afiliados | Funciona, mas em memória | servidor do front |
 | Vídeos (Shorts) | Mock: 3 ids de exemplo, todos "em breve" | front |
+
+Publicado desde 06/12/2026, de forma provisória: o site na Vercel (https://caminho-remoto.vercel.app); a API, o Keycloak e o banco no Render, no plano gratuito (seção 3.4).
 
 ## 3. Integração com a API
 
@@ -72,6 +78,8 @@ interface UsuarioLogado {
 }
 ```
 
+`GET /perfil/foto` devolve os bytes da imagem, com `Content-Type` `image/jpeg` ou `image/png`. O `PUT` recebe a imagem no corpo do pedido, também com o `Content-Type` dela.
+
 ### 3.3 Como o login funciona
 
 1. "Entrar" leva o navegador para `GET {API}/oauth2/authorization/keycloak`. "Cadastrar" usa o mesmo endereço com `?cadastro=true`.
@@ -83,18 +91,26 @@ interface UsuarioLogado {
 
 Os tokens do Keycloak nunca chegam ao navegador. "Esqueci a senha" e a confirmação de e-mail estão desligados, porque não há servidor de e-mail.
 
+No site publicado, `{API}` é `https://caminho-remoto.vercel.app/api`, e `{front}` é `https://caminho-remoto.vercel.app` (seção 3.4).
+
 ### 3.4 Pontos fixos
 
 O novo front precisa respeitar estes pontos, ou eles precisam mudar na API:
 
-- **Endereço do front:** a API só aceita chamadas de `http://localhost:3000` (CORS) e só redireciona para lá. Se o novo front rodar em outra porta ou outro domínio, mude `autenticacao.front.origem` no `application.properties` da API e `post.logout.redirect.uris` no realm do Keycloak.
+- **Endereço do front:** a API só aceita chamadas de um endereço (CORS) e só redireciona para ele: `http://localhost:3000` na máquina de desenvolvimento, `https://caminho-remoto.vercel.app` no site publicado. Para mudar, use a variável `ENDERECO_DO_SITE` da API, que vale para a API (`autenticacao.front.origem`) e para o `post.logout.redirect.uris` do realm do Keycloak.
 - **Página depois do login:** `/aluno`. Para mudar, altere `PAGINA_DO_FRONT_APOS_LOGIN` em `SegurancaConfig.java`.
 - **Cookie de sessão:** `JSESSIONID`, com `SameSite=Lax`. Chamadas feitas pelo servidor do front não levam esse cookie, a não ser que ele seja repassado.
-- **Em produção:** front e API precisam ficar no mesmo site (ex.: `caminhoremoto.com.br` e `api.caminhoremoto.com.br`). Senão, o cookie não é enviado.
+- **Em produção:** o cookie só vai junto quando o front e a API ficam no mesmo site. Como `vercel.app` e `onrender.com` são sites diferentes, o navegador fala com `/api` no próprio site, e o Next repassa para a API no Render (`rewrites` em `next.config.ts`, ligado pela variável `API_URL`). Com um domínio próprio, outra saída é a API num subdomínio (ex.: `caminhoremoto.com.br` e `api.caminhoremoto.com.br`).
 - **CORS:** métodos GET, POST, PUT, DELETE e OPTIONS; o único cabeçalho liberado é `Content-Type`.
-- **Variáveis do front antigo:** `NEXT_PUBLIC_API_URL` (padrão `http://localhost:8080`) e `NEXT_PUBLIC_SITE_URL` (padrão `http://localhost:3000`, usada para montar o link curto de afiliado).
+- **Variáveis do front** (`src/configuracao/`):
+  - `NEXT_PUBLIC_API_URL`: endereço da API no navegador. Padrão `http://localhost:8080`; no site publicado, `/api`.
+  - `API_URL`: endereço da API usado só pelo servidor do site (vagas e repasse de `/api`). Padrão: o mesmo da anterior.
+  - `NEXT_PUBLIC_SITE_URL`: padrão `http://localhost:3000`, usada para montar o link curto de afiliado.
+  - `NEXT_PUBLIC_CONTA_DE_LOGIN_URL`: a tela de conta do Keycloak ("Abrir conta de login").
 
 ## 4. Rotas do front antigo
+
+As rotas do front novo estão em `plano-proposto.md` e em `contexto/05-telas.md`.
 
 | Rota | Função |
 | --- | --- |
@@ -120,7 +136,9 @@ Precisam continuar existindo, com o mesmo endereço:
 - `/cursos/[slug]`: destino dos links de afiliado, com parâmetros UTM;
 - `/entrar` e `/cadastro`: endereços que alguém pode ter guardado.
 
-## 5. Funcionalidades (comportamento atual)
+## 5. Funcionalidades (comportamento do front antigo)
+
+O front novo manteve esse comportamento, com as mudanças das notas das seções 7 e 8. A foto de perfil (5.8) é nova.
 
 ### 5.1 Conta e login
 
@@ -179,6 +197,14 @@ Precisam continuar existindo, com o mesmo endereço:
 - Aparecem no início (todos), no curso (os do curso) e na vaga (os da vaga). Sem vídeos, a seção não aparece.
 - O player só carrega depois do clique, pelo `youtube-nocookie.com`, com reprodução automática. Vídeo "em breve" não toca.
 - Não há integração com a API do YouTube.
+
+### 5.8 Foto de perfil (front novo, 06/12/2026)
+
+- Fica em `/perfil`, com "Enviar foto", "Usar a câmera" (no celular, abre a câmera da frente), "Trocar foto" e "Remover foto".
+- Aceita JPG ou PNG de até 5 MB. Antes de enviar, o navegador reduz a foto para 640 px no lado maior, em JPG.
+- A API guarda uma foto por pessoa, ligada à conta do Keycloak. Ela continua lá depois de sair e entrar de novo.
+- A foto aparece no menu lateral da área do aluno e conta no "Complete seu perfil". Sem foto, aparece o avatar vazio.
+- Mensagens de erro: "Use uma foto JPG ou PNG.", "A foto pode ter até 5 MB. Escolha uma menor.", "Sua sessão terminou. Entre de novo para mudar a foto." e, sem resposta da API, "Não conseguimos mudar sua foto agora. Tente de novo daqui a pouco."
 
 ## 6. Modelos de dados do front
 
@@ -270,7 +296,7 @@ interface Comissao {
 }
 ```
 
-## 7. Comportamentos atuais a revisar
+## 7. Comportamentos do front antigo a revisar
 
 1. A compra não cria matrícula, e os dados do formulário são descartados.
 2. Uma venda de outro curso, feita com o cookie de um link, conta como "venda" desse link no painel, mas não gera comissão.
@@ -283,15 +309,17 @@ interface Comissao {
 9. Não há páginas próprias de 404 e de erro. "Sobre", "Perguntas frequentes" e "Contato" aparecem no rodapé, mas não têm página.
 10. Uma vaga que saiu do catálogo cai no 404 genérico, mesmo quando o link dela circulou no WhatsApp.
 
+**No front novo:** o 4 foi resolvido ("API fora do ar" e "nenhum resultado" aparecem diferentes), o 5 também (a área do aluno pede login e mostra o nome e o e-mail de quem entrou, com os exemplos marcados), o 9 em parte (há páginas de 404 e de erro, e o rodapé ficou sem os três links, como solução provisória) e o 10 também (tela própria, com busca e vagas recentes). O que depende do dono continua marcado com `// DECISÃO EM ABERTO:`.
+
 ## 8. O que falta construir
 
-**Sem decisão pendente (o novo front pode fazer):**
+**Sem decisão pendente:** tudo desta lista foi feito no front novo (05 e 06/12/2026).
 
 - lista de cursos (`/cursos`) e página de vídeos (`/videos`);
 - tela de compra confirmada, em vez de mandar direto para `/aluno`;
 - página de cada certificado;
 - páginas de 404, de erro e de carregamento;
-- tela própria para vaga que não existe mais, com busca e vagas parecidas;
+- tela própria para vaga que não existe mais, com busca e vagas parecidas (no lugar das parecidas, ficaram as vagas mais recentes);
 - diferença entre "API fora do ar" e "nenhum resultado";
 - validação dos formulários, com mensagens em português;
 - proteger `/aluno` e `/perfil`: quando `/auth/eu` devolver 401, levar para "Entrar".
@@ -308,7 +336,7 @@ interface Comissao {
 
 - afiliados guardados em banco e reconhecidos pelo login, em vez do cookie;
 - cursos, matrículas e certificados vindos da API;
-- dados reais na área do aluno;
+- o resto dos dados reais da área do aluno (a foto de perfil já vem da API desde 06/12/2026);
 - pagamento real.
 
 ## 9. Regras de produto e de conteúdo
@@ -333,28 +361,19 @@ interface Comissao {
 
 ## 11. Decisões em aberto
 
-- [ ] Como funciona o ganho por afiliado (percentuais, prazo e saque)
-- [ ] Cursos só da plataforma ou também de outros produtores
-- [ ] Quais 2 ou 3 profissões entram no MVP
-- [ ] Regra para ligar vaga e curso
-- [ ] Banco de dados definitivo
-- [ ] Manter o Keycloak ou trocar pelo Spring Authorization Server
-- [ ] Servidor de e-mail (para "esqueci a senha" e confirmação de e-mail)
-- [ ] Hospedagem
-- [ ] Meio de pagamento
-- [ ] Nome final do projeto e do repositório (`trampo-remoto` ou `caminho-remoto`)
+A lista fica em `decisoes-em-aberto.md`, com o que o dono já decidiu e o que surgiu depois. A desta seção foi para lá em 05/12/2026; desde então, a hospedagem e o banco ganharam uma solução provisória (Vercel e Render, no plano gratuito).
 
 ## 12. Como rodar o backend
 
-Requisitos: JDK 21 e Keycloak 26 extraído na pasta `keycloak`, ao lado da pasta da API (`ProjetoClaudio/keycloak`).
+Requisitos: JDK 21 ou mais novo e o Keycloak 26 extraído na pasta `keycloak`, ao lado da pasta da API (`ProjetoClaudio/keycloak`). O banco da foto de perfil é um H2 que a API cria sozinha na pasta `dados/`: não precisa instalar nada. Na máquina de desenvolvimento, o Java não está no PATH (veja `contexto/06-como-rodar-e-testar.md`).
 
-1. `CaminhoRemotoAPI\keycloak\iniciar-keycloak.cmd` (porta 8180). Console em http://localhost:8180, usuário `admin` e senha `admin`, só para desenvolvimento.
+1. `caminho-remoto-api\keycloak\iniciar-keycloak.cmd` (porta 8180). Console em http://localhost:8180, usuário `admin` e senha `admin`, só nesta máquina. No Keycloak publicado, a senha é outra (`contexto/07-pendencias.md`, "Cuidados").
 2. Na pasta da API: `./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-Djavax.net.ssl.trustStoreType=Windows-ROOT"` (porta 8080). A opção é por causa do Avast.
-3. Suba o novo front na porta 3000, ou mude os endereços da seção 3.4.
+3. Suba o front na porta 3000 (`npm run dev`), ou mude os endereços da seção 3.4. Para ver o site sem a API, use a API falsa (`npm run api-falsa`, em `ferramentas/README.md`).
 
 - A chave do Jooble Brasil fica na variável `JOOBLE_API_KEY`. Sem ela, a API sobe normalmente e `/vagas` devolve uma lista vazia.
 - Abrir `http://localhost:8080` direto mostra 401: é normal.
-- Testes da API: `./mvnw test`. Eles não precisam do Keycloak nem de internet.
+- Testes da API: `./mvnw test`. Eles não precisam do Keycloak, de internet nem de banco instalado (usam um H2 na memória).
 
 ## Apêndice: dados de exemplo
 
