@@ -57,13 +57,14 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Não testado
 
+- O login completo no site publicado, do começo ao fim, com uma conta de verdade: foi comprovado até o passo da senha (sessão pelo repasse, segredo aceito pelo Keycloak), e o resto é o mesmo código do ensaio local, que passou. Falta o dono entrar uma vez em https://caminho-remoto.vercel.app.
 - Celulares de verdade e leitores de tela.
 - "Esqueci minha senha" e a confirmação de e-mail, que dependem de um servidor de e-mail.
 
 ## Cuidados
 
 - A API e o Keycloak do site publicado rodam no plano gratuito do Render e dormem sem visitas (detalhes em `06-como-rodar-e-testar.md`, "Site publicado"). As sessões ficam na memória da API: quando ela dorme, quem estava logado entra de novo.
-- O teste do login contra o site publicado cria contas de teste `@example.com` no Keycloak publicado. Apague-as pelo console (`https://caminho-remoto-keycloak.onrender.com/admin`, realm `caminho-remoto`, Users).
+- Já existe uma conta de teste `@example.com` no Keycloak publicado, criada em 06/12/2026 por uma rodada do teste do login que falhou. O teste do login contra o site publicado cria uma conta dessas a cada vez. Apague-as pelo console (`https://caminho-remoto-keycloak.onrender.com/admin`, realm `caminho-remoto`, Users).
 - O tema de login publicado vem da `main` do front, no build da imagem do Keycloak. Depois de mudar o tema, faça **Manual Deploy** do `caminho-remoto-keycloak` no Render.
 - Prévias da Vercel (branches) usam a mesma API e o mesmo Keycloak do site publicado. O login numa prévia volta para o site publicado, não para a prévia.
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
