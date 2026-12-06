@@ -46,6 +46,17 @@ Para testar a página expirada e o erro do login, é preciso o Keycloak de verda
 3. Sem a chave `JOOBLE_API_KEY`, a API sobe mas devolve lista vazia: o site mostra "As vagas estão sendo atualizadas".
 4. `npm.cmd run dev`, e abra http://localhost:3000. A porta precisa ser a 3000.
 
+Nesta máquina, o Java não está no PATH, e a chave não fica salva no Windows. A API roda com o JDK 25 que o IntelliJ baixou: ele compila e roda a API, que pede Java 21. No PowerShell, na pasta `caminho-remoto-api`:
+
+```powershell
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-25"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+$env:JOOBLE_API_KEY = "sua-chave-do-jooble-brasil"
+.\mvnw.cmd spring-boot:run
+```
+
+O log mostra `Vagas atualizadas: 200` quando a chave funciona. Testado em 06/12/2026: as vagas reais aparecem no início, em `/vagas` (busca, filtros e 10 páginas) e na página de cada vaga, sem mudar nada no front. O login ainda não funciona, porque falta o Keycloak: "Entrar" leva a `localhost:8180`, e o navegador mostra erro.
+
 Para o tema de login, veja `tema-keycloak/README.md`.
 
 ## Checagens antes de terminar uma mudança
@@ -118,4 +129,5 @@ Feito no Chrome, com o servidor de desenvolvimento e o build de produção, no c
 - **Área do aluno com "Não conseguimos confirmar seu login agora":** a API (ou a API falsa) não está rodando na porta 8080.
 - **Vagas com "Não conseguimos carregar as vagas agora":** mesma causa.
 - **Só aparecem esmaecer e escrita, e a colagem fica parada:** o sistema está pedindo movimento reduzido, e o site mostra a versão suave. No Windows, é a opção Configurações → Acessibilidade → Efeitos visuais → "Efeitos de animação". Para ver a versão completa sem mudar o sistema, use o DevTools (Rendering → `prefers-reduced-motion` → `no-preference`).
+- **"Next.js static paths worker exited with code: 3221225794":** o servidor de desenvolvimento perdeu o terminal de onde foi aberto (o terminal foi fechado, mas o processo continuou) e não consegue mais abrir os processos de que precisa. Pare o processo da porta 3000 (veja o primeiro item) e rode `npm.cmd run dev` num terminal novo.
 - **`npm run lint` acusa `␍` em arquivos que você não mexeu:** com `core.autocrlf=true`, o git grava os arquivos em CRLF ao trocar de branch ou dar `pull`, e o Biome exige LF. O conteúdo é o mesmo; voltar os arquivos para LF resolve.

@@ -21,7 +21,7 @@ Criar a pasta `projetosClaudio` dentro de `C:\Users\Mathe\Desktop\ProjetoClaudio
 | Parte | Situação |
 | --- | --- |
 | Login, cadastro e saída | De verdade: Keycloak pela API. Não testado com a API real nesta máquina (o Keycloak não está instalado) |
-| Vagas | De verdade: API (Jooble). Busca, filtros e páginas funcionando, testados com a API falsa |
+| Vagas | De verdade: API (Jooble). Busca, filtros e páginas funcionando, testados com a API falsa e, em 06/12/2026, com a API de verdade e a chave da Jooble (200 vagas) |
 | Cursos e vídeos | Dados de exemplo, com o selo "Exemplo" |
 | Compra | Demonstração: registra a venda na memória do servidor, sem cobrança e sem dados de cartão |
 | Afiliados | Funcionando, com dados na memória do servidor (somem quando ele reinicia) e o afiliado reconhecido por cookie |

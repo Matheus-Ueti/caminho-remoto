@@ -82,3 +82,16 @@ Problemas encontrados no caminho:
 | Nenhuma animação aparecia no teste | O Windows desta máquina está com movimento reduzido. A regra foi tirada só na aba de teste, e o sistema não foi alterado |
 
 O trabalho foi enviado na branch `animacoes-da-pagina-inicial`, e o dono juntou na `main` pelo PR #1. Ele via as animações no Vercel pelo celular, mas não no computador, por causa do movimento reduzido do Windows. Perguntou se dava para rodar mesmo assim e, entre as opções, escolheu a **versão suave**: com a preferência ligada, nada se desloca, mas as chegadas esmaecem, a anotação se escreve e o "PASSO" é datilografado. A regra mudou no `CLAUDE.md`, no guia visual e em `03-decisoes.md`.
+
+## 8. API de verdade (06/12/2026)
+
+O dono pediu para ligar a API Java (`caminho-remoto-api`) ao site, com a chave da Jooble, e disse que o login podia ficar para depois. O front não precisou mudar: o formato das vagas da API é o mesmo que ele espera, e ele já aponta para `localhost:8080`.
+
+| Problema | Solução |
+| --- | --- |
+| Java fora do PATH | A API rodou com o JDK 25 que o IntelliJ baixou (`~/.jdks/openjdk-25`) |
+| A chave não estava salva no Windows | O dono passou a chave, e ela foi usada só na execução da API, sem ir para arquivo nenhum |
+| "Next.js static paths worker exited with code: 3221225794" | O servidor do site tinha perdido o terminal. Ele foi reaberto numa janela própria do PowerShell, assim como a API |
+| Login | Não testado: o Keycloak não está instalado |
+
+Resultado: 200 vagas reais no início, em `/vagas` e na página de cada vaga.
