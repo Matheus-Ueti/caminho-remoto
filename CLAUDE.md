@@ -40,6 +40,7 @@ A API (Java 21 + Spring Boot, porta 8080) e o Keycloak (porta 8180) já existem 
 - A API só aceita o front em `http://localhost:3000` (CORS e redirecionamentos).
 - Login: "Entrar" leva o navegador para `{API}/oauth2/authorization/keycloak` (com `?cadastro=true` para criar conta); "Sair" leva para `{API}/auth/sair`. Os tokens nunca chegam ao navegador.
 - Quem está logado: `GET {API}/auth/eu` chamado **do navegador**, com `credentials: 'include'`. Proteja `/aluno` e as outras telas da área do aluno no navegador (em produção, o servidor do front não recebe o cookie `JSESSIONID`).
+- Site publicado: Vercel, com a API no Render (endereço em `NEXT_PUBLIC_API_URL`, nas variáveis da Vercel). Detalhes em `contexto/06-como-rodar-e-testar.md`, "Site publicado".
 - Rotas que precisam continuar com o mesmo endereço: `/`, `/aluno`, `/s/[codigo]`, `/cursos/[slug]` (aceitando os parâmetros UTM), `/entrar` e `/cadastro`.
 
 **Conteúdo** (seção 9 do contexto)

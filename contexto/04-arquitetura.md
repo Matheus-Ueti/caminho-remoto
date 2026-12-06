@@ -66,6 +66,19 @@ rota (src/app)  →  componente (src/componentes)  →  serviço (src/servicos) 
 - **Ações de servidor** conferem o formulário (`utilitarios/validacao.ts`) e chamam o serviço. Devolvem erros por campo, ou redirecionam.
 - **`dados-mock/`** é lido só pelos serviços. Tudo ali tem `// MOCK:`.
 
+## Onde cada parte roda
+
+| Parte | Nesta máquina | Publicado |
+| --- | --- | --- |
+| Site | `npm run dev`, porta 3000 | Vercel: https://caminho-remoto.vercel.app (publica a `main`; as outras branches viram prévias) |
+| API | Porta 8080 (`./mvnw spring-boot:run`) | Render, plano gratuito: https://caminho-remoto-api.onrender.com (branch `hospedagem-no-render`) |
+| Keycloak | Porta 8180 (`ProjetoClaudio/keycloak`) | Ainda não publicado |
+| Jooble | Chamado pela API, com a chave em `JOOBLE_API_KEY` | O mesmo, com a chave nas variáveis do Render |
+
+- O endereço da API vem de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:8080`). Na Vercel, aponta para o Render. Por ser `NEXT_PUBLIC_`, entra no site no build.
+- As vagas são pedidas pelo servidor do site (na Vercel, pelas funções dela), com limite de 8 s (`TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS`). Passou disso, a tela diz que as vagas não carregaram.
+- O login usa o mesmo endereço, mas pelo navegador. No site publicado, a API ainda leva ao Keycloak desta máquina, então o login não funciona lá.
+
 ## Fluxos
 
 ### Login

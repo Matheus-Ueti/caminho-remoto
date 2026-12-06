@@ -1,6 +1,6 @@
 # Contexto do projeto
 
-Esta pasta conta tudo o que foi feito na criação do front novo do Caminho Remoto, em 05/12/2026: o que foi entregue, como, por quê, como rodar e o que ficou pendente.
+Esta pasta conta tudo o que foi feito no front novo do Caminho Remoto, desde a criação em 05/12/2026: o que foi entregue, como, por quê, como rodar e o que ficou pendente.
 
 Serve para quem continuar o projeto, pessoa ou Claude, entender o estado atual sem precisar refazer a conversa. Os documentos do handoff (o que foi pedido) continuam em `docs/`; esta pasta é o que foi construído a partir deles.
 
@@ -18,4 +18,4 @@ Serve para quem continuar o projeto, pessoa ou Claude, entender o estado atual s
 
 ## Em uma frase
 
-Front em Next.js 16 + React 19 + TypeScript estrito, com o visual de colagem de papel rasgado do design, todas as telas desenhadas e as que faltavam, serviços como única porta para os dados (vagas e login de verdade pela API, o resto com dados de exemplo marcados), tema de login do Keycloak em FreeMarker + CSS, checado com TypeScript, Biome, testes automatizados (Vitest e Playwright) e build de produção, e enviado para https://github.com/Matheus-Ueti/caminho-remoto.
+Front em Next.js 16 + React 19 + TypeScript estrito, com o visual de colagem de papel rasgado do design, todas as telas desenhadas e as que faltavam, serviços como única porta para os dados (vagas e login de verdade pela API, o resto com dados de exemplo marcados), tema de login do Keycloak em FreeMarker + CSS, checado com TypeScript, Biome, testes automatizados (Vitest e Playwright) e build de produção, enviado para https://github.com/Matheus-Ueti/caminho-remoto e publicado em https://caminho-remoto.vercel.app, com as vagas vindas da API hospedada no Render.

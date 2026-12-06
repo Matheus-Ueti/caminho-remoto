@@ -113,3 +113,22 @@ No meio do trabalho, o dono pediu: "todo e qualquer tipo de testes tipo o jest o
 | O `next build` reescrevia o `tsconfig.json` ao usar outra pasta de build | As pastas de tipos do build dos testes entraram no `tsconfig` |
 
 Na API, a branch `login-com-o-front-novo` tem a correção do README e o tema no realm. No front, a branch `login-e-testes` saiu da `movimento-reduzido-suave`, que ainda não tinha sido juntada.
+
+## 10. Site publicado com as vagas de verdade (06/12/2026)
+
+O dono perguntou se a autenticação estava funcionando. Estava, nesta máquina: o teste do login real passou de novo. Depois pediu: "dentro do vercel coloque a api com a variavel de ambiente ... a parte da api jogar as vagas de emprego eu quero que vc coloque la". O login no site publicado ficou para depois.
+
+Só a variável não bastava. O site da Vercel busca as vagas pelo servidor dela, que não alcança o `localhost:8080` desta máquina, e a Vercel não roda Java. Foram apresentadas duas saídas: hospedar a API Java ou buscar as vagas direto no Jooble pela Vercel. O dono escolheu **hospedar a API Java**, no Render, no plano gratuito.
+
+| Passo | Resultado |
+| --- | --- |
+| `Dockerfile`, `.dockerignore` e porta lida da variável `PORT`, na branch `hospedagem-no-render` da API | Os 12 testes da API passaram, e o `.jar` subiu na porta 8098 pela variável `PORT` |
+| Serviço `caminho-remoto-api` no Render: Docker, região Virginia, plano Free, health check `/vagas` e publicação a cada push | O dono entrou na conta do Render e colou a chave do Jooble. O Claude preencheu o resto |
+| Primeiro deploy, antes da chave | API no ar com 0 vagas. Com a chave, o log mostrou "Vagas atualizadas: 200" |
+| `NEXT_PUBLIC_API_URL` na Vercel (Production e Preview) e redeploy | A Vercel pediu um código enviado por e-mail. O dono digitou, e o deploy ficou pronto |
+| Primeira visita ao site publicado | "Não conseguimos carregar as vagas agora": a API tinha dormido e leva cerca de 1 minuto para acordar, mais que os 8 s que o site espera |
+| Visita com a API acordada | 200 vagas em `/vagas` e 6 na página inicial |
+
+Ficou em aberto o que fazer com a API que dorme. As três saídas estão em `07-pendencias.md`.
+
+Situação das branches no fim do dia: no front, PR #2 (`movimento-reduzido-suave`) e PR #3 (`login-e-testes`) abertos; na API, as branches `login-com-o-front-novo` e `hospedagem-no-render` enviadas, sem PR.

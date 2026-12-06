@@ -11,7 +11,7 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 - [ ] Banco de dados definitivo
 - [ ] Manter o Keycloak ou trocar pelo Spring Authorization Server
 - [ ] Servidor de e-mail (libera "Esqueci minha senha" e a confirmação de e-mail)
-- [ ] Hospedagem
+- [ ] Hospedagem. Provisória desde 06/12/2026, escolhida pelo dono: site na Vercel e API no Render, no plano gratuito. Falta publicar o Keycloak e escolher a hospedagem definitiva
 - [ ] Meio de pagamento
 - [ ] Nome final do projeto e do repositório (`trampo-remoto` ou `caminho-remoto`)
 
@@ -27,6 +27,17 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
   - página do certificado: pública (`app/(site)/certificados/[codigo]`);
   - rodapé sem "Sobre", "Perguntas frequentes" e "Contato" (`componentes/estrutura/Rodape.tsx`);
   - nome "Caminho Remoto" num lugar só (`configuracao/site.ts`).
+
+## Decidido pelo dono em 06/12/2026
+
+- [x] Movimento reduzido: **versão suave**. Com `prefers-reduced-motion`, nada se desloca, mas as chegadas esmaecem e os textos se revelam (`design/guia-visual.md`)
+- [x] Testes automatizados no projeto: **Vitest e Playwright** (`testes/`)
+- [x] Vagas no site publicado: **hospedar a API Java no Render** (plano gratuito) e apontar a Vercel para ela
+
+## Surgidas na publicação (06/12/2026)
+
+- [ ] A API no plano gratuito do Render dorme sem visitas e leva cerca de 1 minuto para acordar. Saídas: o site guardar a última lista de vagas, um acesso automático a cada 10 minutos ou o plano pago (detalhes em `contexto/07-pendencias.md`)
+- [ ] Login no site publicado: onde hospedar o Keycloak e se o site e a API vão ficar num domínio próprio
 
 ## Surgidas durante o design (05/12/2026)
 

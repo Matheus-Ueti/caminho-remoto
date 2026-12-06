@@ -96,6 +96,7 @@ Regras de onde cada coisa vai:
 ## O que é de verdade e o que é exemplo
 
 - **De verdade:** login, cadastro e saída (Keycloak pela API) e as vagas (Jooble pela API).
+- **No site publicado** (https://caminho-remoto.vercel.app): as vagas vêm da API hospedada no Render, no plano gratuito. O login ainda não funciona lá. Detalhes em `contexto/06-como-rodar-e-testar.md`, "Site publicado".
 - **Em memória no servidor do front:** afiliados, links, cliques, vendas e comissões. Somem quando o servidor reinicia.
 - **Exemplo (com o selo "Exemplo"):** cursos, vídeos, matrículas, certificados, pontos, perfil e currículo. Na área do aluno, só o nome e o e-mail vêm do login.
 

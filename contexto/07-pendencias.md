@@ -15,6 +15,11 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - "Baixar currículo em PDF" e "Adicionar ao LinkedIn" no MVP.
 - As cinco perguntas do plano, resolvidas de forma provisória seguindo o design (veja `03-decisoes.md`).
 - Textos dos termos de uso, da política de privacidade e das páginas institucionais.
+- Hospedagem definitiva. Hoje é provisória, escolhida pelo dono em 06/12/2026: site na Vercel e API no Render, no plano gratuito.
+- **A API do site publicado dorme** depois de 15 minutos sem visitas, e quem chega nesse tempo vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto. As saídas apresentadas ao dono:
+  1. o site guarda a última lista de vagas e mostra ela enquanto a API acorda. É grátis e muda só `servicos/vagas.ts`, mas muda a decisão de buscar as vagas na hora, sem cópia no front (recomendada);
+  2. um acesso automático a cada 10 minutos para a API não dormir. É grátis, mas gasta quase todas as 750 horas mensais do plano gratuito do Render, que são somadas por conta (a conta já tem outro serviço gratuito);
+  3. o plano pago do Render, US$ 7 por mês: a API nunca dorme e sobe mais rápido.
 
 ## Surgidas na construção
 
@@ -34,7 +39,8 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - Afiliados, links, cliques, vendas e comissões em banco, com o afiliado reconhecido pelo login.
 - Cursos, matrículas e certificados vindos da API.
 - Pagamento real.
-- Juntar a branch `login-com-o-front-novo` da API (tema no realm e README).
+- Juntar as branches `login-com-o-front-novo` e `hospedagem-no-render` da API, e trocar a branch do serviço no Render para `main`.
+- **Login no site publicado:** hospedar o Keycloak e configurar a API do Render com o endereço dele, o segredo do cliente e `autenticacao.front.origem` com o endereço da Vercel. Cuidado: com o site em `vercel.app` e a API em `onrender.com`, são sites diferentes, e o cookie de sessão (`SameSite=Lax`) não vai junto nos pedidos que o site faz à API. Vai ser preciso um domínio próprio com os dois embaixo dele, ou a Vercel repassando os pedidos à API.
 - Se o front mudar de porta ou de domínio: `autenticacao.front.origem` na API e `post.logout.redirect.uris` no Keycloak.
 
 Quando cada item da API existir, a mudança no front fica nos serviços:
@@ -67,8 +73,10 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Próximos passos sugeridos
 
-1. Juntar na `main`, nesta ordem, as branches `movimento-reduzido-suave` e `login-e-testes` do front, e a `login-com-o-front-novo` da API.
-2. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
-3. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
-4. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
-5. Planejar com a API a troca dos dados de exemplo pelos de verdade, um serviço por vez.
+1. Juntar na `main`: no front, o PR #2 (`movimento-reduzido-suave`) e depois o #3 (`login-e-testes`); na API, `login-com-o-front-novo` e depois `hospedagem-no-render`.
+2. Decidir o que fazer com a API que dorme no plano gratuito (três saídas acima).
+3. Fazer o login funcionar no site publicado.
+4. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
+5. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
+6. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
+7. Planejar com a API a troca dos dados de exemplo pelos de verdade, um serviço por vez.
