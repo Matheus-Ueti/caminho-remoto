@@ -148,13 +148,21 @@ Estilo stop-motion de papel, só com CSS. Use as propriedades individuais `trans
 @keyframes piscar   { 50% { opacity: .25; } }                            /* raios e estrelinhas */
 @keyframes boiar    { 0% { translate: 0 0 } 25% { translate: 4px -8px }
                       50% { translate: 0 -13px } 75% { translate: -4px -6px } } /* capelo */
-@keyframes cair     { from { opacity: 0; translate: 0 30px; rotate: -1.5deg; } } /* cartões */
+@keyframes cair     { from { opacity: 0; translate: 0 30px; rotate: var(--giro-da-queda, -1.5deg); } } /* cartões */
 @keyframes colar    { from { opacity: 0; scale: 1.3; } }                 /* fitas */
 @keyframes encher   { from { scale: 0 1; } }                             /* barras, com transform-origin: 0 50% */
 @keyframes carimbar { from { opacity: 0; scale: 1.6; rotate: -14deg; } } /* selos e roseta */
 @keyframes surgir   { from { opacity: 0; translate: 0 10px; } }          /* linhas da lista de vagas */
 @keyframes brilho   { to { background-position: -200% 0; } }             /* esqueleto de carregamento */
+
+/* Página inicial */
+@keyframes escrever     { from { clip-path: inset(-.3em 100% -.3em -.2em); } }  /* anotação escrita à mão */
+@keyframes datilografar { from { clip-path: inset(0 100% 0 0); } }               /* rótulo "PASSO 1" */
+@keyframes chegar       { from { opacity: 0; transform: translate(var(--chegada-x), var(--chegada-y)); } } /* peças da colagem */
+@keyframes profundidade { to { transform: translateY(var(--profundidade)); } }   /* colagem em camadas ao rolar */
 ```
+
+`chegar` e `profundidade` usam `transform` para somar com o `translate` das animações que ficam rodando (`deriva`, `boiar`).
 
 **Colagem do topo:**
 
@@ -177,7 +185,25 @@ Estilo stop-motion de papel, só com CSS. Use as propriedades individuais `trans
 }
 ```
 
-**Hover:** cartões clicáveis sobem 5 px e giram -0,5°. Botões em pílula sobem 2 px e, ao clicar, encolhem para `scale: .97`.
+**Página inicial: a colagem se monta.** A página inicial tem mais movimento que as outras. Tudo é CSS, e as classes ficam em `estilos/globais.css`:
+
+| Onde | O que acontece | Como |
+| --- | --- | --- |
+| Colagem do topo | Ao abrir, as nuvens entram pelos lados e o capelo desce, em 3 ou 4 quadros. Ao rolar, as nuvens, as estrelinhas e o capelo sobem mais depressa que o fundo, como recortes em camadas. Os raios ficam parados, presos ao sol | `<ColagemDoTopo animada>` (classe `colagem-animada`) |
+| Anotação do cartão do topo | Escreve-se sozinha depois que o cartão pousa (de 0,8 s a 2 s), palavra por palavra, em quadros | `escrita-ao-abrir` em volta de `<EscritaAMao>` |
+| Títulos de seção | A anotação se escreve enquanto a anotação e o título entram na tela. O carimbo ao lado do título bate logo depois | `escrita-ao-rolar`, já no `TituloDeSecao` |
+| Cartões (passos, vagas, cursos, vídeos e convite) | Cada cartão vira uma cena ao entrar na tela: o papel cai, a fita cola, o ícone recortado é colado e o "PASSO" é datilografado ou o carimbo bate, nessa ordem. Cartões lado a lado pousam com atraso e inclinação diferentes | `montagem-ao-rolar` no cartão, com `estiloDaMontagem(coluna)`; `recorte-colado` e `datilografado` nas peças |
+| Capelo do convite | Boia em stop-motion, como o da colagem | `boiando` |
+
+Regras da montagem:
+
+- As etapas são partes da entrada do próprio cartão (`animation-range: entry ...`), então a ordem é a mesma em qualquer tamanho de tela.
+- Na faixa de vídeos, que rola para o lado, `montagem-ao-rolar` fica na faixa, e não nos cartões. Dentro de uma área que rola para o lado, o `view()` mede essa rolagem, e não a da página, e nada se mexeria.
+- A escrita do título termina quando o título acaba de entrar. Assim, ela só fica pela metade enquanto o próprio título ainda está cortado na borda da tela.
+- O leitor de tela lê a anotação inteira de uma vez. As palavras soltas ficam com `aria-hidden`.
+- Sem suporte a `animation-timeline`, os cartões só aparecem, a anotação do título já vem escrita e a colagem não ganha profundidade.
+
+**Hover:** cartões clicáveis sobem 5 px e giram -0,5°. Botões em pílula sobem 2 px e, ao clicar, encolhem para `scale: .97`. Na página inicial, as setas ("Ver todas as vagas →", "Ver vaga →" e o botão redondo da busca) dão um passo de 3 a 4 px para a frente.
 
 **Movimento reduzido** (obrigatório):
 
