@@ -15,6 +15,11 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - "Baixar currículo em PDF" e "Adicionar ao LinkedIn" no MVP.
 - As cinco perguntas do plano, resolvidas de forma provisória seguindo o design (veja `03-decisoes.md`).
 - Textos dos termos de uso, da política de privacidade e das páginas institucionais.
+- Hospedagem definitiva. Hoje é provisória, escolhida pelo dono em 06/12/2026: site na Vercel e API no Render, no plano gratuito.
+- **A API do site publicado dorme** depois de 15 minutos sem visitas, e quem chega nesse tempo vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto. As saídas apresentadas ao dono:
+  1. o site guarda a última lista de vagas e mostra ela enquanto a API acorda. É grátis e muda só `servicos/vagas.ts`, mas muda a decisão de buscar as vagas na hora, sem cópia no front (recomendada);
+  2. um acesso automático a cada 10 minutos para a API não dormir. É grátis, mas gasta quase todas as 750 horas mensais do plano gratuito do Render, que são somadas por conta (a conta já tem outro serviço gratuito);
+  3. o plano pago do Render, US$ 7 por mês: a API nunca dorme e sobe mais rápido.
 
 ## Surgidas na construção
 
@@ -34,7 +39,8 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - Afiliados, links, cliques, vendas e comissões em banco, com o afiliado reconhecido pelo login.
 - Cursos, matrículas e certificados vindos da API.
 - Pagamento real.
-- Ativar o tema de login: `"loginTheme": "caminho-remoto"` no realm.
+- Juntar as branches `login-com-o-front-novo` e `hospedagem-no-render` da API, e trocar a branch do serviço no Render para `main`.
+- **Login no site publicado:** hospedar o Keycloak e configurar a API do Render com o endereço dele, o segredo do cliente e `autenticacao.front.origem` com o endereço da Vercel. Cuidado: com o site em `vercel.app` e a API em `onrender.com`, são sites diferentes, e o cookie de sessão (`SameSite=Lax`) não vai junto nos pedidos que o site faz à API. Vai ser preciso um domínio próprio com os dois embaixo dele, ou a Vercel repassando os pedidos à API.
 - Se o front mudar de porta ou de domínio: `autenticacao.front.origem` na API e `post.logout.redirect.uris` no Keycloak.
 
 Quando cada item da API existir, a mudança no front fica nos serviços:
@@ -51,20 +57,26 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Não testado
 
-- Login e cadastro com o Keycloak de verdade.
-- O tema de login num Keycloak de verdade.
 - Celulares de verdade e leitores de tela.
+- "Esqueci minha senha" e a confirmação de e-mail, que dependem de um servidor de e-mail.
 
 ## Cuidados
 
+- A API do site publicado roda no plano gratuito do Render e dorme sem visitas: quem chega depois de 15 minutos parados vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto (detalhes em `06-como-rodar-e-testar.md`, "Site publicado").
+- Na Vercel, só `NEXT_PUBLIC_API_URL` está definida. Sem `NEXT_PUBLIC_SITE_URL`, o link curto de afiliado mostrado no site publicado começa com `http://localhost:3000`.
+- O serviço do Render publica a branch `hospedagem-no-render` da API. Depois de juntá-la na `main`, troque a branch em Settings › Build & Deploy do serviço.
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
 - `docs/design/referencia-inspiracao.png` é a imagem de outra marca usada só como inspiração de estilo e foi junto para o GitHub. Se o repositório for público, avalie tirar.
-- A API falsa usa a porta 8080, a mesma da API de verdade. Pare uma antes de subir a outra.
+- A API falsa usa a porta 8080, a mesma da API de verdade. Pare uma antes de subir a outra. (Os testes no navegador usam a 8099 e não brigam com nenhuma das duas.)
+- Cada `npm run teste:login` cria uma conta de teste no Keycloak local. Apague as antigas de vez em quando (console › realm `caminho-remoto` › Users).
+- O tema de login vive neste repositório e é copiado para o Keycloak. Depois de mudar o tema, copie de novo (`tema-keycloak/README.md`).
 
 ## Próximos passos sugeridos
 
-1. Instalar o Keycloak em `ProjetoClaudio/keycloak`, subir a API e testar o login de ponta a ponta.
-2. Instalar o tema (`tema-keycloak/README.md`) e conferir as quatro telas de login.
-3. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
-4. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
-5. Planejar com a API a troca dos dados de exemplo pelos de verdade, um serviço por vez.
+1. Juntar na `main`: no front, o PR #2 (`movimento-reduzido-suave`) e depois o #3 (`login-e-testes`); na API, `login-com-o-front-novo` e depois `hospedagem-no-render`.
+2. Decidir o que fazer com a API que dorme no plano gratuito (três saídas acima).
+3. Fazer o login funcionar no site publicado.
+4. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
+5. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
+6. Responder as decisões em aberto mais urgentes: a regra que liga vaga e curso e as profissões do MVP.
+7. Planejar com a API a troca dos dados de exemplo pelos de verdade, um serviço por vez.

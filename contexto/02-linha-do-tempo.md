@@ -80,3 +80,55 @@ Problemas encontrados no caminho:
 | A anotação do "Como funciona" aparecia pela metade ao abrir a página num notebook | A escrita passou a acompanhar o bloco anotação + título |
 | As peças da colagem voltavam de repente ao lugar no fim da rolagem | Preenchimento `forwards` na profundidade, dentro do `@supports` |
 | Nenhuma animação aparecia no teste | O Windows desta máquina está com movimento reduzido. A regra foi tirada só na aba de teste, e o sistema não foi alterado |
+
+O trabalho foi enviado na branch `animacoes-da-pagina-inicial`, e o dono juntou na `main` pelo PR #1. Ele via as animações no Vercel pelo celular, mas não no computador, por causa do movimento reduzido do Windows. Perguntou se dava para rodar mesmo assim e, entre as opções, escolheu a **versão suave**: com a preferência ligada, nada se desloca, mas as chegadas esmaecem, a anotação se escreve e o "PASSO" é datilografado. A regra mudou no `CLAUDE.md`, no guia visual e em `03-decisoes.md`.
+
+## 8. API de verdade (06/12/2026)
+
+O dono pediu para ligar a API Java (`caminho-remoto-api`) ao site, com a chave da Jooble, e disse que o login podia ficar para depois. O front não precisou mudar: o formato das vagas da API é o mesmo que ele espera, e ele já aponta para `localhost:8080`.
+
+| Problema | Solução |
+| --- | --- |
+| Java fora do PATH | A API rodou com o JDK 25 que o IntelliJ baixou (`~/.jdks/openjdk-25`) |
+| A chave não estava salva no Windows | O dono passou a chave, e ela foi usada só na execução da API, sem ir para arquivo nenhum |
+| "Next.js static paths worker exited with code: 3221225794" | O servidor do site tinha perdido o terminal. Ele foi reaberto numa janela própria do PowerShell, assim como a API |
+| Login | Não testado: o Keycloak não está instalado |
+
+Resultado: 200 vagas reais no início, em `/vagas` e na página de cada vaga.
+
+## 9. Login de verdade e testes automatizados (06/12/2026)
+
+O dono pediu para enviar a API (o commit `7e4a8e9`, que estava só na máquina, e a correção da pasta do site no README dela) e depois: "tente arrumar a parte de autenticação ... se for preciso altere o projeto". O Keycloak não existia na máquina. Com a autorização do dono, o Keycloak 26.8.2 foi baixado do GitHub oficial (166 MB, soma SHA-1 conferida) e extraído em `ProjetoClaudio/keycloak`. O guia oficial da 26.8 pede o JDK 25, que já estava na máquina.
+
+No meio do trabalho, o dono pediu: "todo e qualquer tipo de testes tipo o jest ou mais algum teste automatizado eu gostaria que voce colocasse dentro do nosso projeto". Entre as opções, escolheu Vitest + Playwright.
+
+| Passo | Resultado |
+| --- | --- |
+| Tema copiado para `keycloak/themes` e `"loginTheme"` no realm (API) | As quatro telas abriram com o visual do site, sem erro de template |
+| Criar conta, entrar, senha errada, sair, página expirada, erro | Tudo funcionou sem mudar a API nem o front |
+| Borda vermelha dos campos com erro não aparecia | Regra de erro do tema mais específica |
+| Links do rodapé do cartão com 18 px de altura | Área de toque de 44 px |
+| Testes de unidade (Vitest) | 112 testes, em `testes/unidade/` |
+| Testes no navegador (Playwright) | 20 testes com a API falsa, mais o login real |
+| O `next build` reescrevia o `tsconfig.json` ao usar outra pasta de build | As pastas de tipos do build dos testes entraram no `tsconfig` |
+
+Na API, a branch `login-com-o-front-novo` tem a correção do README e o tema no realm. No front, a branch `login-e-testes` saiu da `movimento-reduzido-suave`, que ainda não tinha sido juntada.
+
+## 10. Site publicado com as vagas de verdade (06/12/2026)
+
+O dono perguntou se a autenticação estava funcionando. Estava, nesta máquina: o teste do login real passou de novo. Depois pediu: "dentro do vercel coloque a api com a variavel de ambiente ... a parte da api jogar as vagas de emprego eu quero que vc coloque la". O login no site publicado ficou para depois.
+
+Só a variável não bastava. O site da Vercel busca as vagas pelo servidor dela, que não alcança o `localhost:8080` desta máquina, e a Vercel não roda Java. Foram apresentadas duas saídas: hospedar a API Java ou buscar as vagas direto no Jooble pela Vercel. O dono escolheu **hospedar a API Java**, no Render, no plano gratuito.
+
+| Passo | Resultado |
+| --- | --- |
+| `Dockerfile`, `.dockerignore` e porta lida da variável `PORT`, na branch `hospedagem-no-render` da API | Os 12 testes da API passaram, e o `.jar` subiu na porta 8098 pela variável `PORT` |
+| Serviço `caminho-remoto-api` no Render: Docker, região Virginia, plano Free, health check `/vagas` e publicação a cada push | O dono entrou na conta do Render e colou a chave do Jooble. O Claude preencheu o resto |
+| Primeiro deploy, antes da chave | API no ar com 0 vagas. Com a chave, o log mostrou "Vagas atualizadas: 200" |
+| `NEXT_PUBLIC_API_URL` na Vercel (Production e Preview) e redeploy | A Vercel pediu um código enviado por e-mail. O dono digitou, e o deploy ficou pronto |
+| Primeira visita ao site publicado | "Não conseguimos carregar as vagas agora": a API tinha dormido e leva cerca de 1 minuto para acordar, mais que os 8 s que o site espera |
+| Visita com a API acordada | 200 vagas em `/vagas` e 6 na página inicial |
+
+Ficou em aberto o que fazer com a API que dorme. As três saídas estão em `07-pendencias.md`.
+
+Situação das branches no fim do dia: no front, PR #2 (`movimento-reduzido-suave`) e PR #3 (`login-e-testes`) abertos; na API, as branches `login-com-o-front-novo` e `hospedagem-no-render` enviadas, sem PR.

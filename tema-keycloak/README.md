@@ -4,7 +4,7 @@ As telas **Entrar**, **Criar conta** e **Aviso** do design (`docs/design/telas-f
 
 Decisão de 05/12/2026: **tema comum, só FreeMarker e CSS**, sem biblioteca e sem JavaScript.
 
-> Não foi testado num Keycloak de verdade: o Keycloak não estava instalado na máquina onde o tema foi feito. Confira as quatro telas depois de instalar.
+Testado em 06/12/2026 no Keycloak 26.8.2, com a API e o site: criar conta (com o erro de senhas diferentes), entrar (com o erro de senha), sair, a página expirada e o erro, no computador e em 390 px. O teste corrigiu a borda vermelha dos campos com erro, que não aparecia, e a área de toque dos links do rodapé do cartão.
 
 ## O que tem aqui
 
@@ -28,9 +28,15 @@ As telas que não foram desenhadas (trocar senha, termos, informações) usam os
 
 1. Copie a pasta `caminho-remoto` para a pasta `themes` do Keycloak (no ambiente de desenvolvimento, `ProjetoClaudio/keycloak/themes/caminho-remoto`).
 2. Suba o Keycloak como de costume (`keycloak/iniciar-keycloak.cmd`, no repositório da API). No modo `start-dev`, o Keycloak não guarda o tema em cache: mudanças nos arquivos aparecem ao recarregar a página.
-3. No console do Keycloak (http://localhost:8180), abra o realm **caminho-remoto** › **Realm settings** › **Themes** e escolha **caminho-remoto** em **Login theme**.
+3. O realm da API já nasce com o tema (`"loginTheme": "caminho-remoto"` em `keycloak/realm-caminho-remoto.json`, na branch `login-com-o-front-novo` da API). Num Keycloak que já tinha o realm antes disso, escolha o tema no console (http://localhost:8180): realm **caminho-remoto** › **Realm settings** › **Themes** › **Login theme**.
 
-Para o realm já nascer com o tema, dá para incluir `"loginTheme": "caminho-remoto"` em `keycloak/realm-caminho-remoto.json`, no repositório da API. Essa mudança é na API e ainda não foi feita.
+Depois de mudar um arquivo do tema aqui, copie a pasta de novo. No PowerShell, na raiz deste projeto:
+
+```powershell
+robocopy tema-keycloak\caminho-remoto ..\..\keycloak\themes\caminho-remoto /MIR
+```
+
+Sem a pasta no Keycloak, o login continua funcionando, mas com as telas padrão dele.
 
 ## Ajustes
 

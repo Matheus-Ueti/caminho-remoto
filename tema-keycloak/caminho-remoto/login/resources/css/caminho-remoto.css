@@ -250,8 +250,9 @@ a:hover {
   border-color: var(--cor-foco);
 }
 
-.cr-entrada-de-texto.cr-com-erro,
-.cr-entrada-de-texto.cr-com-erro:focus {
+/* O ".cr-cartao" na frente faz esta regra vencer ".cr-cartao input[type=...]"; sem ele, a borda de erro some. */
+.cr-cartao .cr-entrada-de-texto.cr-com-erro,
+.cr-cartao .cr-entrada-de-texto.cr-com-erro:focus {
   border: 2px solid var(--cor-anotacao);
   background: var(--cor-campo-erro);
 }
@@ -297,6 +298,14 @@ a:hover {
 
 .cr-link-forte {
   font-weight: 800;
+}
+
+/* Área de toque de 44 px nos links soltos, sem mudar a altura da linha. */
+.cr-link-forte,
+.cr-link-pequeno {
+  display: inline-block;
+  padding-block: 13px;
+  margin-block: -13px;
 }
 
 /* ---------- Botões ---------- */

@@ -13,6 +13,10 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome check --write .",
+    "teste": "vitest run",
+    "teste:assistir": "vitest",
+    "teste:navegador": "playwright test",
+    "teste:login": "playwright test --config testes/login-real/playwright.config.ts",
     "api-falsa": "node ferramentas/api-falsa/servidor.ts"
   },
   "dependencies": {
@@ -22,9 +26,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3"
+    "jsdom": "^31.0.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

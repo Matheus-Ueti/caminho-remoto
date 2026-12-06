@@ -11,6 +11,10 @@
 | Perguntas do plano | Seguir o design, como solução provisória marcada com `// DECISÃO EM ABERTO:` |
 | Organização | Manter a arquitetura de pastas sempre completamente organizada |
 | GitHub | Enviar para `Matheus-Ueti/caminho-remoto` |
+| Movimento reduzido (06/12/2026) | Versão suave: com `prefers-reduced-motion`, nada se desloca, mas as chegadas esmaecem, a anotação se escreve e o "PASSO" é datilografado. Antes, nada se mexia, e o dono não via as animações no próprio computador |
+| Login (06/12/2026) | Arrumar o login, mudando o projeto se preciso. O dono autorizou baixar o Keycloak 26.8.2 do GitHub oficial para `ProjetoClaudio/keycloak` |
+| Testes automatizados (06/12/2026) | Todo teste automatizado fica no projeto. Bibliotecas escolhidas: **Vitest** (com Testing Library e jsdom) e **Playwright** |
+| Vagas no site publicado (06/12/2026) | **Hospedar a API Java no Render**, no plano gratuito, e apontar a Vercel para ela. A outra opção, buscar as vagas direto no Jooble pela Vercel, foi descartada: repetiria no front o que a API já faz, e o login vai precisar da API hospedada de qualquer jeito |
 
 As perguntas do plano ficaram assim, todas provisórias:
 
@@ -98,6 +102,28 @@ Cada uma segue as regras do `CLAUDE.md`. Nenhuma decide um item em aberto.
 - **Sem JavaScript.** O botão "Mostrar senha" ficou de fora.
 - **Endereço do site e dos termos em `theme.properties`.** Sem endereço dos termos, a frase do cadastro fica sem link.
 - **Mensagens de erro reescritas no tom do site,** em `messages_pt_BR.properties`.
+- **Testado no Keycloak 26.8.2 (06/12/2026).** O realm da API passou a nascer com o tema (branch `login-com-o-front-novo` da API). O teste corrigiu a borda dos campos com erro (a regra `.cr-cartao input[type=...]` pesava mais) e a área de toque dos links do rodapé do cartão.
+
+### Testes (06/12/2026)
+
+- **Pasta `testes/` fora do `src/`,** para não misturar com rotas e componentes: `unidade/` (Vitest, espelhando as pastas de `src/`), `navegador/` (Playwright com a API falsa) e `login-real/` (Playwright com o Keycloak de verdade).
+- **Playwright com o Chrome instalado** (`channel: 'chrome'`): não precisa baixar navegador.
+- **Testes no navegador em portas próprias** (site 3099, API falsa 8099) e com um build de produção numa pasta separada (`.next-testes`, pela variável `PASTA_DO_BUILD` no `next.config.ts`). Assim eles rodam com o site, a API e o Keycloak de pé, sem trocar o build do site. Para isso, a API falsa passou a aceitar `PORTA` e `ORIGEM_DO_FRONT`.
+- **O login real tem configuração própria** (`testes/login-real/playwright.config.ts`) e não sobe nada: confere antes se o site, a API e o Keycloak estão rodando. Cada execução cria uma conta nova no Keycloak local, com e-mail `@example.com`.
+- **`vitest.config.mts`:** com `.ts`, o Vite avisa que lê o arquivo como CommonJS, porque o `package.json` não tem `"type": "module"`. O `.mts` é TypeScript e entrou no `tsconfig`.
+- **O `tsconfig` já lista as pastas de tipos do build dos testes.** Sem elas, o `next build` reescrevia o arquivo inteiro.
+
+### Hospedagem (06/12/2026)
+
+- **API no Render por Docker.** A Vercel não roda Java. O `Dockerfile` da API compila com a imagem oficial do Maven (`maven:3-eclipse-temurin-21`), em vez do `mvnw`, que precisaria baixar o Maven dentro da imagem. A segunda etapa leva só o JRE 21.
+- **`-XX:MaxRAMPercentage=75`:** o plano gratuito tem 512 MB. A JVM usa no máximo 75% disso e deixa o resto para o próprio Java e o sistema.
+- **`server.port=${PORT:8080}`:** o Render informa a porta pela variável `PORT`. Nesta máquina, nada muda.
+- **Região Virginia:** a mesma das funções da Vercel, que é de onde sai o pedido das vagas.
+- **Health check em `/vagas`:** o Render só considera a API no ar quando a rota das vagas responde.
+- **Serviço ligado ao GitHub,** pela conexão que a conta do Render já tinha: cada push na branch publica sozinho.
+- **`NEXT_PUBLIC_API_URL` como "Config", não "Secret":** é um endereço público, que vai para o navegador de qualquer jeito. Vale em Production e Preview, para as prévias das branches também mostrarem as vagas.
+- **Redeploy sem o cache do build:** as variáveis `NEXT_PUBLIC_` entram no site na hora do build.
+- **O código de verificação da Vercel e a chave do Jooble foram digitados pelo dono.** O Claude não digita senhas, chaves nem códigos de verificação.
 
 ### Ferramentas
 

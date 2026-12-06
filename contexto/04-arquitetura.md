@@ -13,6 +13,12 @@ caminho-remoto/
 │   └── gerar_assets.py        recria as imagens de public/assets
 ├── public/assets/             imagens prontas do design (WebP 2x)
 ├── tema-keycloak/             tema das telas de login (FreeMarker + CSS)
+├── testes/
+│   ├── unidade/               Vitest: funções, serviços, ações e componentes (espelha src/)
+│   ├── navegador/             Playwright: telas de verdade, com a API falsa
+│   └── login-real/            Playwright: login com o Keycloak, a API e o site de verdade
+├── vitest.config.mts          configuração dos testes de unidade
+├── playwright.config.ts       configuração dos testes no navegador (portas 3099 e 8099)
 └── src/
     ├── app/                   rotas (App Router)
     │   ├── layout.tsx         html, fontes, "Pular para o conteúdo" e o provedor da sessão
@@ -59,6 +65,19 @@ rota (src/app)  →  componente (src/componentes)  →  serviço (src/servicos) 
 - **Serviços** são a única porta para os dados. As telas chamam `buscarVagas()`, `buscarCursoPorSlug()`, `buscarResumoDoAluno()`... Quando a API tiver um dado que hoje é exemplo, só o serviço muda.
 - **Ações de servidor** conferem o formulário (`utilitarios/validacao.ts`) e chamam o serviço. Devolvem erros por campo, ou redirecionam.
 - **`dados-mock/`** é lido só pelos serviços. Tudo ali tem `// MOCK:`.
+
+## Onde cada parte roda
+
+| Parte | Nesta máquina | Publicado |
+| --- | --- | --- |
+| Site | `npm run dev`, porta 3000 | Vercel: https://caminho-remoto.vercel.app (publica a `main`; as outras branches viram prévias) |
+| API | Porta 8080 (`./mvnw spring-boot:run`) | Render, plano gratuito: https://caminho-remoto-api.onrender.com (branch `hospedagem-no-render`) |
+| Keycloak | Porta 8180 (`ProjetoClaudio/keycloak`) | Ainda não publicado |
+| Jooble | Chamado pela API, com a chave em `JOOBLE_API_KEY` | O mesmo, com a chave nas variáveis do Render |
+
+- O endereço da API vem de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:8080`). Na Vercel, aponta para o Render. Por ser `NEXT_PUBLIC_`, entra no site no build.
+- As vagas são pedidas pelo servidor do site (na Vercel, pelas funções dela), com limite de 8 s (`TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS`). Passou disso, a tela diz que as vagas não carregaram.
+- O login usa o mesmo endereço, mas pelo navegador. No site publicado, a API ainda leva ao Keycloak desta máquina, então o login não funciona lá.
 
 ## Fluxos
 
@@ -121,10 +140,13 @@ As páginas de aluno, perfil, currículo e pontos são componentes de cliente qu
 - Rótulo em todo campo; erros ligados por `aria-describedby`, com `aria-invalid`; foco vai para o primeiro campo com erro.
 - `aria-current` no menu, `aria-pressed` nos filtros, `role="progressbar"` com valores, `aria-live` na contagem de vagas, `role="status"` nos avisos e `role="alert"` nos erros.
 - Link "Pular para o conteúdo", ícones decorativos com `aria-hidden`, foco visível em azul.
-- Com `prefers-reduced-motion`, nada se mexe.
+- Com `prefers-reduced-motion`, nada se desloca: as chegadas só esmaecem, a escrita e a datilografia continuam, e a colagem, o capelo do convite e o esqueleto ficam parados (versão suave, 06/12/2026).
 
 ## Qualidade
 
 - `tsconfig.json` estrito, com `noUncheckedIndexedAccess`, `noUnusedLocals` e `noUnusedParameters`. `allowJs` desligado.
 - Biome com o preset recomendado, `noExplicitAny` como erro e imports organizados. Não confere `docs/`, `public/` nem arquivos `.md`.
 - Nenhum `.js`, `.jsx`, `.mjs` ou `.cjs` escrito por nós. Nenhum `any`.
+- **Testes de unidade (Vitest, `npm run teste`):** utilitários, filtros e páginas de vagas, serviços de vagas, login, cursos, afiliados e compras (com `fetch`, cookies e `redirect` simulados), as ações dos formulários, o link curto `/s/[codigo]` e componentes (escrita à mão, paginação, cartão de vaga, sessão e proteção da área do aluno).
+- **Testes no navegador (Playwright, `npm run teste:navegador`):** início, busca e filtros de vagas, vaga e vaga removida, 404, UTM do curso, login simulado e proteção da área do aluno, o ciclo inteiro do afiliado, movimento reduzido (nada se desloca) e o celular (menu, filtros, sem rolagem para o lado).
+- **Login real (Playwright, `npm run teste:login`):** criar conta, sair, senha errada e entrar, com o Keycloak, a API e o site rodando.

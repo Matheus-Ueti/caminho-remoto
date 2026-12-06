@@ -205,13 +205,27 @@ Regras da montagem:
 
 **Hover:** cartões clicáveis sobem 5 px e giram -0,5°. Botões em pílula sobem 2 px e, ao clicar, encolhem para `scale: .97`. Na página inicial, as setas ("Ver todas as vagas →", "Ver vaga →" e o botão redondo da busca) dão um passo de 3 a 4 px para a frente.
 
-**Movimento reduzido** (obrigatório):
+**Movimento reduzido** (obrigatório), na versão suave decidida pelo dono em 06/12/2026: com a preferência ligada, nada se desloca.
+
+- Papéis, fitas, carimbos, linhas da lista e barras de progresso continuam chegando, mas só esmaecendo.
+- A anotação ainda se escreve e o "PASSO" ainda é datilografado: os dois só revelam o texto, sem movê-lo.
+- O que se mexe sem parar ou acompanha a rolagem fica parado: a colagem do topo (nuvens, raios, estrelinhas, capelo e profundidade), o capelo do convite e o brilho do esqueleto.
+- Transições do hover viram troca direta.
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Os @keyframes de mesmo nome trocam os normais enquanto a preferência estiver ligada. */
+  @keyframes cair     { from { opacity: 0; } }
+  @keyframes colar    { from { opacity: 0; } }
+  @keyframes carimbar { from { opacity: 0; } }
+  @keyframes surgir   { from { opacity: 0; } }
+  @keyframes encher   { from { opacity: 0; } }
+  :is(.colagem-nuvem-a, .colagem-nuvem-b, .colagem-raios, .colagem-brilhos, .colagem-capelo, .boiando, .esqueleto) { animation: none !important; }
+  *, *::before, *::after { transition: none !important; }
 }
 ```
+
+O tema do Keycloak (`tema-keycloak/`) continua com a regra antiga, mais rígida (nenhuma animação), que também cumpre esta.
 
 ## Imagens (`public/assets/`)
 

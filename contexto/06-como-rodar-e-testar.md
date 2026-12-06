@@ -42,19 +42,69 @@ Para testar a página expirada e o erro do login, é preciso o Keycloak de verda
 ## Rodar com a API de verdade
 
 1. Pare a API falsa, se estiver rodando: ela usa a mesma porta 8080.
-2. Suba o Keycloak e a API como explica o README do repositório `caminho-remoto-api`. O Keycloak precisa ficar na pasta `ProjetoClaudio/keycloak`, e ela não existe hoje nesta máquina.
+2. Suba o Keycloak e a API como explica o README do repositório `caminho-remoto-api`, cada um no seu terminal.
 3. Sem a chave `JOOBLE_API_KEY`, a API sobe mas devolve lista vazia: o site mostra "As vagas estão sendo atualizadas".
 4. `npm.cmd run dev`, e abra http://localhost:3000. A porta precisa ser a 3000.
+
+Nesta máquina, o Java não está no PATH, e a chave não fica salva no Windows. O Keycloak 26.8.2 está em `ProjetoClaudio/keycloak` (baixado em 06/12/2026), com o tema de login em `keycloak/themes/caminho-remoto`. O Keycloak e a API rodam com o JDK 25 que o IntelliJ baixou; ele também compila e roda a API, que pede Java 21. No PowerShell, na pasta `caminho-remoto-api`:
+
+```powershell
+# Terminal 1: Keycloak na porta 8180 (console: admin / admin, só para desenvolvimento)
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-25"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+.\keycloak\iniciar-keycloak.cmd
+
+# Terminal 2: API na porta 8080
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-25"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+$env:JOOBLE_API_KEY = "sua-chave-do-jooble-brasil"
+.\mvnw.cmd spring-boot:run
+```
+
+O log da API mostra `Vagas atualizadas: 200` quando a chave funciona. O do Keycloak mostra `Listening on: http://localhost:8180`; na primeira vez ele também importa o realm `caminho-remoto`, já com o tema.
+
+Testado em 06/12/2026, sem mudar nada no front:
+
+- vagas reais no início, em `/vagas` (busca, filtros e 10 páginas) e na página de cada vaga;
+- criar conta, entrar, senha errada, sair, página expirada e erro, com o tema do site.
+
+Depois de mudar o tema de login, copie a pasta de novo para o Keycloak (comando em `tema-keycloak/README.md`).
+
+## Site publicado (Vercel)
+
+Desde 06/12/2026, o site da Vercel (https://caminho-remoto.vercel.app) mostra as vagas de verdade. A Vercel não roda Java, então a API fica no **Render**, no plano gratuito: https://caminho-remoto-api.onrender.com (o passo a passo está no README da API, seção "Hospedagem").
+
+- Na Vercel, a variável `NEXT_PUBLIC_API_URL` aponta para o Render, em Production e Preview. Ela entra no site na hora do build: depois de mudar, é preciso publicar de novo (Deployments › Redeploy).
+- No Render, a chave do Jooble fica na variável `JOOBLE_API_KEY` do serviço `caminho-remoto-api`, que publica a branch `hospedagem-no-render` da API a cada push.
+- O login no site publicado ainda não funciona: a API do Render continua apontando para o Keycloak desta máquina.
+- **Plano gratuito:** a API dorme depois de 15 minutos sem visitas e leva cerca de 1 minuto para acordar. Nesse tempo, o site mostra "Não conseguimos carregar as vagas agora" e, logo depois, por uns 10 segundos, a lista vazia, enquanto a API busca as vagas no Jooble.
+
+## Testes automatizados
+
+Precisam de Node 22.12 ou mais novo (o Vitest pede). Nesta máquina: Node 26.
+
+```powershell
+npm.cmd run teste            # Vitest: funções, serviços, ações e componentes (uns 5 s)
+npm.cmd run teste:assistir   # o mesmo, rodando de novo a cada arquivo salvo
+npm.cmd run teste:navegador  # Playwright: telas de verdade, no computador e no celular (uns 50 s)
+npm.cmd run teste:login      # Playwright: login real (Keycloak, API e site precisam estar rodando)
+```
+
+- **`teste:navegador`** sobe sozinho a API falsa (porta 8099) e um build de produção do site (porta 3099, pasta `.next-testes`), e derruba os dois no fim. Não atrapalha o site, a API e o Keycloak que estiverem rodando. Usa o Google Chrome instalado. Quando um teste falha, a foto, o resumo da página e o rastro ficam em `test-results/`, e o relatório em `playwright-report/` (`npx playwright show-report`).
+- **`teste:login`** não sobe nada. Antes de começar, confere se o site (3000), a API (8080) e o Keycloak (8180) respondem, e avisa qual falta. Cada execução cria uma conta nova no realm `caminho-remoto` (e-mail `teste.automatico.…@example.com`). Elas podem ser apagadas no console do Keycloak, em **Users**.
+- Os testes ficam em `testes/`: `unidade/` espelha as pastas de `src/`, `navegador/` tem um arquivo por assunto e `login-real/` tem o login de ponta a ponta.
 
 Para o tema de login, veja `tema-keycloak/README.md`.
 
 ## Checagens antes de terminar uma mudança
 
 ```powershell
-npm.cmd run typecheck   # tipos
-npm.cmd run lint        # Biome: código e formatação
-npm.cmd run format      # corrige a formatação e a ordem dos imports
-npm.cmd run build       # build de produção
+npm.cmd run typecheck        # tipos
+npm.cmd run lint             # Biome: código e formatação
+npm.cmd run format           # corrige a formatação e a ordem dos imports
+npm.cmd run teste            # testes de unidade
+npm.cmd run teste:navegador  # testes no navegador, quando a mudança mexe em telas
+npm.cmd run build            # build de produção
 ```
 
 ## Roteiro de teste usado (05/12/2026)
@@ -92,9 +142,8 @@ Feito com a API falsa e o build de produção, no computador e em larguras de ce
 - [x] Compra de demonstração confirmada.
 - [x] Painel com 1 clique, 1 venda e comissão de R$ 89,10 pendente; "Aprovar (teste)" muda para aprovada.
 
-Não testado:
+Não testado (o login e o tema foram testados depois, em 06/12/2026):
 
-- login com o Keycloak de verdade e o tema de login;
 - celulares de verdade (iPhone e Android);
 - leitores de tela.
 
@@ -109,11 +158,27 @@ Feito no Chrome, com o servidor de desenvolvimento e o build de produção, no c
 - [x] Cartões: papel, fita, recorte, "PASSO" datilografado e carimbo, nessa ordem; cartões vizinhos pousam com atraso.
 - [x] Faixa de vídeos: os cartões caem e o selo "em breve" carimba (antes, nada se mexia ali).
 - [x] Build de produção: o CSS minificado mantém as regras, e as mesmas 89 animações aparecem.
-- [x] Com movimento reduzido: nenhuma animação, e tudo no estado final (palavras inteiras, fitas, carimbos e colagem no lugar).
+- [x] Com movimento reduzido (primeira versão): nenhuma animação, e tudo no estado final (palavras inteiras, fitas, carimbos e colagem no lugar).
+- [x] Versão suave do movimento reduzido, testada com a configuração real do Windows, sem tirar regra nenhuma: o cartão do topo esmaece no lugar e a anotação se escreve; ao rolar, `cair`, `colar` e `carimbar` só mexem na opacidade; a escrita e o "PASSO" continuam; as camadas da colagem ficam sem animação.
+
+## Roteiro de teste do login real (06/12/2026)
+
+Feito no Chrome com o Keycloak 26.8.2, a API Java e o site em desenvolvimento, e depois automatizado em `testes/login-real/login.spec.ts`.
+
+- [x] "Criar conta" abre a tela do tema (o `prompt=create` funciona). Senhas diferentes mostram "As senhas não são iguais." no campo, e o nome e o e-mail continuam preenchidos.
+- [x] Conta criada: volta para `/aluno` com "Olá, Ana". O `/auth/eu` devolve nome e e-mail.
+- [x] Cookies: a sessão da API fica no `JSESSIONID` (`HttpOnly`, `SameSite=Lax`). Nenhum token fora do Keycloak; o único JWT é o `KEYCLOAK_IDENTITY`, do próprio Keycloak, restrito ao caminho do realm.
+- [x] "Sair" volta para `/`, o `/auth/eu` responde 401, e o próximo "Entrar" pede a senha de novo.
+- [x] Senha errada: "E-mail ou senha incorretos. Confira e tente de novo.", com o e-mail mantido e os campos com borda vermelha (corrigida neste teste).
+- [x] "A página expirou" (passo do login fora de ordem) e "Algo deu errado" (cliente inexistente), com "Entrar de novo" e "Voltar para o site".
+- [x] Em 390 px: colagem em cima, cartão embaixo, sem rolagem para o lado e com alvos de toque de 44 px (os links do rodapé do cartão foram corrigidos).
+- [x] Sem a pasta do tema no Keycloak, o login funciona com as telas padrão dele.
 
 ## Problemas comuns
 
 - **"Port 3000 is in use":** outro servidor ainda está na porta, às vezes um processo antigo do Node. No PowerShell, `Get-NetTCPConnection -LocalPort 3000 -State Listen` mostra o processo (coluna `OwningProcess`), e `Stop-Process -Id <número>` encerra.
 - **Área do aluno com "Não conseguimos confirmar seu login agora":** a API (ou a API falsa) não está rodando na porta 8080.
 - **Vagas com "Não conseguimos carregar as vagas agora":** mesma causa.
-- **Nenhuma animação aparece:** o sistema está pedindo movimento reduzido, e o site respeita. No Windows, é a opção Configurações → Acessibilidade → Efeitos visuais → "Efeitos de animação". Para testar sem mudar o sistema, use o DevTools (Rendering → `prefers-reduced-motion` → `no-preference`).
+- **Só aparecem esmaecer e escrita, e a colagem fica parada:** o sistema está pedindo movimento reduzido, e o site mostra a versão suave. No Windows, é a opção Configurações → Acessibilidade → Efeitos visuais → "Efeitos de animação". Para ver a versão completa sem mudar o sistema, use o DevTools (Rendering → `prefers-reduced-motion` → `no-preference`).
+- **"Next.js static paths worker exited with code: 3221225794":** o servidor de desenvolvimento perdeu o terminal de onde foi aberto (o terminal foi fechado, mas o processo continuou) e não consegue mais abrir os processos de que precisa. Pare o processo da porta 3000 (veja o primeiro item) e rode `npm.cmd run dev` num terminal novo.
+- **`npm run lint` acusa `␍` em arquivos que você não mexeu:** os arquivos ficaram com CRLF, e o Biome exige LF. Desde 06/12/2026, o `.gitattributes` faz o git gravar sempre LF, mesmo com `core.autocrlf=true`. Numa cópia que já estava com CRLF, `npm.cmd run format` regrava os arquivos com LF, sem mudar o conteúdo.

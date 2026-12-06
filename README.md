@@ -31,6 +31,10 @@ Os endereços padrão estão em `.env.example`. Só crie um `.env.local` se a AP
 | `npm run typecheck` | Confere os tipos do TypeScript |
 | `npm run lint` | Confere o código e a formatação (Biome) |
 | `npm run format` | Corrige a formatação e a ordem dos imports |
+| `npm run teste` | Testes de unidade (Vitest) |
+| `npm run teste:assistir` | Testes de unidade, rodando de novo a cada arquivo salvo |
+| `npm run teste:navegador` | Testes no navegador (Playwright), com a API falsa e um build próprio nas portas 3099 e 8099 |
+| `npm run teste:login` | Teste do login real (precisa do Keycloak, da API e do site rodando) |
 | `npm run api-falsa` | API falsa na porta 8080, para ver o site sem a API Java |
 
 ## Organização das pastas
@@ -42,6 +46,7 @@ caminho-remoto/
 ├── ferramentas/               API falsa para ver o site sem a API e o script das imagens
 ├── public/assets/             imagens prontas do design (papéis, fitas, selos, colagem)
 ├── tema-keycloak/             tema das telas de login, em FreeMarker + CSS
+├── testes/                    testes automatizados: unidade/ (Vitest), navegador/ e login-real/ (Playwright)
 └── src/
     ├── app/                   só rotas (App Router)
     │   ├── (site)/            páginas públicas: cabeçalho, conteúdo e rodapé
@@ -69,6 +74,7 @@ Regras de onde cada coisa vai:
 - **Dados:** a tela chama uma função de `src/servicos/`. Nenhuma tela lê `src/dados-mock/` direto. Quando a API tiver o dado, só o serviço muda.
 - **Estilo:** cores, papéis e animações em `src/estilos/globais.css`; o resto no `.module.css` do componente.
 - **Marcações:** `// MOCK:` no que é temporário e `// DECISÃO EM ABERTO:` no que depende do dono.
+- **Testes:** em `testes/unidade/`, na mesma pasta que o arquivo testado tem em `src/` (ex.: `testes/unidade/servicos/vagas.test.ts`); telas em `testes/navegador/`, um arquivo por assunto. Os testes precisam de Node 22.12 ou mais novo.
 
 ## Rotas
 
@@ -90,6 +96,7 @@ Regras de onde cada coisa vai:
 ## O que é de verdade e o que é exemplo
 
 - **De verdade:** login, cadastro e saída (Keycloak pela API) e as vagas (Jooble pela API).
+- **No site publicado** (https://caminho-remoto.vercel.app): as vagas vêm da API hospedada no Render, no plano gratuito. O login ainda não funciona lá. Detalhes em `contexto/06-como-rodar-e-testar.md`, "Site publicado".
 - **Em memória no servidor do front:** afiliados, links, cliques, vendas e comissões. Somem quando o servidor reinicia.
 - **Exemplo (com o selo "Exemplo"):** cursos, vídeos, matrículas, certificados, pontos, perfil e currículo. Na área do aluno, só o nome e o e-mail vêm do login.
 
