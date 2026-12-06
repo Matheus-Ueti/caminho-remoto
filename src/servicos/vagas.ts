@@ -1,12 +1,15 @@
 // Vagas vêm da API (que as busca no Jooble), sem guardar cópia no front: cada página busca na hora.
 // A resposta separa os casos: vagas encontradas, nenhum resultado, vaga removida (404) e API fora do ar.
-import { ENDERECO_DA_API, TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS } from '@/configuracao/api'
+import {
+  ENDERECO_DA_API_NO_SERVIDOR,
+  TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS,
+} from '@/configuracao/api'
 import type { ResultadoDasVagas, ResultadoDaVaga, Vaga } from '@/tipos/vaga'
 
 const NAO_ENCONTRADA = 404
 
 function pedirParaAApi(caminho: string): Promise<Response> {
-  return fetch(`${ENDERECO_DA_API}${caminho}`, {
+  return fetch(`${ENDERECO_DA_API_NO_SERVIDOR}${caminho}`, {
     cache: 'no-store',
     signal: AbortSignal.timeout(TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS),
   })
