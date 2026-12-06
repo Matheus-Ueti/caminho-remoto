@@ -3,6 +3,8 @@
 
 # Next.js
 /.next/
+# Build dos testes no navegador (playwright.config.ts)
+/.next-testes/
 /out/
 next-env.d.ts
 
@@ -17,3 +19,8 @@ next-env.d.ts
 .DS_Store
 *.pem
 npm-debug.log*
+
+# Testes
+/test-results/
+/playwright-report/
+/testes/login-real/test-results/

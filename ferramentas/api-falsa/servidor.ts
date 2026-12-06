@@ -8,6 +8,8 @@
 //   LOGADO=1          já começa com a pessoa de teste logada
 //   FORA_DO_AR=1      /vagas responde erro 500 (aviso "Não conseguimos carregar as vagas agora")
 //   CATALOGO_VAZIO=1  /vagas responde lista vazia (aviso "As vagas estão sendo atualizadas")
+//   PORTA=8099 e ORIGEM_DO_FRONT=http://localhost:3099: outra porta e outro endereço do site
+//   (usados pelos testes no navegador, para não brigar com o site e a API que estão rodando)
 import { createServer } from 'node:http'
 
 interface Vaga {
@@ -204,8 +206,8 @@ const VAGAS: Vaga[] = VAGAS_DE_EXEMPLO.map(([titulo, empresa, local, salario, re
   atualizadaEm: new Date().toISOString().slice(0, 10),
 }))
 
-const PORTA = 8080
-const ORIGEM_DO_FRONT = 'http://localhost:3000'
+const PORTA = Number(process.env.PORTA ?? 8080)
+const ORIGEM_DO_FRONT = process.env.ORIGEM_DO_FRONT ?? 'http://localhost:3000'
 const COMECA_LOGADO = process.env.LOGADO === '1'
 const FORA_DO_AR = process.env.FORA_DO_AR === '1'
 const CATALOGO_VAZIO = process.env.CATALOGO_VAZIO === '1'
@@ -216,7 +218,7 @@ const PESSOA_DE_TESTE = {
 }
 
 const servidor = createServer((pedido, resposta) => {
-  // Mesmas regras de CORS da API de verdade: só o front em localhost:3000, com cookies.
+  // Mesmas regras de CORS da API de verdade: só o endereço do front, com cookies.
   resposta.setHeader('Access-Control-Allow-Origin', ORIGEM_DO_FRONT)
   resposta.setHeader('Access-Control-Allow-Credentials', 'true')
   resposta.setHeader('Access-Control-Allow-Headers', 'Content-Type')
