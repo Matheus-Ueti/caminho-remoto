@@ -154,3 +154,16 @@ As duas falhas do ensaio:
 2. **`/entrar` dava erro 500.** O redirecionamento não aceita endereço relativo (`/api/...`). Agora ele é completado com o endereço do próprio site, com teste.
 
 Também no Render: o Keycloak ligava o modo cluster (portas 7800 e 57800), porque `KC_CACHE=local` estava só na etapa do build da imagem. Corrigido no `Dockerfile`.
+
+Verificação no site publicado:
+
+| Passo | Resultado |
+| --- | --- |
+| Keycloak no Render | Primeira partida em 226 s (criação das tabelas e importação do realm); as seguintes, em cerca de 70 s |
+| Repasse `/api` na Vercel | `/api/auth/eu` responde 401 sem login, e `/entrar` leva a `/api/oauth2/authorization/keycloak` |
+| Teste do login real contra o site publicado | Falhou na volta para o site: os dois serviços do Render tinham acabado de reiniciar (às 18:58, pelo merge na `main` da API), e a sessão e o código do login ficam na memória |
+| Simulação da volta sem senha (código falso, log detalhado ligado por alguns minutos) | O cookie da sessão (`Secure`, `HttpOnly`, `Lax`) atravessa o repasse; a API achou a sessão; o Keycloak aceitou o segredo da API e recusou só o código falso (`invalid_grant`) |
+
+Depois da primeira rodada, o Claude parou de rodar o teste do login contra o site publicado: ele digita uma senha (de uma conta de teste) num site em produção, e isso fica para o dono. A rodada que falhou criou uma conta de teste `@example.com` no Keycloak publicado.
+
+Para não repetir a falha, o Keycloak passou a publicar só quando a pasta `keycloak/` da API muda (`buildFilter` no `render.yaml`).

@@ -100,9 +100,10 @@ Variáveis na Vercel (Production e Preview, tipo Config):
   SITE=https://caminho-remoto.vercel.app API=https://caminho-remoto.vercel.app/api \
   KEYCLOAK=https://caminho-remoto-keycloak.onrender.com/realms/caminho-remoto npm run teste:login
   ```
-  Cada execução cria uma conta de teste `@example.com` no Keycloak publicado.
+  Cada execução cria uma conta de teste `@example.com` no Keycloak publicado. Esse teste digita uma senha num site em produção: quem roda é o dono, não o Claude.
 - **Plano gratuito:** a API e o Keycloak dormem depois de 15 minutos sem visitas e levam cerca de 1 minuto para acordar. Nesse tempo, o site mostra "Não conseguimos carregar as vagas agora" e o login demora.
 - As sessões ficam na memória da API: quando ela dorme ou é publicada de novo, quem estava logado precisa entrar outra vez (a conta continua no Keycloak).
+- A API publica sozinha a cada push na `main` dela; o Keycloak, só quando a pasta `keycloak/` muda. Cada publicação reinicia o serviço, e quem estiver no meio do login cai de volta no início. Depois de um merge na API, espere o deploy terminar antes de testar o login.
 - **O Postgres gratuito do Render vence em 05/01/2027** (30 dias depois de criado) e é apagado 14 dias depois, com as contas do Keycloak. Antes disso, é preciso passar para um plano pago ou para outro banco Postgres.
 
 ## Testes automatizados
