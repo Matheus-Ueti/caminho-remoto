@@ -109,11 +109,13 @@ Feito no Chrome, com o servidor de desenvolvimento e o build de produção, no c
 - [x] Cartões: papel, fita, recorte, "PASSO" datilografado e carimbo, nessa ordem; cartões vizinhos pousam com atraso.
 - [x] Faixa de vídeos: os cartões caem e o selo "em breve" carimba (antes, nada se mexia ali).
 - [x] Build de produção: o CSS minificado mantém as regras, e as mesmas 89 animações aparecem.
-- [x] Com movimento reduzido: nenhuma animação, e tudo no estado final (palavras inteiras, fitas, carimbos e colagem no lugar).
+- [x] Com movimento reduzido (primeira versão): nenhuma animação, e tudo no estado final (palavras inteiras, fitas, carimbos e colagem no lugar).
+- [x] Versão suave do movimento reduzido, testada com a configuração real do Windows, sem tirar regra nenhuma: o cartão do topo esmaece no lugar e a anotação se escreve; ao rolar, `cair`, `colar` e `carimbar` só mexem na opacidade; a escrita e o "PASSO" continuam; as camadas da colagem ficam sem animação.
 
 ## Problemas comuns
 
 - **"Port 3000 is in use":** outro servidor ainda está na porta, às vezes um processo antigo do Node. No PowerShell, `Get-NetTCPConnection -LocalPort 3000 -State Listen` mostra o processo (coluna `OwningProcess`), e `Stop-Process -Id <número>` encerra.
 - **Área do aluno com "Não conseguimos confirmar seu login agora":** a API (ou a API falsa) não está rodando na porta 8080.
 - **Vagas com "Não conseguimos carregar as vagas agora":** mesma causa.
-- **Nenhuma animação aparece:** o sistema está pedindo movimento reduzido, e o site respeita. No Windows, é a opção Configurações → Acessibilidade → Efeitos visuais → "Efeitos de animação". Para testar sem mudar o sistema, use o DevTools (Rendering → `prefers-reduced-motion` → `no-preference`).
+- **Só aparecem esmaecer e escrita, e a colagem fica parada:** o sistema está pedindo movimento reduzido, e o site mostra a versão suave. No Windows, é a opção Configurações → Acessibilidade → Efeitos visuais → "Efeitos de animação". Para ver a versão completa sem mudar o sistema, use o DevTools (Rendering → `prefers-reduced-motion` → `no-preference`).
+- **`npm run lint` acusa `␍` em arquivos que você não mexeu:** com `core.autocrlf=true`, o git grava os arquivos em CRLF ao trocar de branch ou dar `pull`, e o Biome exige LF. O conteúdo é o mesmo; voltar os arquivos para LF resolve.

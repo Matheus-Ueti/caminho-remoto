@@ -11,6 +11,7 @@
 | Perguntas do plano | Seguir o design, como solução provisória marcada com `// DECISÃO EM ABERTO:` |
 | Organização | Manter a arquitetura de pastas sempre completamente organizada |
 | GitHub | Enviar para `Matheus-Ueti/caminho-remoto` |
+| Movimento reduzido (06/12/2026) | Versão suave: com `prefers-reduced-motion`, nada se desloca, mas as chegadas esmaecem, a anotação se escreve e o "PASSO" é datilografado. Antes, nada se mexia, e o dono não via as animações no próprio computador |
 
 As perguntas do plano ficaram assim, todas provisórias:
 

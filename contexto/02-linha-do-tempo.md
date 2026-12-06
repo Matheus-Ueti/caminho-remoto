@@ -80,3 +80,5 @@ Problemas encontrados no caminho:
 | A anotação do "Como funciona" aparecia pela metade ao abrir a página num notebook | A escrita passou a acompanhar o bloco anotação + título |
 | As peças da colagem voltavam de repente ao lugar no fim da rolagem | Preenchimento `forwards` na profundidade, dentro do `@supports` |
 | Nenhuma animação aparecia no teste | O Windows desta máquina está com movimento reduzido. A regra foi tirada só na aba de teste, e o sistema não foi alterado |
+
+O trabalho foi enviado na branch `animacoes-da-pagina-inicial`, e o dono juntou na `main` pelo PR #1. Ele via as animações no Vercel pelo celular, mas não no computador, por causa do movimento reduzido do Windows. Perguntou se dava para rodar mesmo assim e, entre as opções, escolheu a **versão suave**: com a preferência ligada, nada se desloca, mas as chegadas esmaecem, a anotação se escreve e o "PASSO" é datilografado. A regra mudou no `CLAUDE.md`, no guia visual e em `03-decisoes.md`.

@@ -618,13 +618,59 @@ a:is(.papel-branco, .papel-creme, .papel-azul, .papel-salvia, .papel-areia):hove
   }
 }
 
-/* Movimento reduzido: com ele ligado, nada se mexe. */
+/* Movimento reduzido, na versão suave (decisão do dono em 06/12/2026): nada se desloca.
+   As animações de chegada continuam, mas só esmaecendo: os @keyframes abaixo trocam as de mesmo
+   nome enquanto a preferência estiver ligada. A anotação ainda se escreve e o rótulo ainda é
+   datilografado, porque os dois só revelam o texto, sem movê-lo.
+   O que se mexe sem parar ou acompanha a rolagem (colagem do topo, capelo boiando, brilho do
+   esqueleto) fica parado, e as transições do hover viram troca direta. */
 @media (prefers-reduced-motion: reduce) {
+  @keyframes cair {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes colar {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes carimbar {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes surgir {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes encher {
+    from {
+      opacity: 0;
+    }
+  }
+
+  :is(
+    .colagem-nuvem-a,
+    .colagem-nuvem-b,
+    .colagem-raios,
+    .colagem-brilhos,
+    .colagem-capelo,
+    .boiando,
+    .esqueleto
+  ) {
+    /* biome-ignore lint/complexity/noImportantStyles: precisa vencer as animações dessas peças, inclusive as da página inicial. */
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
-    /* biome-ignore lint/complexity/noImportantStyles: precisa vencer qualquer animação da página. */
-    animation: none !important;
     /* biome-ignore lint/complexity/noImportantStyles: precisa vencer qualquer transição da página. */
     transition: none !important;
   }

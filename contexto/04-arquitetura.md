@@ -121,7 +121,7 @@ As páginas de aluno, perfil, currículo e pontos são componentes de cliente qu
 - Rótulo em todo campo; erros ligados por `aria-describedby`, com `aria-invalid`; foco vai para o primeiro campo com erro.
 - `aria-current` no menu, `aria-pressed` nos filtros, `role="progressbar"` com valores, `aria-live` na contagem de vagas, `role="status"` nos avisos e `role="alert"` nos erros.
 - Link "Pular para o conteúdo", ícones decorativos com `aria-hidden`, foco visível em azul.
-- Com `prefers-reduced-motion`, nada se mexe.
+- Com `prefers-reduced-motion`, nada se desloca: as chegadas só esmaecem, a escrita e a datilografia continuam, e a colagem, o capelo do convite e o esqueleto ficam parados (versão suave, 06/12/2026).
 
 ## Qualidade
 

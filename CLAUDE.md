@@ -53,7 +53,7 @@ A API (Java 21 + Spring Boot, porta 8080) e o Keycloak (porta 8180) já existem 
 
 **Acessibilidade**
 - Alvos de toque com pelo menos 44 px, rótulo em todo campo, contraste mínimo de 4,5:1, foco visível.
-- Respeite `prefers-reduced-motion`: com ele ligado, nada se mexe.
+- Respeite `prefers-reduced-motion`: com ele ligado, nada se desloca. Só pode esmaecer e revelar texto (versão suave, decidida pelo dono em 06/12/2026; detalhes no guia visual).
 
 ## O visual, em resumo
 
