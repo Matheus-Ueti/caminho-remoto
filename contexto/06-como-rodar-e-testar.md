@@ -70,14 +70,40 @@ Testado em 06/12/2026, sem mudar nada no front:
 
 Depois de mudar o tema de login, copie a pasta de novo para o Keycloak (comando em `tema-keycloak/README.md`).
 
-## Site publicado (Vercel)
+## Site publicado (Vercel + Render)
 
-Desde 06/12/2026, o site da Vercel (https://caminho-remoto.vercel.app) mostra as vagas de verdade. A Vercel não roda Java, então a API fica no **Render**, no plano gratuito: https://caminho-remoto-api.onrender.com (o passo a passo está no README da API, seção "Hospedagem").
+Desde 06/12/2026, o site da Vercel (https://caminho-remoto.vercel.app) tem as vagas de verdade e o login. A Vercel não roda Java, então a API e o Keycloak ficam no **Render**, no plano gratuito. O passo a passo está no README da API, seção "Hospedagem (Render)".
 
-- Na Vercel, a variável `NEXT_PUBLIC_API_URL` aponta para o Render, em Production e Preview. Ela entra no site na hora do build: depois de mudar, é preciso publicar de novo (Deployments › Redeploy).
-- No Render, a chave do Jooble fica na variável `JOOBLE_API_KEY` do serviço `caminho-remoto-api`, que publica a branch `hospedagem-no-render` da API a cada push.
-- O login no site publicado ainda não funciona: a API do Render continua apontando para o Keycloak desta máquina.
-- **Plano gratuito:** a API dorme depois de 15 minutos sem visitas e leva cerca de 1 minuto para acordar. Nesse tempo, o site mostra "Não conseguimos carregar as vagas agora" e, logo depois, por uns 10 segundos, a lista vazia, enquanto a API busca as vagas no Jooble.
+| Peça | Endereço | Onde se configura |
+| --- | --- | --- |
+| Site | https://caminho-remoto.vercel.app | Vercel › Settings › Environment Variables |
+| API | https://caminho-remoto-api.onrender.com | Render › `caminho-remoto-api` › Environment (publica a `main`) |
+| Keycloak | https://caminho-remoto-keycloak.onrender.com | `render.yaml` da API (Blueprint `caminho-remoto-login`) |
+| Banco do Keycloak | Postgres gratuito do Render, só acesso interno | `render.yaml` da API |
+
+**Por que o navegador fala com `/api`:** o site (`vercel.app`) e a API (`onrender.com`) são sites diferentes, e o navegador não manda o cookie da sessão (`JSESSIONID`, `SameSite=Lax`) de um para o outro nas chamadas do JavaScript. Então o navegador fala só com o site, em `/api/...`, e o Next repassa para a API (`rewrites` em `next.config.ts`, ligado por `API_URL`). Para o navegador, a sessão é do próprio site. O Keycloak também devolve a pessoa para `https://caminho-remoto.vercel.app/api/login/oauth2/code/keycloak`.
+
+Variáveis na Vercel (Production e Preview, tipo Config):
+
+| Variável | Valor |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | `/api` |
+| `API_URL` | `https://caminho-remoto-api.onrender.com` (só o servidor do site usa: as vagas e o repasse) |
+| `NEXT_PUBLIC_SITE_URL` | `https://caminho-remoto.vercel.app` |
+| `NEXT_PUBLIC_CONTA_DE_LOGIN_URL` | `https://caminho-remoto-keycloak.onrender.com/realms/caminho-remoto/account` |
+
+- As variáveis `NEXT_PUBLIC_` entram no site na hora do build: depois de mudar, publique de novo. O "Redeploy" do painel da Vercel pede um código enviado por e-mail ao dono; um push na `main` publica sem pedir nada.
+- Na API do Render: `JOOBLE_API_KEY`, `ENDERECO_DO_SITE`, `KEYCLOAK_ENDERECO`, `ENDERECO_DE_RETORNO_DO_LOGIN`, `COOKIE_SO_EM_HTTPS=true` e o grupo `caminho-remoto-login` (com o `KEYCLOAK_CLIENT_SECRET`, gerado pelo Render e usado também pelo Keycloak).
+- A senha do console do Keycloak publicado (`/admin`, usuário `admin`) foi gerada pelo Render: está em Environment, no serviço `caminho-remoto-keycloak`.
+- Testar o login publicado, desta máquina:
+  ```bash
+  SITE=https://caminho-remoto.vercel.app API=https://caminho-remoto.vercel.app/api \
+  KEYCLOAK=https://caminho-remoto-keycloak.onrender.com/realms/caminho-remoto npm run teste:login
+  ```
+  Cada execução cria uma conta de teste `@example.com` no Keycloak publicado.
+- **Plano gratuito:** a API e o Keycloak dormem depois de 15 minutos sem visitas e levam cerca de 1 minuto para acordar. Nesse tempo, o site mostra "Não conseguimos carregar as vagas agora" e o login demora.
+- As sessões ficam na memória da API: quando ela dorme ou é publicada de novo, quem estava logado precisa entrar outra vez (a conta continua no Keycloak).
+- **O Postgres gratuito do Render vence em 05/01/2027** (30 dias depois de criado) e é apagado 14 dias depois, com as contas do Keycloak. Antes disso, é preciso passar para um plano pago ou para outro banco Postgres.
 
 ## Testes automatizados
 

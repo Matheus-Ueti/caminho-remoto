@@ -33,11 +33,13 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 - [x] Movimento reduzido: **versão suave**. Com `prefers-reduced-motion`, nada se desloca, mas as chegadas esmaecem e os textos se revelam (`design/guia-visual.md`)
 - [x] Testes automatizados no projeto: **Vitest e Playwright** (`testes/`)
 - [x] Vagas no site publicado: **hospedar a API Java no Render** (plano gratuito) e apontar a Vercel para ela
+- [x] Login no site publicado: o dono pediu para fazer funcionar sem esperar a aprovação dele. Ficou **Keycloak e banco Postgres no Render** (plano gratuito) e **a Vercel repassando `/api` para a API** (`contexto/06-como-rodar-e-testar.md`, "Site publicado")
 
 ## Surgidas na publicação (06/12/2026)
 
 - [ ] A API no plano gratuito do Render dorme sem visitas e leva cerca de 1 minuto para acordar. Saídas: o site guardar a última lista de vagas, um acesso automático a cada 10 minutos ou o plano pago (detalhes em `contexto/07-pendencias.md`)
-- [ ] Login no site publicado: onde hospedar o Keycloak e se o site e a API vão ficar num domínio próprio
+- [ ] Domínio próprio para o site (hoje `caminho-remoto.vercel.app`)
+- [ ] Banco do Keycloak: o Postgres gratuito do Render vence em 05/01/2027 e é apagado 14 dias depois, com as contas. Antes disso: um plano pago do banco no Render ou outro Postgres
 
 ## Surgidas durante o design (05/12/2026)
 

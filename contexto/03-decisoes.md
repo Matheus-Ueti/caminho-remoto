@@ -15,6 +15,7 @@
 | Login (06/12/2026) | Arrumar o login, mudando o projeto se preciso. O dono autorizou baixar o Keycloak 26.8.2 do GitHub oficial para `ProjetoClaudio/keycloak` |
 | Testes automatizados (06/12/2026) | Todo teste automatizado fica no projeto. Bibliotecas escolhidas: **Vitest** (com Testing Library e jsdom) e **Playwright** |
 | Vagas no site publicado (06/12/2026) | **Hospedar a API Java no Render**, no plano gratuito, e apontar a Vercel para ela. A outra opção, buscar as vagas direto no Jooble pela Vercel, foi descartada: repetiria no front o que a API já faz, e o login vai precisar da API hospedada de qualquer jeito |
+| Login no site publicado (06/12/2026) | "Va testando e completando ate a autenticação dar certo ... faça as coisas sem a minha permissao". Feito com o Keycloak e um banco Postgres no Render (plano gratuito) e a Vercel repassando `/api` para a API. O domínio próprio continua em aberto |
 
 As perguntas do plano ficaram assim, todas provisórias:
 
@@ -124,6 +125,16 @@ Cada uma segue as regras do `CLAUDE.md`. Nenhuma decide um item em aberto.
 - **`NEXT_PUBLIC_API_URL` como "Config", não "Secret":** é um endereço público, que vai para o navegador de qualquer jeito. Vale em Production e Preview, para as prévias das branches também mostrarem as vagas.
 - **Redeploy sem o cache do build:** as variáveis `NEXT_PUBLIC_` entram no site na hora do build.
 - **O código de verificação da Vercel e a chave do Jooble foram digitados pelo dono.** O Claude não digita senhas, chaves nem códigos de verificação.
+
+### Login no site publicado (06/12/2026)
+
+- **A Vercel repassa `/api` para a API,** em vez de um domínio próprio com o site e a API embaixo dele. O cookie da sessão (`SameSite=Lax`) não passa entre `vercel.app` e `onrender.com`; com o repasse, ele é do próprio site. Não precisa comprar domínio nem mexer na segurança da API (o cookie continua `Lax` e `HttpOnly`, agora também `Secure`).
+- **Keycloak no Render por Docker, com Postgres.** O plano gratuito não tem disco que sobreviva a uma reinicialização: sem banco, as contas sumiriam a cada vez que o Keycloak dorme. O Postgres gratuito do Render é o único banco que dá para criar pelo mesmo `render.yaml`, mas vence em 30 dias.
+- **Tudo do Keycloak no `render.yaml` (Blueprint),** com as senhas geradas pelo Render (`generateValue` e `fromDatabase`). Nenhuma senha foi digitada pelo Claude nem fica no repositório.
+- **O tema vem do repositório do front** na hora do build da imagem, em vez de uma cópia na API: um lugar só para mudar.
+- **Memória do Keycloak:** heap de 192 MB, só o compilador C1 e cache local. Medido perto de 430 MB, dentro dos 512 MB do plano.
+- **O realm usa marcadores `${VAR:padrão}`** para o segredo e os endereços. Nesta máquina, os padrões são os de antes; no Render, vêm das variáveis.
+- **Variáveis da Vercel e da API como "Config",** porque são endereços públicos. O único segredo (`KEYCLOAK_CLIENT_SECRET`) fica no grupo `caminho-remoto-login` do Render.
 
 ### Ferramentas
 

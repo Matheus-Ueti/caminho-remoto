@@ -71,13 +71,14 @@ rota (src/app)  →  componente (src/componentes)  →  serviço (src/servicos) 
 | Parte | Nesta máquina | Publicado |
 | --- | --- | --- |
 | Site | `npm run dev`, porta 3000 | Vercel: https://caminho-remoto.vercel.app (publica a `main`; as outras branches viram prévias) |
-| API | Porta 8080 (`./mvnw spring-boot:run`) | Render, plano gratuito: https://caminho-remoto-api.onrender.com (branch `hospedagem-no-render`) |
-| Keycloak | Porta 8180 (`ProjetoClaudio/keycloak`) | Ainda não publicado |
+| API | Porta 8080 (`./mvnw spring-boot:run`) | Render, plano gratuito: https://caminho-remoto-api.onrender.com (branch `main`) |
+| Keycloak | Porta 8180 (`ProjetoClaudio/keycloak`) | Render, plano gratuito: https://caminho-remoto-keycloak.onrender.com, com banco Postgres do Render |
 | Jooble | Chamado pela API, com a chave em `JOOBLE_API_KEY` | O mesmo, com a chave nas variáveis do Render |
 
-- O endereço da API vem de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:8080`). Na Vercel, aponta para o Render. Por ser `NEXT_PUBLIC_`, entra no site no build.
+- O endereço da API para o navegador vem de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:8080`). Na Vercel, é `/api`: o navegador fala com o próprio site, que repassa para o Render (`rewrites` em `next.config.ts`). Por ser `NEXT_PUBLIC_`, entra no site no build.
+- O servidor do site usa `API_URL` quando ela existe (na Vercel, o endereço do Render), e `NEXT_PUBLIC_API_URL` quando não. A mesma `API_URL` liga o repasse de `/api`.
 - As vagas são pedidas pelo servidor do site (na Vercel, pelas funções dela), com limite de 8 s (`TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS`). Passou disso, a tela diz que as vagas não carregaram.
-- O login usa o mesmo endereço, mas pelo navegador. No site publicado, a API ainda leva ao Keycloak desta máquina, então o login não funciona lá.
+- O login usa o endereço do navegador. No site publicado, ele passa por `/api`, e assim o cookie da sessão (`JSESSIONID`) fica sendo do próprio site. Por isso, links para a API são `<a>` comuns, nunca o `<Link>` do Next, que carrega o endereço antes do clique (e carregar `/api/auth/sair` encerraria a sessão).
 
 ## Fluxos
 
