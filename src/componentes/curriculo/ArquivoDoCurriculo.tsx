@@ -5,7 +5,7 @@ import type { ArquivoDoCurriculo as Arquivo } from '@/tipos/curriculo'
 import { formatarDataCurta } from '@/utilitarios/formatacao'
 import estilos from './Curriculo.module.css'
 
-// DECISÃO EM ABERTO: onde guardar foto e currículo (armazenamento de arquivos na API).
+// DECISÃO EM ABERTO: onde guardar o arquivo do currículo (a foto de perfil já fica no banco da API).
 const MOTIVO = 'Ainda não dá para enviar ou baixar arquivos: falta a API guardar os arquivos.'
 
 /** O arquivo de currículo enviado (de exemplo) e a área para enviar outro. */

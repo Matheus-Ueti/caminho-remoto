@@ -19,12 +19,12 @@ Para cada rota: de onde veio o desenho, os componentes principais, os estados e 
 
 ## Área do aluno — `src/app/(area-do-aluno)/`
 
-Todas passam pela proteção: carregando, deslogado (vai para o login), fora do ar (cartão com "Tentar de novo") e logado. Todas têm o menu lateral, que no celular vira uma faixa que rola para o lado.
+Todas passam pela proteção: carregando, deslogado (vai para o login), fora do ar (cartão com "Tentar de novo") e logado. Todas têm o menu lateral, com a foto de perfil, que no celular vira uma faixa que rola para o lado.
 
 | Rota | Desenho | Componentes | O que mostra | Dados |
 | --- | --- | --- | --- | --- |
 | `/aluno` | `Aluno.dc.html` | `InicioDoAluno`, `BannerDoAluno` | saudação com o primeiro nome, resumo em números, continuar curso, meus cursos, checklist do perfil | nome do login; resto de exemplo |
-| `/perfil` | `MeuPerfil.dc.html` | `ConteudoDoPerfil`, `CartaoDaFoto`, `FormularioDeDadosPessoais`, `FormularioDeEndereco`, `PrivacidadeEConta` | foto, dados pessoais com validação, e-mail somente leitura, endereço com CEP, privacidade | nome e e-mail do login; resto de exemplo, nada é guardado |
+| `/perfil` | `MeuPerfil.dc.html` | `ConteudoDoPerfil`, `CartaoDaFoto`, `FormularioDeDadosPessoais`, `FormularioDeEndereco`, `PrivacidadeEConta` | foto (enviar, usar a câmera, trocar e remover), dados pessoais com validação, e-mail somente leitura, endereço com CEP, privacidade | foto guardada no banco da API; nome e e-mail do login; o resto é exemplo, e nada dele é guardado |
 | `/curriculo` | `Curriculo.dc.html` | `ConteudoDoCurriculo`, `ArquivoDoCurriculo`, `PreviaDoCurriculo` | arquivo, montador (resumo com contador, experiências, formação com certificados automáticos, habilidades, idiomas, LinkedIn), prévia que acompanha a digitação | exemplo |
 | `/pontos` | `Pontos.dc.html` | `ConteudoDosPontos` | nível e barra até o próximo, conquistas, certificados, competências, regras, histórico | exemplo, "regras em definição" |
 | `/afiliado/cadastro` | sem desenho | `FormularioDeCadastroDeAfiliado` | nome e e-mail já preenchidos pelo login | memória do servidor |

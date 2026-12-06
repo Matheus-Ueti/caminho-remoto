@@ -19,7 +19,7 @@ O site abre em http://localhost:3000. A porta precisa ser a 3000: é a única qu
 
 Para as vagas e o login funcionarem, suba antes a API (porta 8080) e o Keycloak (porta 8180), como explica o README da API. Sem a API, o site abre do mesmo jeito e mostra o aviso de que as vagas não carregaram.
 
-**Para só ver o site, sem a API:** rode `npm run api-falsa` num terminal e `npm run dev` em outro. A API falsa responde na porta 8080 com as vagas de exemplo do design e um login simulado (detalhes em `ferramentas/README.md`).
+**Para só ver o site, sem a API:** rode `npm run api-falsa` num terminal e `npm run dev` em outro. A API falsa responde na porta 8080 com as vagas de exemplo do design, um login simulado e a foto de perfil guardada na memória (detalhes em `ferramentas/README.md`).
 
 Os endereços padrão estão em `.env.example`. Só crie um `.env.local` se a API ou o front rodarem em outro lugar.
 
@@ -88,19 +88,19 @@ Regras de onde cada coisa vai:
 | `/videos` | Vídeos curtos | exemplo |
 | `/afiliado` | Explica o programa de afiliados | configuração |
 | `/certificados/[codigo]` | Página do certificado (pública por enquanto) | exemplo |
-| `/aluno`, `/perfil`, `/curriculo`, `/pontos` | Área do aluno (precisa de login) | exemplo; nome e e-mail do login |
+| `/aluno`, `/perfil`, `/curriculo`, `/pontos` | Área do aluno (precisa de login) | exemplo; nome e e-mail do login; foto de perfil da API |
 | `/afiliado/cadastro`, `/painel`, `/novo-link`, `/kit-shorts` | Área do afiliado (precisa de login) | memória do servidor |
 | `/s/[codigo]` | Link curto: conta o clique e leva ao curso | memória do servidor |
 | `/entrar`, `/cadastro` | Levam para o login e o cadastro do Keycloak | API |
 
 ## O que é de verdade e o que é exemplo
 
-- **De verdade:** login, cadastro e saída (Keycloak pela API) e as vagas (Jooble pela API).
+- **De verdade:** login, cadastro e saída (Keycloak pela API), as vagas (Jooble pela API) e a foto de perfil (guardada no banco da API).
 - **No site publicado** (https://caminho-remoto.vercel.app): as vagas e o login vêm da API e do Keycloak hospedados no Render, no plano gratuito. O navegador fala com a API por `/api`, e o site repassa. Detalhes em `contexto/06-como-rodar-e-testar.md`, "Site publicado".
 - **Em memória no servidor do front:** afiliados, links, cliques, vendas e comissões. Somem quando o servidor reinicia.
-- **Exemplo (com o selo "Exemplo"):** cursos, vídeos, matrículas, certificados, pontos, perfil e currículo. Na área do aluno, só o nome e o e-mail vêm do login.
+- **Exemplo (com o selo "Exemplo"):** cursos, vídeos, matrículas, certificados, pontos, o resto do perfil e o currículo. Na área do aluno, o nome e o e-mail vêm do login, e a foto, do banco da API.
 
-Botões de funções desenhadas que ainda não existem (enviar foto, baixar PDF do currículo, excluir conta...) avisam que ainda não estão disponíveis, em vez de fingir que funcionaram.
+Botões de funções desenhadas que ainda não existem (baixar PDF do currículo, excluir conta...) avisam que ainda não estão disponíveis, em vez de fingir que funcionaram.
 
 ## Documentação
 

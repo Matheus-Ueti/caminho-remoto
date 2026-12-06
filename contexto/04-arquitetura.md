@@ -73,6 +73,7 @@ rota (src/app)  →  componente (src/componentes)  →  serviço (src/servicos) 
 | Site | `npm run dev`, porta 3000 | Vercel: https://caminho-remoto.vercel.app (publica a `main`; as outras branches viram prévias) |
 | API | Porta 8080 (`./mvnw spring-boot:run`) | Render, plano gratuito: https://caminho-remoto-api.onrender.com (branch `main`) |
 | Keycloak | Porta 8180 (`ProjetoClaudio/keycloak`) | Render, plano gratuito: https://caminho-remoto-keycloak.onrender.com, com banco Postgres do Render |
+| Banco da API (fotos de perfil) | H2 na pasta `dados/` da API, criado sozinho | O Postgres do Render (o mesmo do Keycloak), na área `api` |
 | Jooble | Chamado pela API, com a chave em `JOOBLE_API_KEY` | O mesmo, com a chave nas variáveis do Render |
 
 - O endereço da API para o navegador vem de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:8080`). Na Vercel, é `/api`: o navegador fala com o próprio site, que repassa para o Render (`rewrites` em `next.config.ts`). Por ser `NEXT_PUBLIC_`, entra no site no build.
@@ -101,6 +102,14 @@ O `layout.tsx` de `(area-do-aluno)` envolve as páginas no `ProtecaoDaAreaDoAlun
 - **logado:** a página.
 
 As páginas de aluno, perfil, currículo e pontos são componentes de cliente que carregam os dados pelos serviços com `useCarregamento` e mostram tudo pelo `ComDados` (esqueleto, erro ou conteúdo). As de afiliado são componentes de servidor, porque leem o cookie httpOnly do afiliado.
+
+### Foto de perfil
+
+1. O `ProvedorDaFotoDePerfil` (dentro da proteção da área do aluno) pede `GET {API}/perfil/foto` do navegador, com `credentials: 'include'`. A resposta 404 quer dizer "sem foto"; a foto vira um endereço `blob:`.
+2. O menu lateral (`FotoDoAluno`), o `CartaoDaFoto` e o "Complete seu perfil" leem a foto do provedor.
+3. Ao escolher um arquivo, o cartão confere JPG ou PNG e até 5 MB (`utilitarios/foto.ts`), reduz para 640 px em JPG e envia com `PUT {API}/perfil/foto`. Deu certo: todos mostram a nova foto na hora.
+4. "Remover foto" chama `DELETE {API}/perfil/foto`.
+5. Os erros viram mensagens prontas (`ErroDaFoto`): sessão encerrada (401), foto grande demais (413), formato errado (415) ou sem resposta.
 
 ### Vagas
 
@@ -148,6 +157,6 @@ As páginas de aluno, perfil, currículo e pontos são componentes de cliente qu
 - `tsconfig.json` estrito, com `noUncheckedIndexedAccess`, `noUnusedLocals` e `noUnusedParameters`. `allowJs` desligado.
 - Biome com o preset recomendado, `noExplicitAny` como erro e imports organizados. Não confere `docs/`, `public/` nem arquivos `.md`.
 - Nenhum `.js`, `.jsx`, `.mjs` ou `.cjs` escrito por nós. Nenhum `any`.
-- **Testes de unidade (Vitest, `npm run teste`):** utilitários, filtros e páginas de vagas, serviços de vagas, login, cursos, afiliados e compras (com `fetch`, cookies e `redirect` simulados), as ações dos formulários, o link curto `/s/[codigo]` e componentes (escrita à mão, paginação, cartão de vaga, sessão e proteção da área do aluno).
-- **Testes no navegador (Playwright, `npm run teste:navegador`):** início, busca e filtros de vagas, vaga e vaga removida, 404, UTM do curso, login simulado e proteção da área do aluno, o ciclo inteiro do afiliado, movimento reduzido (nada se desloca) e o celular (menu, filtros, sem rolagem para o lado).
-- **Login real (Playwright, `npm run teste:login`):** criar conta, sair, senha errada e entrar, com o Keycloak, a API e o site rodando.
+- **Testes de unidade (Vitest, `npm run teste`):** utilitários, filtros e páginas de vagas, serviços de vagas, login, foto de perfil, cursos, afiliados e compras (com `fetch`, cookies e `redirect` simulados), as ações dos formulários, o link curto `/s/[codigo]` e componentes (escrita à mão, paginação, cartão de vaga, sessão e proteção da área do aluno).
+- **Testes no navegador (Playwright, `npm run teste:navegador`):** início, busca e filtros de vagas, vaga e vaga removida, 404, UTM do curso, login simulado e proteção da área do aluno, foto de perfil (enviar, recarregar, remover e arquivo recusado), o ciclo inteiro do afiliado, movimento reduzido (nada se desloca) e o celular (menu, filtros, sem rolagem para o lado).
+- **Login real (Playwright, `npm run teste:login`):** criar conta, enviar a foto de perfil, sair, senha errada, entrar e ver a foto de novo, com o Keycloak, a API e o site rodando.

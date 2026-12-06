@@ -1,4 +1,5 @@
-// Login de ponta a ponta: site (3000) → API (8080) → Keycloak (8180) → API → site.
+// Login de ponta a ponta: site (3000) → API (8080) → Keycloak (8180) → API → site, com a foto de perfil
+// guardada no banco da API (enviada, conferida depois de entrar de novo e removida).
 // Cada execução cria uma conta nova no Keycloak local, com e-mail @example.com e senha sorteada.
 // As contas ficam no realm "caminho-remoto" (console do Keycloak › Users) e podem ser apagadas lá.
 import { randomBytes } from 'node:crypto'
@@ -24,6 +25,39 @@ async function perguntarQuemEstaLogado(page: Page) {
     const resposta = await fetch(`${api}/auth/eu`, { credentials: 'include' })
     return { status: resposta.status, corpo: resposta.ok ? await resposta.json() : undefined }
   }, API)
+}
+
+async function buscarFotoNaApi(page: Page) {
+  return page.evaluate(async (api) => {
+    const resposta = await fetch(`${api}/perfil/foto`, {
+      credentials: 'include',
+      cache: 'no-store',
+    })
+    const foto = await resposta.blob()
+    return {
+      status: resposta.status,
+      tipo: resposta.headers.get('Content-Type'),
+      tamanho: foto.size,
+    }
+  }, API)
+}
+
+/** Uma foto grande (como a de um celular), desenhada pelo navegador: o site precisa reduzi-la. */
+async function desenharFotoGrande(page: Page): Promise<Buffer> {
+  const base64 = await page.evaluate(() => {
+    const tela = document.createElement('canvas')
+    tela.width = 3000
+    tela.height = 2000
+    const desenho = tela.getContext('2d')
+    if (!desenho) throw new Error('O navegador não desenhou a foto do teste.')
+    const degrade = desenho.createLinearGradient(0, 0, tela.width, tela.height)
+    degrade.addColorStop(0, '#4a7cb2')
+    degrade.addColorStop(1, '#e4b23d')
+    desenho.fillStyle = degrade
+    desenho.fillRect(0, 0, tela.width, tela.height)
+    return tela.toDataURL('image/png').split(',')[1] ?? ''
+  })
+  return Buffer.from(base64, 'base64')
 }
 
 test.beforeAll(async ({ request }) => {
@@ -82,6 +116,28 @@ test('criar conta, sair, errar a senha e entrar de novo', async ({ page }) => {
     expect(foraDoKeycloak.filter((cookie) => pareceToken(cookie.value))).toEqual([])
   })
 
+  await test.step('enviar a foto de perfil, que a API guarda no banco já reduzida', async () => {
+    await page.goto('/perfil')
+    const cartao = page.getByRole('region', { name: 'Foto de perfil' })
+    await expect(
+      cartao.getByRole('img', { name: 'Você ainda não tem foto de perfil' }),
+    ).toBeVisible()
+    expect((await buscarFotoNaApi(page)).status).toBe(404)
+
+    const escolha = page.waitForEvent('filechooser')
+    await cartao.getByRole('button', { name: 'Enviar foto' }).click()
+    await (await escolha).setFiles({
+      name: 'foto-do-celular.png',
+      mimeType: 'image/png',
+      buffer: await desenharFotoGrande(page),
+    })
+    await expect(cartao.getByRole('status')).toHaveText('Foto guardada.')
+
+    const foto = await buscarFotoNaApi(page)
+    expect(foto).toMatchObject({ status: 200, tipo: 'image/jpeg' })
+    expect(foto.tamanho).toBeLessThan(300_000)
+  })
+
   await test.step('sair encerra a sessão na API e no Keycloak', async () => {
     await page.getByRole('banner').getByRole('link', { name: 'Sair', exact: true }).click()
     await expect(page).toHaveURL(`${SITE}/`)
@@ -108,5 +164,15 @@ test('criar conta, sair, errar a senha e entrar de novo', async ({ page }) => {
     await page.getByRole('button', { name: 'Entrar' }).click()
     await expect(page).toHaveURL(`${SITE}/aluno`)
     await expect(page.getByRole('heading', { level: 1, name: 'Olá, Teste!' })).toBeVisible()
+  })
+
+  await test.step('a foto continua depois de sair e entrar de novo, e pode ser removida', async () => {
+    await page.goto('/perfil')
+    const cartao = page.getByRole('region', { name: 'Foto de perfil' })
+    await expect(cartao.getByRole('img', { name: 'Sua foto de perfil' })).toBeVisible()
+
+    await cartao.getByRole('button', { name: 'Remover foto' }).click()
+    await expect(cartao.getByRole('status')).toHaveText('Foto removida.')
+    expect((await buscarFotoNaApi(page)).status).toBe(404)
   })
 })

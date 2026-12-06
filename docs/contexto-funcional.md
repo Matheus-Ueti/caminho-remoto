@@ -41,6 +41,9 @@ Este documento descreve o que o front faz e como ele conversa com a API. Não te
 | GET | `/vagas` | não | Lista todas as vagas, sem paginação. `?busca=texto` filtra pelo título (contém o texto, sem diferenciar maiúsculas). |
 | GET | `/vagas/{id}` | não | Uma vaga. 404 se ela não está no catálogo atual. |
 | GET | `/auth/eu` | sim | Quem está logado. 401 se ninguém. |
+| GET | `/perfil/foto` | sim | A foto de perfil de quem está logado (`image/jpeg` ou `image/png`). 404 se a pessoa ainda não tem foto. |
+| PUT | `/perfil/foto` | sim | Guarda a foto enviada no corpo do pedido (JPG ou PNG, até 2 MB) no lugar da anterior. 204; 413 se passar do limite; 415 se não for JPG nem PNG. |
+| DELETE | `/perfil/foto` | sim | Apaga a foto. 204. |
 | GET | `/oauth2/authorization/keycloak` | não | Abre a tela de login do Keycloak. Com `?cadastro=true`, abre a de criar conta. |
 | GET | `/auth/sair` | — | Encerra a sessão na API e no Keycloak e volta para o front. |
 

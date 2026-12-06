@@ -1,5 +1,5 @@
 // MOCK: perfil de exemplo. Salvar ainda não guarda nada: a API só devolve id, nome e e-mail.
-// Depende de mudança na API: guardar perfil, endereço e foto.
+// Depende de mudança na API: guardar perfil e endereço. A foto já é de verdade (servicos/fotoDePerfil.ts).
 import { perfilDeExemplo } from '@/dados-mock/perfil'
 import type { DadosPessoais, Endereco, Perfil, PerfilCompleto } from '@/tipos/perfil'
 
@@ -23,7 +23,11 @@ function preenchido(...valores: string[]): boolean {
 }
 
 /** Itens do checklist "Complete seu perfil" e quanto do perfil já está pronto. */
-export function calcularPerfilCompleto(perfil: Perfil, temCurriculo: boolean): PerfilCompleto {
+export function calcularPerfilCompleto(
+  perfil: Perfil,
+  temCurriculo: boolean,
+  temFoto: boolean,
+): PerfilCompleto {
   const { dados, endereco } = perfil
   const itens = [
     {
@@ -37,7 +41,7 @@ export function calcularPerfilCompleto(perfil: Perfil, temCurriculo: boolean): P
       endereco: '/perfil',
     },
     { rotulo: 'Currículo', feito: temCurriculo, endereco: '/curriculo' },
-    { rotulo: 'Foto de perfil', feito: Boolean(perfil.foto), endereco: '/perfil' },
+    { rotulo: 'Foto de perfil', feito: temFoto, endereco: '/perfil' },
   ]
   const feitos = itens.filter((item) => item.feito).length
   return { porcentagem: Math.round((feitos / itens.length) * 100), itens }

@@ -4,7 +4,7 @@
 
 Criar a pasta `projetosClaudio` dentro de `C:\Users\Mathe\Desktop\ProjetoClaudio` e, dentro dela, o projeto descrito no handoff `D:\Downloads\caminho-remoto-handoff`: o front novo do Caminho Remoto, refeito do zero com o visual de colagem de papel rasgado do design. Durante o trabalho vieram mais três pedidos: manter as pastas sempre bem organizadas, enviar o projeto para o GitHub e criar esta pasta de contexto.
 
-Em 06/12/2026 vieram mais seis: as animações da página inicial (e a versão suave para quem usa movimento reduzido), a ligação com a API Java de verdade, o login com o Keycloak, os testes automatizados, o site publicado com as vagas de verdade e o login funcionando no site publicado. O passo a passo está em `02-linha-do-tempo.md`.
+Em 06/12/2026 vieram mais sete: as animações da página inicial (e a versão suave para quem usa movimento reduzido), a ligação com a API Java de verdade, o login com o Keycloak, os testes automatizados, o site publicado com as vagas de verdade, o login funcionando no site publicado e a foto de perfil guardada no banco de dados. O passo a passo está em `02-linha-do-tempo.md`.
 
 ## A entrega
 
@@ -29,22 +29,23 @@ Em 06/12/2026 vieram mais seis: as animações da página inicial (e a versão s
 | Cursos e vídeos | Dados de exemplo, com o selo "Exemplo" |
 | Compra | Demonstração: registra a venda na memória do servidor, sem cobrança e sem dados de cartão |
 | Afiliados | Funcionando, com dados na memória do servidor (somem quando ele reinicia) e o afiliado reconhecido por cookie |
-| Área do aluno | Protegida no navegador. Nome e e-mail vêm do login; cursos, pontos, certificados, perfil e currículo são exemplos |
+| Área do aluno | Protegida no navegador. Nome e e-mail vêm do login, e a foto de perfil, do banco da API; cursos, pontos, certificados, o resto do perfil e o currículo são exemplos |
+| Foto de perfil | De verdade: enviar, usar a câmera, trocar e remover em `/perfil`, guardada no banco da API (H2 nesta máquina, Postgres no Render). Testada em 06/12/2026 com a API falsa e com a API Java e o Keycloak de verdade. No site publicado, entra quando os PRs da branch `foto-de-perfil` forem juntados |
 | Tema do Keycloak | Testado num Keycloak de verdade em 06/12/2026 (as quatro telas, no computador e em 390 px) |
-| Testes automatizados | Vitest (117 testes de unidade) e Playwright (20 no navegador, com a API falsa, e o login real), em `testes/` |
+| Testes automatizados | Vitest (135 testes de unidade) e Playwright (22 no navegador, com a API falsa, e o login real com a foto de perfil), em `testes/` |
 
 ## Checagens
 
 - `npm run typecheck`: sem erros.
 - `npm run lint` (Biome): sem avisos.
 - `npm run build`: build de produção sem erros.
-- `npm run teste` e `npm run teste:navegador`: todos passando (desde 06/12/2026).
+- `npm run teste` e `npm run teste:navegador`: todos passando (desde 06/12/2026). Com a máquina carregada, o `teste:navegador` passou com 4 testes ao mesmo tempo (`npx playwright test --workers=4`); com os 8 do padrão, alguns estouraram o tempo (veja `06-como-rodar-e-testar.md`).
 - Testes no navegador, no computador e em 390 e 360 px, com a API falsa (detalhes em `06-como-rodar-e-testar.md`).
 
 ## Branches (06/12/2026)
 
-Tudo foi juntado na `main` dos dois repositórios, que é o que a Vercel e o Render publicam.
+A `main` dos dois repositórios é o que a Vercel e o Render publicam.
 
-Front (`Matheus-Ueti/caminho-remoto`): PR #1 (animações), #2 (movimento reduzido suave), #3 (login e testes) e #4 (login no site publicado), todos juntados.
+Front (`Matheus-Ueti/caminho-remoto`): PR #1 (animações), #2 (movimento reduzido suave), #3 (login e testes), #4 (login no site publicado), #5 e #6 (documentação do login publicado), todos juntados. A foto de perfil está na branch `foto-de-perfil`, com PR aberto à espera do merge.
 
-API (`Matheus-Ueti/caminho-remoto-api`): PR #1 (front novo e hospedagem no Render) e #2 (Keycloak e banco no Render), juntados. O serviço `caminho-remoto-api` do Render publica a `main`.
+API (`Matheus-Ueti/caminho-remoto-api`): PR #1 (front novo e hospedagem no Render), #2 (Keycloak e banco no Render), #3 (Keycloak sem o modo cluster) e #4 (documentação e filtro de publicação do Keycloak), juntados. A foto de perfil está na branch `foto-de-perfil`, com PR aberto. O serviço `caminho-remoto-api` do Render publica a `main`.

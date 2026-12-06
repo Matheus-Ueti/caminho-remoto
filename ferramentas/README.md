@@ -9,7 +9,7 @@ Nada desta pasta faz parte do site. São ajudas para desenvolver.
 
 ## API falsa
 
-Responde na porta 8080 as mesmas rotas que o front usa, com as 24 vagas de exemplo do design e um login simulado ("Entrar" loga a pessoa de teste Ana Teste Souza e leva para a área do aluno; "Sair" desloga). Precisa de Node 22.18 ou mais novo, que roda TypeScript direto.
+Responde na porta 8080 as mesmas rotas que o front usa, com as 24 vagas de exemplo do design e um login simulado ("Entrar" loga a pessoa de teste Ana Teste Souza e leva para a área do aluno; "Sair" desloga). Também guarda a foto de perfil (`/perfil/foto`) na memória, uma por login. Precisa de Node 22.18 ou mais novo, que roda TypeScript direto.
 
 ```bash
 npm run api-falsa      # num terminal: API falsa na porta 8080

@@ -1,6 +1,6 @@
 // API falsa, só para ver e testar o front sem a API Java e sem o Keycloak. Não faz parte do site.
 // Responde na porta 8080 as mesmas rotas que o front usa: /vagas, /vagas/{id}, /auth/eu,
-// /oauth2/authorization/keycloak (login simulado) e /auth/sair.
+// /oauth2/authorization/keycloak (login simulado), /auth/sair e /perfil/foto (guardada na memória).
 //
 // Uso (precisa de Node 22.18 ou mais novo, que roda TypeScript direto):
 //   npm run api-falsa
@@ -10,7 +10,8 @@
 //   CATALOGO_VAZIO=1  /vagas responde lista vazia (aviso "As vagas estão sendo atualizadas")
 //   PORTA=8099 e ORIGEM_DO_FRONT=http://localhost:3099: outra porta e outro endereço do site
 //   (usados pelos testes no navegador, para não brigar com o site e a API que estão rodando)
-import { createServer } from 'node:http'
+import { randomUUID } from 'node:crypto'
+import { createServer, type IncomingMessage } from 'node:http'
 
 interface Vaga {
   id: string
@@ -216,12 +217,38 @@ const PESSOA_DE_TESTE = {
   nome: 'Ana Teste Souza',
   email: 'ana.teste@example.com',
 }
+const SESSAO_INICIAL = 'sessao-inicial'
+// Mesmo limite da API de verdade.
+const TAMANHO_MAXIMO_DA_FOTO_EM_BYTES = 2 * 1024 * 1024
 
-const servidor = createServer((pedido, resposta) => {
+// Uma foto por sessão (cada login simulado é uma sessão nova): os testes no navegador rodam ao
+// mesmo tempo, e um não pode ver a foto que o outro enviou.
+const fotos = new Map<string, { tipo: string; conteudo: Buffer }>()
+
+function lerCorpo(pedido: IncomingMessage): Promise<Buffer> {
+  return new Promise((resolver, rejeitar) => {
+    const partes: Buffer[] = []
+    pedido.on('data', (parte: Buffer) => partes.push(parte))
+    pedido.on('end', () => resolver(Buffer.concat(partes)))
+    pedido.on('error', rejeitar)
+  })
+}
+
+// Como a API de verdade: vale o começo do arquivo, não o tipo informado.
+function descobrirTipo(conteudo: Buffer): string | undefined {
+  const comecaCom = (bytes: number[]) =>
+    conteudo.subarray(0, bytes.length).equals(Buffer.from(bytes))
+  if (comecaCom([0xff, 0xd8, 0xff])) return 'image/jpeg'
+  if (comecaCom([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return 'image/png'
+  return undefined
+}
+
+const servidor = createServer(async (pedido, resposta) => {
   // Mesmas regras de CORS da API de verdade: só o endereço do front, com cookies.
   resposta.setHeader('Access-Control-Allow-Origin', ORIGEM_DO_FRONT)
   resposta.setHeader('Access-Control-Allow-Credentials', 'true')
   resposta.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  resposta.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
   if (pedido.method === 'OPTIONS') {
     resposta.writeHead(204).end()
     return
@@ -234,7 +261,10 @@ const servidor = createServer((pedido, resposta) => {
   const redirecionar = (destino: string, cookie: string) => {
     resposta.writeHead(302, { 'Set-Cookie': cookie, Location: destino }).end()
   }
-  const logado = COMECA_LOGADO || /(?:^|;\s*)sessao-de-teste=1/.test(pedido.headers.cookie ?? '')
+  const sessao =
+    /(?:^|;\s*)sessao-de-teste=([^;]+)/.exec(pedido.headers.cookie ?? '')?.[1] ??
+    (COMECA_LOGADO ? SESSAO_INICIAL : undefined)
+  const logado = sessao !== undefined
 
   if (endereco.pathname === '/vagas') {
     if (FORA_DO_AR) return responder(500, { erro: 'fora do ar' })
@@ -259,7 +289,7 @@ const servidor = createServer((pedido, resposta) => {
   if (endereco.pathname === '/oauth2/authorization/keycloak') {
     return redirecionar(
       `${ORIGEM_DO_FRONT}/aluno`,
-      'sessao-de-teste=1; Path=/; HttpOnly; SameSite=Lax',
+      `sessao-de-teste=${randomUUID()}; Path=/; HttpOnly; SameSite=Lax`,
     )
   }
 
@@ -272,6 +302,29 @@ const servidor = createServer((pedido, resposta) => {
 
   if (endereco.pathname === '/auth/eu') {
     return logado ? responder(200, PESSOA_DE_TESTE) : responder(401, {})
+  }
+
+  if (endereco.pathname === '/perfil/foto' && sessao) {
+    if (pedido.method === 'GET') {
+      const foto = fotos.get(sessao)
+      if (!foto) return responder(404, {})
+      resposta.writeHead(200, { 'Content-Type': foto.tipo }).end(foto.conteudo)
+      return
+    }
+    if (pedido.method === 'PUT') {
+      const conteudo = await lerCorpo(pedido)
+      if (conteudo.length > TAMANHO_MAXIMO_DA_FOTO_EM_BYTES) return responder(413, {})
+      const tipo = descobrirTipo(conteudo)
+      if (!tipo) return responder(415, {})
+      fotos.set(sessao, { tipo, conteudo })
+      resposta.writeHead(204).end()
+      return
+    }
+    if (pedido.method === 'DELETE') {
+      fotos.delete(sessao)
+      resposta.writeHead(204).end()
+      return
+    }
   }
 
   responder(401, {})

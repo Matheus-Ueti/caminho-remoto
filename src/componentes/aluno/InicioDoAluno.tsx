@@ -6,6 +6,7 @@ import { BannerDoAluno } from '@/componentes/aluno/BannerDoAluno'
 import { AreaComMenuLateral } from '@/componentes/area-do-aluno/AreaComMenuLateral'
 import { AvisoDaAreaDoAluno } from '@/componentes/area-do-aluno/AvisoDaAreaDoAluno'
 import { ComDados } from '@/componentes/area-do-aluno/ComDados'
+import { temFoto, useFotoDePerfil } from '@/componentes/area-do-aluno/ProvedorDaFotoDePerfil'
 import { useCarregamento } from '@/componentes/area-do-aluno/useCarregamento'
 import cores from '@/componentes/cursos/CoresDoPapel.module.css'
 import { corDoCurso } from '@/componentes/cursos/corDoCurso'
@@ -36,7 +37,7 @@ async function carregarInicio() {
     buscarCurriculo(),
   ])
   const temCurriculo = Boolean(curriculo.arquivo) || curriculo.resumo.trim() !== ''
-  return { resumo, pontos, perfilCompleto: calcularPerfilCompleto(perfil, temCurriculo) }
+  return { resumo, pontos, perfil, temCurriculo }
 }
 
 function emAndamento(resumo: ResumoDoAluno): MatriculaComCurso[] {
@@ -61,6 +62,7 @@ function fraseDoResumo(resumo: ResumoDoAluno): string {
 export function InicioDoAluno() {
   const { sessao } = useSessao()
   const carregamento = useCarregamento(carregarInicio)
+  const { foto } = useFotoDePerfil()
   const nome = sessao.situacao === 'logado' ? primeiroNome(sessao.usuario.nome) : ''
 
   return (
@@ -72,7 +74,7 @@ export function InicioDoAluno() {
       <AreaComMenuLateral depoisDoBanner>
         <AvisoDaAreaDoAluno />
         <ComDados carregamento={carregamento}>
-          {({ resumo, pontos, perfilCompleto }) => (
+          {({ resumo, pontos, perfil, temCurriculo }) => (
             <>
               <ResumoEmNumeros
                 andamento={emAndamento(resumo).length}
@@ -82,7 +84,12 @@ export function InicioDoAluno() {
               />
               <ContinueDeOndeParou matricula={emAndamento(resumo)[0]} />
               <MeusCursos resumo={resumo} />
-              <CompleteSeuPerfil perfil={perfilCompleto} />
+              {/* Só depois de saber se há foto: sem isso, o cartão apareceria e sumiria em seguida. */}
+              {foto.situacao !== 'carregando' && (
+                <CompleteSeuPerfil
+                  perfil={calcularPerfilCompleto(perfil, temCurriculo, temFoto(foto))}
+                />
+              )}
             </>
           )}
         </ComDados>

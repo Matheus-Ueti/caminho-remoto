@@ -16,6 +16,7 @@
 | Testes automatizados (06/12/2026) | Todo teste automatizado fica no projeto. Bibliotecas escolhidas: **Vitest** (com Testing Library e jsdom) e **Playwright** |
 | Vagas no site publicado (06/12/2026) | **Hospedar a API Java no Render**, no plano gratuito, e apontar a Vercel para ela. A outra opção, buscar as vagas direto no Jooble pela Vercel, foi descartada: repetiria no front o que a API já faz, e o login vai precisar da API hospedada de qualquer jeito |
 | Login no site publicado (06/12/2026) | "Va testando e completando ate a autenticação dar certo ... faça as coisas sem a minha permissao". Feito com o Keycloak e um banco Postgres no Render (plano gratuito) e a Vercel repassando `/api` para a API. O domínio próprio continua em aberto |
+| Foto de perfil (06/12/2026) | Guardar a foto no banco de dados. Escolhido: o Postgres do Render que já existia para o Keycloak, numa área só da API (`api`). Bibliotecas aprovadas na API: `spring-boot-starter-jdbc`, o driver do PostgreSQL e o H2 |
 
 As perguntas do plano ficaram assim, todas provisórias:
 
@@ -69,7 +70,7 @@ Cada uma segue as regras do `CLAUDE.md`. Nenhuma decide um item em aberto.
 
 ### Telas e visual
 
-- **Funções desenhadas que ainda não existem usam o `BotaoEmBreve`** (enviar foto, baixar PDF do currículo, excluir conta...): o clique avisa que ainda não está disponível, em vez de fingir que funcionou.
+- **Funções desenhadas que ainda não existem usam o `BotaoEmBreve`** (baixar PDF do currículo, excluir conta...): o clique avisa que ainda não está disponível, em vez de fingir que funcionou.
 - **"Baixar PDF" do certificado abre a impressão do navegador,** como no front antigo, com CSS de impressão que esconde cabeçalho, rodapé e botões.
 - **Menu do celular aberto:** não havia desenho. Virou um cartão de papel que desce do cabeçalho e fecha ao trocar de página ou apertar Esc.
 - **O convite "Crie sua conta grátis" some para quem está logado.** No lugar fica só o espaço antes do rodapé.
@@ -135,6 +136,20 @@ Cada uma segue as regras do `CLAUDE.md`. Nenhuma decide um item em aberto.
 - **Memória do Keycloak:** heap de 192 MB, só o compilador C1 e cache local. Medido perto de 430 MB, dentro dos 512 MB do plano.
 - **O realm usa marcadores `${VAR:padrão}`** para o segredo e os endereços. Nesta máquina, os padrões são os de antes; no Render, vêm das variáveis.
 - **Variáveis da Vercel e da API como "Config",** porque são endereços públicos. O único segredo (`KEYCLOAK_CLIENT_SECRET`) fica no grupo `caminho-remoto-login` do Render.
+
+### Foto de perfil (06/12/2026)
+
+- **A foto fica no banco, em bytes, e não num serviço de arquivos:** é uma por pessoa e pequena (cerca de 100 KB), e o banco já existia. Um serviço de arquivos seria mais uma conta e mais um segredo.
+- **Reduzida no navegador antes de enviar** (640 px no lado maior, JPG com qualidade 0,85, fundo branco no lugar da transparência): o envio fica rápido no celular e ocupa pouco do banco gratuito. A API não redimensiona: abrir a imagem no servidor gasta memória, e o plano gratuito tem 512 MB.
+- **A API confere o formato pelos primeiros bytes** (JPG ou PNG) e devolve a foto com esse tipo; o tipo informado pelo navegador não vale. O limite da API é 2 MB, lido sem pôr o arquivo inteiro na memória.
+- **A dona da foto vem da sessão** (o `sub` do Keycloak, o mesmo `id` do `/auth/eu`). Não há id no endereço, então ninguém pede a foto de outra pessoa.
+- **As tabelas são criadas pela `PreparacaoDoBanco` ao subir, e não pelo `spring.sql.init`:** com o banco fora do ar (por exemplo, depois de 05/01/2027), a API sobe do mesmo jeito e as vagas continuam funcionando.
+- **No Render, o perfil `postgres` do Spring** (`application-postgres.properties`) monta o endereço do banco com as variáveis `BANCO_*`. Nesta máquina e nos testes, o padrão é o H2.
+- **A API entrou no `render.yaml`** para receber a senha do banco por `fromDatabase`, gerada pelo Render. O Render aplica o Blueprint a um serviço que já existe quando o nome é o mesmo; por isso o `render.yaml` repete as configurações do painel (região, branch, Dockerfile e health check). A chave do Jooble fica com `sync: false`, só no painel.
+- **No front, o `ProvedorDaFotoDePerfil` fica dentro da proteção da área do aluno** e carrega a foto uma vez para o menu lateral, o perfil e o "Complete seu perfil". A foto chega como `blob:`, porque o pedido precisa do cookie da sessão.
+- **A porcentagem do perfil espera a foto carregar,** para não pular de 75% para 100% na tela.
+- **"Remover foto" foi decisão do Claude,** fora do pedido: sem ele, quem enviasse uma foto errada só poderia trocar, nunca apagar. Pode sair se o dono não quiser.
+- **"Usar a câmera" é um campo de arquivo com `capture="user"`:** no celular, abre a câmera da frente; no computador, abre a escolha de arquivo.
 
 ### Ferramentas
 

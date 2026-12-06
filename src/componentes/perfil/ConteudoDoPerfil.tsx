@@ -3,6 +3,7 @@
 import { AreaComMenuLateral } from '@/componentes/area-do-aluno/AreaComMenuLateral'
 import { AvisoDaAreaDoAluno } from '@/componentes/area-do-aluno/AvisoDaAreaDoAluno'
 import { ComDados } from '@/componentes/area-do-aluno/ComDados'
+import { temFoto, useFotoDePerfil } from '@/componentes/area-do-aluno/ProvedorDaFotoDePerfil'
 import { useCarregamento } from '@/componentes/area-do-aluno/useCarregamento'
 import { CartaoDaFoto } from '@/componentes/perfil/CartaoDaFoto'
 import { FormularioDeDadosPessoais } from '@/componentes/perfil/FormularioDeDadosPessoais'
@@ -18,14 +19,24 @@ import estilos from './Perfil.module.css'
 async function carregarPerfil() {
   const [perfil, curriculo] = await Promise.all([buscarPerfil(), buscarCurriculo()])
   const temCurriculo = Boolean(curriculo.arquivo) || curriculo.resumo.trim() !== ''
-  return { perfil, completo: calcularPerfilCompleto(perfil, temCurriculo) }
+  return { perfil, temCurriculo }
 }
 
 /** Meu perfil: foto, dados pessoais, endereço e privacidade. */
 export function ConteudoDoPerfil() {
   const { sessao } = useSessao()
   const carregamento = useCarregamento(carregarPerfil)
+  const { foto } = useFotoDePerfil()
   const usuario = sessao.situacao === 'logado' ? sessao.usuario : undefined
+  // A porcentagem só aparece depois de saber se há foto, para não pular de 75% para 100% na tela.
+  const completo =
+    carregamento.situacao === 'pronto' && foto.situacao !== 'carregando'
+      ? calcularPerfilCompleto(
+          carregamento.dados.perfil,
+          carregamento.dados.temCurriculo,
+          temFoto(foto),
+        )
+      : undefined
 
   return (
     <AreaComMenuLateral>
@@ -34,17 +45,13 @@ export function ConteudoDoPerfil() {
         titulo="Meu perfil"
         texto="Mantenha seus dados atualizados. Você pode mudar tudo quando quiser."
       >
-        {carregamento.situacao === 'pronto' && (
+        {completo && (
           <div className={estilos.progressoDoPerfil}>
             <div className={estilos.legendaDoProgresso}>
               <span>Perfil completo</span>
-              <span>{carregamento.dados.completo.porcentagem}%</span>
+              <span>{completo.porcentagem}%</span>
             </div>
-            <BarraDeProgresso
-              valor={carregamento.dados.completo.porcentagem}
-              cor="azul"
-              rotulo="Perfil completo"
-            />
+            <BarraDeProgresso valor={completo.porcentagem} cor="azul" rotulo="Perfil completo" />
           </div>
         )}
       </CabecalhoDePagina>
@@ -52,7 +59,7 @@ export function ConteudoDoPerfil() {
       <ComDados carregamento={carregamento}>
         {({ perfil }) => (
           <>
-            <CartaoDaFoto temFoto={Boolean(perfil.foto)} />
+            <CartaoDaFoto />
             {usuario && <FormularioDeDadosPessoais dados={perfil.dados} usuario={usuario} />}
             <FormularioDeEndereco endereco={perfil.endereco} />
             <PrivacidadeEConta />

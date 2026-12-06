@@ -159,6 +159,28 @@
   font-size: 14px;
 }
 
+.mensagemDaFoto {
+  margin: 10px 0 0;
+  color: var(--cor-salvia-texto);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.erroDaFoto {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--cor-alerta-fundo);
+  color: var(--cor-alerta-texto);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mensagemDaFoto:empty,
+.erroDaFoto:empty {
+  display: none;
+}
+
 /* Privacidade e conta */
 .linhaDaConta {
   display: flex;
