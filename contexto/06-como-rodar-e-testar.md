@@ -70,6 +70,15 @@ Testado em 06/12/2026, sem mudar nada no front:
 
 Depois de mudar o tema de login, copie a pasta de novo para o Keycloak (comando em `tema-keycloak/README.md`).
 
+## Site publicado (Vercel)
+
+Desde 06/12/2026, o site da Vercel (https://caminho-remoto.vercel.app) mostra as vagas de verdade. A Vercel não roda Java, então a API fica no **Render**, no plano gratuito: https://caminho-remoto-api.onrender.com (o passo a passo está no README da API, seção "Hospedagem").
+
+- Na Vercel, a variável `NEXT_PUBLIC_API_URL` aponta para o Render, em Production e Preview. Ela entra no site na hora do build: depois de mudar, é preciso publicar de novo (Deployments › Redeploy).
+- No Render, a chave do Jooble fica na variável `JOOBLE_API_KEY` do serviço `caminho-remoto-api`, que publica a branch `hospedagem-no-render` da API a cada push.
+- O login no site publicado ainda não funciona: a API do Render continua apontando para o Keycloak desta máquina.
+- **Plano gratuito:** a API dorme depois de 15 minutos sem visitas e leva cerca de 1 minuto para acordar. Nesse tempo, o site mostra "Não conseguimos carregar as vagas agora" e, logo depois, por uns 10 segundos, a lista vazia, enquanto a API busca as vagas no Jooble.
+
 ## Testes automatizados
 
 Precisam de Node 22.12 ou mais novo (o Vitest pede). Nesta máquina: Node 26.

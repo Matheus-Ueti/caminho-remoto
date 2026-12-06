@@ -56,6 +56,9 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Cuidados
 
+- A API do site publicado roda no plano gratuito do Render e dorme sem visitas: quem chega depois de 15 minutos parados vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto (detalhes em `06-como-rodar-e-testar.md`, "Site publicado").
+- Na Vercel, só `NEXT_PUBLIC_API_URL` está definida. Sem `NEXT_PUBLIC_SITE_URL`, o link curto de afiliado mostrado no site publicado começa com `http://localhost:3000`.
+- O serviço do Render publica a branch `hospedagem-no-render` da API. Depois de juntá-la na `main`, troque a branch em Settings › Build & Deploy do serviço.
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
 - `docs/design/referencia-inspiracao.png` é a imagem de outra marca usada só como inspiração de estilo e foi junto para o GitHub. Se o repositório for público, avalie tirar.
 - A API falsa usa a porta 8080, a mesma da API de verdade. Pare uma antes de subir a outra. (Os testes no navegador usam a 8099 e não brigam com nenhuma das duas.)
