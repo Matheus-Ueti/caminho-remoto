@@ -77,9 +77,9 @@ Desde 06/12/2026, o site da Vercel (https://caminho-remoto.vercel.app) tem as va
 | Peça | Endereço | Onde se configura |
 | --- | --- | --- |
 | Site | https://caminho-remoto.vercel.app | Vercel › Settings › Environment Variables |
-| API | https://caminho-remoto-api.onrender.com | Render › `caminho-remoto-api` › Environment (publica a `main`) |
+| API | https://caminho-remoto-api.onrender.com | Render › `caminho-remoto-api` › Environment (publica a `main`). Depois do merge da foto de perfil, também o `render.yaml` da API |
 | Keycloak | https://caminho-remoto-keycloak.onrender.com | `render.yaml` da API (Blueprint `caminho-remoto-login`) |
-| Banco do Keycloak | Postgres gratuito do Render, só acesso interno | `render.yaml` da API |
+| Banco do Keycloak e da API | Postgres gratuito do Render, só acesso interno | `render.yaml` da API |
 
 **Por que o navegador fala com `/api`:** o site (`vercel.app`) e a API (`onrender.com`) são sites diferentes, e o navegador não manda o cookie da sessão (`JSESSIONID`, `SameSite=Lax`) de um para o outro nas chamadas do JavaScript. Então o navegador fala só com o site, em `/api/...`, e o Next repassa para a API (`rewrites` em `next.config.ts`, ligado por `API_URL`). Para o navegador, a sessão é do próprio site. O Keycloak também devolve a pessoa para `https://caminho-remoto.vercel.app/api/login/oauth2/code/keycloak`.
 

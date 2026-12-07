@@ -190,3 +190,20 @@ Não deu para testar com um Postgres de verdade nesta máquina (não há Docker)
 Com 8 testes ao mesmo tempo, o `teste:navegador` estourou o tempo em testes que não têm relação com a foto (a máquina estava com o Keycloak e um site rodando). Com 4 (`--workers=4`), os 22 passaram.
 
 O dono também quis ver as contas criadas no site publicado. O Claude não consegue ler esse banco: ele só aceita conexões dos serviços do Render, e o console do Keycloak pede a senha do administrador, que o Claude não digita. O dono tentou `admin` e `admin`, que é só a senha desta máquina. O caminho certo ficou em `07-pendencias.md`, "Cuidados".
+
+## 13. Vagas buscadas a cada semana e meia (06/12/2026, noite)
+
+O dono juntou os PRs da foto de perfil e avisou que o site estava sem nenhuma vaga. Pediu também: "nao precisa atualizar a api a cada 6 horas, pode ser a cada uma semana e meia".
+
+| Passo | Resultado |
+| --- | --- |
+| Log da API no Render | O Jooble respondeu `429 Daily request limit exceeded`: a chave estourou o limite de pedidos do dia |
+| Por quê | As vagas ficavam só na memória. Cada deploy (vários nesse dia) e cada vez que a API acordava no plano gratuito faziam uma busca nova, de até 10 pedidos. O intervalo de 6 horas quase nunca chegava a rodar, porque a API dorme antes |
+| Foto de perfil no Render, no mesmo log | Perfil `postgres` ligado, conexão com o Postgres e nenhum aviso da `PreparacaoDoBanco` |
+| API: vagas guardadas no banco (`api.vaga` e `api.busca_de_vagas`) | Ao subir ou acordar, usa as guardadas; só busca no Jooble se passou uma semana e meia (`P10DT12H`) ou se não há nenhuma. Acordada, confere de hora em hora |
+| API: a chave do Jooble fora das mensagens de erro | O endereço do Jooble leva a chave no fim, e um erro de conexão o mostraria no log do Render |
+| API: os testes nunca chamam o Jooble de verdade | `jooble.chave` vazia nos testes, para não gastar o limite |
+| Testes da API | 27 passando (7 novos) |
+| Front: "atualizadas a cada 6 horas" virou "atualizadas a cada semana e meia" | O texto fica num lugar só (`FREQUENCIA_DAS_VAGAS`, em `configuracao/site.ts`). A lista vazia agora diz "Estamos buscando as vagas de novo. Volte daqui a pouco." |
+
+O site só volta a ter vagas quando o limite do Jooble voltar. A partir daí, a busca fica guardada, e acordar a API não gasta mais pedidos.

@@ -59,7 +59,7 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 ## Não testado
 
 - O login completo no site publicado, do começo ao fim, com uma conta de verdade: foi comprovado até o passo da senha (sessão pelo repasse, segredo aceito pelo Keycloak), e o resto é o mesmo código do ensaio local, que passou. Falta o dono entrar uma vez em https://caminho-remoto.vercel.app.
-- A foto de perfil com o Postgres de verdade: foi testada com o H2 (nesta máquina e nos testes). O primeiro teste com o Postgres é o do Render, depois do merge da branch `foto-de-perfil`.
+- A foto de perfil e as vagas guardadas com o Postgres de verdade: a API conectou no Postgres do Render em 06/12/2026, mas ninguém enviou uma foto lá ainda, e as vagas guardadas só funcionam depois do merge da branch `vagas-guardadas` (testadas com o H2).
 - "Usar a câmera" num celular de verdade.
 - Celulares de verdade e leitores de tela.
 - "Esqueci minha senha" e a confirmação de e-mail, que dependem de um servidor de e-mail.
@@ -69,7 +69,8 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 - A API e o Keycloak do site publicado rodam no plano gratuito do Render e dormem sem visitas (detalhes em `06-como-rodar-e-testar.md`, "Site publicado"). As sessões ficam na memória da API: quando ela dorme, quem estava logado entra de novo.
 - Já existe uma conta de teste `@example.com` no Keycloak publicado, criada em 06/12/2026 por uma rodada do teste do login que falhou. O teste do login contra o site publicado cria uma conta dessas a cada vez. Apague-as pelo console (`https://caminho-remoto-keycloak.onrender.com/admin`, realm `caminho-remoto`, Users).
 - **Console do Keycloak publicado:** `https://caminho-remoto-keycloak.onrender.com/admin`, usuário `admin`. A senha não é `admin` (essa é só a desta máquina): é a variável `KC_BOOTSTRAP_ADMIN_PASSWORD`, em **Environment** do serviço `caminho-remoto-keycloak` no Render. Copie pelo botão de copiar, em vez de digitar. As contas ficam no realm `caminho-remoto`, em **Users**. O Claude não entra nesse console, porque não digita senhas.
-- **Ao juntar o PR da foto na API,** o Render passa a aplicar o `render.yaml` também na API (variáveis `SPRING_PROFILES_ACTIVE` e `BANCO_*`) e publica a API de novo. Depois do deploy, confira no log da API que não apareceu o aviso "Não foi possível preparar o banco de dados".
+- **O Jooble tem limite de pedidos por dia.** Em 06/12/2026, a chave estourou o limite (`429 Daily request limit exceeded`), e o site ficou sem vagas. Desde então, a API guarda as vagas no banco e só busca de novo a cada semana e meia. Evite rodar a API desta máquina com a chave à toa: cada partida sem vagas guardadas é uma busca nova.
+- **Ao juntar o PR da foto na API,** o Render passou a aplicar o `render.yaml` também na API (variáveis `SPRING_PROFILES_ACTIVE` e `BANCO_*`). Feito em 06/12/2026: no deploy, a API conectou no Postgres sem o aviso "Não foi possível preparar o banco de dados".
 - O tema de login publicado vem da `main` do front, no build da imagem do Keycloak. Depois de mudar o tema, faça **Manual Deploy** do `caminho-remoto-keycloak` no Render.
 - Prévias da Vercel (branches) usam a mesma API e o mesmo Keycloak do site publicado. O login numa prévia volta para o site publicado, não para a prévia.
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
@@ -80,7 +81,7 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Próximos passos sugeridos
 
-1. Juntar os PRs da branch `foto-de-perfil` (API e front), conferir o deploy no Render e enviar uma foto no site publicado.
+1. Juntar os PRs das branches `vagas-guardadas` (API) e `vagas-semana-e-meia` (front). Quando o limite do Jooble voltar, conferir no log da API "Vagas atualizadas" e, depois que ela dormir e acordar, "Vagas guardadas no banco". Enviar uma foto de perfil no site publicado.
 2. Decidir o que fazer com a API e o Keycloak que dormem no plano gratuito (três saídas acima).
 3. Antes de 05/01/2027, trocar o banco do Keycloak e da API (o Postgres gratuito vence, com as contas e as fotos).
 4. "Esqueci minha senha" e confirmação de e-mail no Keycloak publicado: dependem de um servidor de e-mail.

@@ -41,7 +41,7 @@ export async function buscarPrimeirasVagas(
   return { situacao: 'encontradas', vagas }
 }
 
-/** Uma vaga. "removida" quando ela saiu do catálogo (a API troca o catálogo a cada 6 horas). */
+/** Uma vaga. "removida" quando ela saiu do catálogo (a API troca o catálogo a cada semana e meia). */
 export async function buscarVagaPorId(id: string): Promise<ResultadoDaVaga> {
   try {
     const resposta = await pedirParaAApi(`/vagas/${encodeURIComponent(id)}`)

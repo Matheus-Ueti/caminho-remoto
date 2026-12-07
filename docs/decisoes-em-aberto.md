@@ -40,7 +40,7 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 
 - [ ] A API no plano gratuito do Render dorme sem visitas e leva cerca de 1 minuto para acordar. Saídas: o site guardar a última lista de vagas, um acesso automático a cada 10 minutos ou o plano pago (detalhes em `contexto/07-pendencias.md`)
 - [ ] Domínio próprio para o site (hoje `caminho-remoto.vercel.app`)
-- [ ] Banco do Keycloak: o Postgres gratuito do Render vence em 05/01/2027 e é apagado 14 dias depois, com as contas e as fotos de perfil. Antes disso: um plano pago do banco no Render ou outro Postgres
+- [ ] Banco do Keycloak e da API: o Postgres gratuito do Render vence em 05/01/2027 e é apagado 14 dias depois, com as contas e as fotos de perfil. Antes disso: um plano pago do banco no Render ou outro Postgres
 
 ## Surgidas durante o design (05/12/2026)
 
@@ -65,7 +65,7 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 - [ ] Formulários de adicionar e editar experiência, formação e idioma no currículo: não foram desenhados. Hoje os botões avisam que ainda não estão disponíveis
 - [ ] Botão "Mostrar senha" no tema do Keycloak: precisa de JavaScript, e o tema combinado é só FreeMarker e CSS
 - [ ] "Abrir conta de login" leva ao console de conta do Keycloak (`NEXT_PUBLIC_CONTA_DE_LOGIN_URL`). Confirmar se as pessoas devem usar essa tela para trocar e-mail e senha
-- [ ] Ativar o tema no realm: incluir `"loginTheme": "caminho-remoto"` em `keycloak/realm-caminho-remoto.json` (repositório da API)
+- [x] Ativar o tema no realm: feito. O `keycloak/realm-caminho-remoto.json` da API já traz `"loginTheme": "caminho-remoto"`, também no Keycloak publicado
 - [ ] "Baixar PDF" do certificado abre a impressão do navegador (como no front antigo). Confirmar se basta ou se o PDF deve ser gerado
 
 ## Depende de mudança na API

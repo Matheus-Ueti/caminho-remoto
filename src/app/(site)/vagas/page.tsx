@@ -9,12 +9,13 @@ import { FormularioDeBusca } from '@/componentes/vagas/FormularioDeBusca'
 import { PainelDeFiltros } from '@/componentes/vagas/PainelDeFiltros'
 import { CarregandoVagas, ResultadoDaBusca } from '@/componentes/vagas/ResultadoDaBusca'
 import { SugestoesDeBusca } from '@/componentes/vagas/SugestoesDeBusca'
+import { FREQUENCIA_DAS_VAGAS } from '@/configuracao/site'
 import { lerFiltros, montarEnderecoDasVagas } from '@/servicos/filtrosDeVagas'
 import estilos from './page.module.css'
 
 export const metadata: Metadata = {
   title: 'Vagas home office',
-  description: 'Vagas de trabalho remoto do Brasil todo, atualizadas a cada 6 horas.',
+  description: `Vagas de trabalho remoto do Brasil todo, atualizadas ${FREQUENCIA_DAS_VAGAS}.`,
 }
 
 interface Propriedades {
@@ -27,7 +28,7 @@ export default async function PaginaDasVagas({ searchParams }: Propriedades) {
   return (
     <>
       <section aria-labelledby="titulo-vagas" className={`${estilos.topo} limite-do-site`}>
-        <Anotacao>atualizadas a cada 6 horas</Anotacao>
+        <Anotacao>atualizadas {FREQUENCIA_DAS_VAGAS}</Anotacao>
         <h1 id="titulo-vagas" className={estilos.titulo}>
           Vagas home office
         </h1>

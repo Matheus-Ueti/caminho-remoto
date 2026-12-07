@@ -8,6 +8,7 @@ import { EsqueletoDasVagasRecentes, VagasRecentes } from '@/componentes/inicio/V
 import { Carimbo } from '@/componentes/ui/Carimbo'
 import { TituloDeSecao } from '@/componentes/ui/Titulos'
 import { CartaoDeVideo } from '@/componentes/videos/CartaoDeVideo'
+import { FREQUENCIA_DAS_VAGAS } from '@/configuracao/site'
 import { buscarCursos } from '@/servicos/cursos'
 import { buscarVideos } from '@/servicos/videos'
 
@@ -26,7 +27,7 @@ export default async function PaginaInicial() {
       >
         <TituloDeSecao
           id="titulo-vagas"
-          anotacao="atualizadas a cada 6 horas"
+          anotacao={`atualizadas ${FREQUENCIA_DAS_VAGAS}`}
           titulo="Vagas home office recentes"
           acao={{ texto: 'Ver todas as vagas', endereco: '/vagas' }}
         />

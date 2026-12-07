@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { estiloDaMontagem } from '@/componentes/ui/estiloDaMontagem'
 import { Fita } from '@/componentes/ui/Fita'
 import { TituloDeSecao } from '@/componentes/ui/Titulos'
+import { FREQUENCIA_DAS_VAGAS } from '@/configuracao/site'
 import estilos from './ComoFunciona.module.css'
 import secao from './Secao.module.css'
 
@@ -14,7 +15,7 @@ const PASSOS = [
     corDoTexto: '#474d53',
     fita: { tipo: 1, largura: 118, rotacao: -3 },
     titulo: 'Veja vagas remotas',
-    texto: 'Vagas home office do Brasil todo, atualizadas a cada 6 horas.',
+    texto: `Vagas home office do Brasil todo, atualizadas ${FREQUENCIA_DAS_VAGAS}.`,
   },
   {
     papel: 'papel-azul',

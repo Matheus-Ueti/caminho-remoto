@@ -26,7 +26,7 @@ export type ResultadoDasVagas =
   | { situacao: 'nenhum-resultado' }
   | { situacao: 'fora-do-ar' }
 
-/** Resposta de uma vaga. "removida": saiu do catálogo, que é trocado a cada 6 horas (404 na API). */
+/** Resposta de uma vaga. "removida": saiu do catálogo, que é trocado a cada semana e meia (404 na API). */
 export type ResultadoDaVaga =
   | { situacao: 'encontrada'; vaga: Vaga }
   | { situacao: 'removida' }

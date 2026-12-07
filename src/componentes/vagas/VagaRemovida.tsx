@@ -3,6 +3,7 @@ import { Icone } from '@/componentes/ui/Icone'
 import { Selo } from '@/componentes/ui/Selo'
 import { FormularioDeBusca } from '@/componentes/vagas/FormularioDeBusca'
 import { OutrasVagas } from '@/componentes/vagas/OutrasVagas'
+import { FREQUENCIA_DAS_VAGAS } from '@/configuracao/site'
 import estilos from './DetalheDaVaga.module.css'
 
 /**
@@ -18,8 +19,8 @@ export function VagaRemovida() {
         </Selo>
         <h1 className={estilos.tituloRemovida}>Esta vaga não está mais disponível</h1>
         <p className={estilos.textoRemovida}>
-          As vagas mudam a cada 6 horas e esta saiu da lista. Faça uma nova busca ou veja as vagas
-          mais recentes.
+          As vagas mudam {FREQUENCIA_DAS_VAGAS} e esta saiu da lista. Faça uma nova busca ou veja as
+          vagas mais recentes.
         </p>
         <FormularioDeBusca
           id="busca-removida"
