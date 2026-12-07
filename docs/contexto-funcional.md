@@ -28,7 +28,7 @@ Este documento descreve o que o front faz e como ele conversa com a API. Não te
 | Área | Situação hoje | Onde a lógica roda |
 | --- | --- | --- |
 | Login e contas | Real | API + Keycloak |
-| Vagas | Real (cerca de 200) | API |
+| Vagas | Real (cerca de 200), buscadas no Jooble a cada semana e meia e guardadas no banco da API (desde 06/12/2026) | API |
 | Cursos | Mock | front |
 | Compra | Simulada, sem pagamento | servidor do front |
 | Foto de perfil | Real, desde 06/12/2026 | API + banco |
@@ -156,7 +156,7 @@ O front novo manteve esse comportamento, com as mudanças das notas das seções
 - Cartão de vaga: título, empresa, selo "Home office", contrato (CLT ou PJ, só quando a palavra aparece no título ou no resumo) e salário, quando informado.
 - Detalhe: título, empresa, local, selo "100% remota", salário, resumo, vídeos ligados à vaga e o botão "Candidatar-se no site da vaga", que abre o `link`.
 - Se a API falhar ou não houver vagas, aparece o aviso "As vagas estão sendo atualizadas". Erro e lista vazia aparecem iguais.
-- O catálogo é trocado a cada 6 h. Um `id` antigo passa a dar 404.
+- O catálogo é trocado a cada 6 h. Um `id` antigo passa a dar 404. (Desde 06/12/2026, a cada semana e meia, com as vagas guardadas no banco da API.)
 
 ### 5.3 Cursos (mock)
 

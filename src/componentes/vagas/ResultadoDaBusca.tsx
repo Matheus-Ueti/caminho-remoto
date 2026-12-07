@@ -116,7 +116,7 @@ export async function ResultadoDaBusca({ filtros }: Propriedades) {
           nivelDoTitulo="h3"
           imagem="icone-vaga"
           titulo="As vagas estão sendo atualizadas"
-          texto="O catálogo de vagas é atualizado a cada 6 horas. Volte daqui a pouco."
+          texto="Estamos buscando as vagas de novo. Volte daqui a pouco."
         />
       </>
     )

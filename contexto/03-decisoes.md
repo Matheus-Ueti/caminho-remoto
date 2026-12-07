@@ -16,6 +16,7 @@
 | Testes automatizados (06/12/2026) | Todo teste automatizado fica no projeto. Bibliotecas escolhidas: **Vitest** (com Testing Library e jsdom) e **Playwright** |
 | Vagas no site publicado (06/12/2026) | **Hospedar a API Java no Render**, no plano gratuito, e apontar a Vercel para ela. A outra opção, buscar as vagas direto no Jooble pela Vercel, foi descartada: repetiria no front o que a API já faz, e o login vai precisar da API hospedada de qualquer jeito |
 | Login no site publicado (06/12/2026) | "Va testando e completando ate a autenticação dar certo ... faça as coisas sem a minha permissao". Feito com o Keycloak e um banco Postgres no Render (plano gratuito) e a Vercel repassando `/api` para a API. O domínio próprio continua em aberto |
+| Vagas (06/12/2026) | "Nao precisa atualizar a api a cada 6 horas, pode ser a cada uma semana e meia". Para valer de verdade no Render (a API começa do zero cada vez que acorda), as vagas passaram a ficar guardadas no banco da API |
 | Foto de perfil (06/12/2026) | Guardar a foto no banco de dados. Escolhido: o Postgres do Render que já existia para o Keycloak, numa área só da API (`api`). Bibliotecas aprovadas na API: `spring-boot-starter-jdbc`, o driver do PostgreSQL e o H2 |
 
 As perguntas do plano ficaram assim, todas provisórias:

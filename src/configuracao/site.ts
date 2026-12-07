@@ -7,5 +7,8 @@ export const DESCRICAO_DO_SITE =
 /** Endereço deste front. A API só aceita chamadas e redirecionamentos de http://localhost:3000. */
 export const ENDERECO_DO_SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
-/** O catálogo de vagas é trocado pela API a cada 6 horas. */
-export const HORAS_ENTRE_ATUALIZACOES_DAS_VAGAS = 6
+/**
+ * De quanto em quanto tempo a API busca vagas novas: uma semana e meia (`vagas.intervalo-de-atualizacao`
+ * no application.properties da API). Se mudar lá, mude este texto.
+ */
+export const FREQUENCIA_DAS_VAGAS = 'a cada semana e meia'

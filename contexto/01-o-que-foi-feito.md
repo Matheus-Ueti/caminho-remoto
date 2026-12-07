@@ -24,13 +24,13 @@ Em 06/12/2026 vieram mais sete: as animações da página inicial (e a versão s
 | Parte | Situação |
 | --- | --- |
 | Login, cadastro e saída | De verdade: Keycloak pela API. Testado em 06/12/2026 com o Keycloak 26.8.2, a API Java e o site, e automatizado em `testes/login-real/` |
-| Vagas | De verdade: API (Jooble). Busca, filtros e páginas funcionando, testados com a API falsa e, em 06/12/2026, com a API de verdade e a chave da Jooble (200 vagas). No site publicado, vêm da API no Render |
+| Vagas | De verdade: API (Jooble). Busca, filtros e páginas funcionando, testados com a API falsa e, em 06/12/2026, com a API de verdade e a chave da Jooble (200 vagas). No site publicado, vêm da API no Render. Desde 06/12/2026, a API busca no Jooble só a cada semana e meia e guarda as vagas no banco |
 | Site publicado | Vercel, com as vagas e o login de verdade pela API e pelo Keycloak no Render (plano gratuito: os dois dormem sem visitas e levam cerca de 1 minuto para acordar). O banco do Keycloak é o Postgres gratuito do Render, que vence em 05/01/2027 |
 | Cursos e vídeos | Dados de exemplo, com o selo "Exemplo" |
 | Compra | Demonstração: registra a venda na memória do servidor, sem cobrança e sem dados de cartão |
 | Afiliados | Funcionando, com dados na memória do servidor (somem quando ele reinicia) e o afiliado reconhecido por cookie |
 | Área do aluno | Protegida no navegador. Nome e e-mail vêm do login, e a foto de perfil, do banco da API; cursos, pontos, certificados, o resto do perfil e o currículo são exemplos |
-| Foto de perfil | De verdade: enviar, usar a câmera, trocar e remover em `/perfil`, guardada no banco da API (H2 nesta máquina, Postgres no Render). Testada em 06/12/2026 com a API falsa e com a API Java e o Keycloak de verdade. No site publicado, entra quando os PRs da branch `foto-de-perfil` forem juntados |
+| Foto de perfil | De verdade: enviar, usar a câmera, trocar e remover em `/perfil`, guardada no banco da API (H2 nesta máquina, Postgres no Render). Testada em 06/12/2026 com a API falsa e com a API Java e o Keycloak de verdade. Juntada na `main` em 06/12/2026 (PR #7 do front e #5 da API); no Render, a API conectou no Postgres sem avisos. Falta alguém enviar uma foto no site publicado |
 | Tema do Keycloak | Testado num Keycloak de verdade em 06/12/2026 (as quatro telas, no computador e em 390 px) |
 | Testes automatizados | Vitest (135 testes de unidade) e Playwright (22 no navegador, com a API falsa, e o login real com a foto de perfil), em `testes/` |
 
@@ -46,6 +46,6 @@ Em 06/12/2026 vieram mais sete: as animações da página inicial (e a versão s
 
 A `main` dos dois repositórios é o que a Vercel e o Render publicam.
 
-Front (`Matheus-Ueti/caminho-remoto`): PR #1 (animações), #2 (movimento reduzido suave), #3 (login e testes), #4 (login no site publicado), #5 e #6 (documentação do login publicado), todos juntados. A foto de perfil está na branch `foto-de-perfil`, com PR aberto à espera do merge.
+Front (`Matheus-Ueti/caminho-remoto`): PR #1 (animações), #2 (movimento reduzido suave), #3 (login e testes), #4 (login no site publicado), #5 e #6 (documentação do login publicado) e #7 (foto de perfil), todos juntados. As vagas a cada semana e meia estão na branch `vagas-semana-e-meia`, com PR aberto.
 
-API (`Matheus-Ueti/caminho-remoto-api`): PR #1 (front novo e hospedagem no Render), #2 (Keycloak e banco no Render), #3 (Keycloak sem o modo cluster) e #4 (documentação e filtro de publicação do Keycloak), juntados. A foto de perfil está na branch `foto-de-perfil`, com PR aberto. O serviço `caminho-remoto-api` do Render publica a `main`.
+API (`Matheus-Ueti/caminho-remoto-api`): PR #1 (front novo e hospedagem no Render), #2 (Keycloak e banco no Render), #3 (Keycloak sem o modo cluster) #4 (documentação e filtro de publicação do Keycloak) e #5 (foto de perfil), juntados. As vagas guardadas no banco estão na branch `vagas-guardadas`, com PR aberto. O serviço `caminho-remoto-api` do Render publica a `main`.
