@@ -2,6 +2,8 @@
 
 Para cada rota: de onde veio o desenho, os componentes principais, os estados e de onde vêm os dados. Os arquivos de desenho estão em `docs/design/telas-fonte/`.
 
+O cabeçalho de todas as telas tem a casinha que leva ao início (no celular, o item "Início" do menu). O nome do site não é link (07/12/2026).
+
 ## Públicas — `src/app/(site)/`
 
 | Rota | Desenho | Componentes | Estados | Dados |

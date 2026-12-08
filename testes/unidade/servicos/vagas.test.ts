@@ -1,6 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buscarPrimeirasVagas, buscarVagaPorId, buscarVagas } from '@/servicos/vagas'
+import {
+  buscarPrimeirasVagas,
+  buscarVagaPorId,
+  buscarVagas,
+  VALIDADE_DA_LISTA_DE_VAGAS_EM_SEGUNDOS,
+} from '@/servicos/vagas'
 import { criarVaga, criarVagas } from '../ajudantes/vaga'
+
+// Fora de uma página do Next não há requisição: o `connection()` vira uma promessa resolvida.
+vi.mock('next/server', () => ({ connection: vi.fn(async () => undefined) }))
 
 // As vagas vêm da API pelo `fetch`. Aqui o `fetch` é trocado por respostas prontas.
 function simularApi(resposta: Response | Error) {
@@ -26,13 +34,30 @@ describe('buscarVagas', () => {
     expect(await buscarVagas()).toEqual({ situacao: 'encontradas', vagas })
   })
 
-  it('manda a busca para a API, codificada no endereço, sem guardar cópia', async () => {
+  it('pede o catálogo inteiro e deixa o Next guardar a última lista', async () => {
     const fetchFalso = simularApi(respostaJson([criarVaga()]))
     await buscarVagas('dados & análise')
     expect(fetchFalso).toHaveBeenCalledWith(
-      'http://localhost:8080/vagas?busca=dados%20%26%20an%C3%A1lise',
-      expect.objectContaining({ cache: 'no-store', signal: expect.any(AbortSignal) }),
+      'http://localhost:8080/vagas',
+      expect.objectContaining({
+        cache: 'force-cache',
+        next: { revalidate: VALIDADE_DA_LISTA_DE_VAGAS_EM_SEGUNDOS },
+        signal: expect.any(AbortSignal),
+      }),
     )
+  })
+
+  it('filtra pelo título como a API: contém o texto, sem diferenciar maiúsculas', async () => {
+    const vagas = [
+      criarVaga({ id: 'jooble-1', titulo: 'Analista de Dados Júnior' }),
+      criarVaga({ id: 'jooble-2', titulo: 'Atendente de suporte', resumo: 'Trabalho com dados' }),
+      criarVaga({ id: 'jooble-3', titulo: 'CIENTISTA DE DADOS' }),
+    ]
+    simularApi(respostaJson(vagas))
+    const resultado = await buscarVagas('dados')
+    expect(resultado.situacao).toBe('encontradas')
+    if (resultado.situacao !== 'encontradas') return
+    expect(resultado.vagas.map((vaga) => vaga.id)).toEqual(['jooble-1', 'jooble-3'])
   })
 
   it('separa "nenhum resultado" de "fora do ar"', async () => {
@@ -63,19 +88,19 @@ describe('buscarPrimeirasVagas', () => {
 })
 
 describe('buscarVagaPorId', () => {
-  it('devolve a vaga, com o id codificado no endereço', async () => {
+  it('acha a vaga no catálogo guardado', async () => {
     const vaga = criarVaga({ id: 'jooble--501' })
-    const fetchFalso = simularApi(respostaJson(vaga))
+    const fetchFalso = simularApi(respostaJson([criarVaga({ id: 'jooble-1' }), vaga]))
     expect(await buscarVagaPorId('jooble--501')).toEqual({ situacao: 'encontrada', vaga })
-    expect(fetchFalso.mock.calls[0]?.[0]).toBe('http://localhost:8080/vagas/jooble--501')
+    expect(fetchFalso.mock.calls[0]?.[0]).toBe('http://localhost:8080/vagas')
   })
 
-  it('404 quer dizer que a vaga saiu do catálogo', async () => {
-    simularApi(respostaJson({}, 404))
+  it('fora do catálogo quer dizer que a vaga saiu dele', async () => {
+    simularApi(respostaJson(criarVagas(3)))
     expect(await buscarVagaPorId('jooble-9999')).toEqual({ situacao: 'removida' })
   })
 
-  it('outros erros e falta de resposta são "fora do ar"', async () => {
+  it('erros e falta de resposta são "fora do ar"', async () => {
     simularApi(respostaJson({}, 503))
     expect(await buscarVagaPorId('jooble-1')).toEqual({ situacao: 'fora-do-ar' })
 

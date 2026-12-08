@@ -35,6 +35,19 @@ test('a busca da página inicial leva à lista de vagas com o texto', async ({ p
   ).toBeVisible()
 })
 
+test('o ícone de início leva à página inicial, e o nome do site não é link', async ({ page }) => {
+  await page.goto('/vagas')
+  const cabecalho = page.getByRole('banner')
+  await expect(cabecalho.getByRole('link', { name: /Caminho Remoto/ })).toHaveCount(0)
+
+  const inicio = cabecalho.getByRole('link', { name: 'Início', exact: true })
+  await expect(inicio).not.toHaveAttribute('aria-current', 'page')
+  await inicio.click()
+
+  await expect(page).toHaveURL(/\/$/)
+  await expect(inicio).toHaveAttribute('aria-current', 'page')
+})
+
 test('"Entrar" e "Criar conta" levam ao login pela API', async ({ page }) => {
   await page.goto('/')
   const cabecalho = page.getByRole('banner')

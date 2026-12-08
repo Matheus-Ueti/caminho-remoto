@@ -46,19 +46,15 @@ Para testar a página expirada e o erro do login, é preciso o Keycloak de verda
 3. Sem a chave `JOOBLE_API_KEY`, a API sobe mas devolve lista vazia: o site mostra "As vagas estão sendo atualizadas".
 4. `npm.cmd run dev`, e abra http://localhost:3000. A porta precisa ser a 3000.
 
-Nesta máquina, o Java não está no PATH, e a chave não fica salva no Windows. O Keycloak 26.8.2 está em `ProjetoClaudio/keycloak` (baixado em 06/12/2026), com o tema de login em `keycloak/themes/caminho-remoto`. O Keycloak e a API rodam com o JDK 25 que o IntelliJ baixou; ele também compila e roda a API, que pede Java 21. No PowerShell, na pasta `caminho-remoto-api`:
+Nesta máquina, o Java não está no PATH, e a chave não fica salva no Windows. O Keycloak 26.8.2 está em `ProjetoClaudio/keycloak` (baixado em 06/12/2026), com o tema de login em `keycloak/themes/caminho-remoto`. Desde 07/12/2026, os scripts da API acham sozinhos o JDK 25 que o IntelliJ baixou (ele também compila e roda a API, que pede Java 21) e ligam o PostgreSQL desta máquina (seção abaixo). No PowerShell, na pasta `caminho-remoto-api`, cada um no seu terminal:
 
 ```powershell
 # Terminal 1: Keycloak na porta 8180 (console: admin / admin, só para desenvolvimento)
-$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-25"
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
 .\keycloak\iniciar-keycloak.cmd
 
-# Terminal 2: API na porta 8080
-$env:JAVA_HOME = "$env:USERPROFILE\.jdks\openjdk-25"
-$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+# Terminal 2: API na porta 8080. A chave só para buscar vagas novas: o Jooble tem limite de pedidos por dia
 $env:JOOBLE_API_KEY = "sua-chave-do-jooble-brasil"
-.\mvnw.cmd spring-boot:run
+.\iniciar-api.cmd
 ```
 
 O log da API mostra `Vagas atualizadas: 200` quando a chave funciona. O do Keycloak mostra `Listening on: http://localhost:8180`; na primeira vez ele também importa o realm `caminho-remoto`, já com o tema.
@@ -69,6 +65,50 @@ Testado em 06/12/2026, sem mudar nada no front:
 - criar conta, entrar, senha errada, sair, página expirada e erro, com o tema do site.
 
 Depois de mudar o tema de login, copie a pasta de novo para o Keycloak (comando em `tema-keycloak/README.md`).
+
+## Banco desta máquina (PostgreSQL)
+
+Desde 07/12/2026, o Keycloak e a API desta máquina guardam tudo num PostgreSQL 17 local, como no Render: as contas e as senhas (Keycloak), as fotos de perfil e as vagas guardadas (API).
+
+| O quê | Onde |
+| --- | --- |
+| Programa (PostgreSQL 17.12 e pgAdmin 9.19) | `ProjetoClaudio/postgres/pgsql` |
+| Dados | `ProjetoClaudio/postgres/dados` |
+| Log | `ProjetoClaudio/postgres/log/postgres.log` |
+| Usuários e senhas | `ProjetoClaudio/postgres/acesso.txt` (fora do Git: não compartilhe) |
+| Scripts | `caminho-remoto-api/postgres/` |
+| Endereço | `localhost`, porta 5432, banco `keycloak`. Só aceita conexões deste computador |
+
+Usuários do banco:
+
+- `postgres`: o administrador, para ver e mexer em tudo;
+- `keycloak`: o que o Keycloak e a API usam, com o mesmo nome do Render.
+
+Scripts, na pasta `caminho-remoto-api`:
+
+```powershell
+.\postgres\abrir-pgadmin.cmd      # liga o banco, se preciso, e abre o pgAdmin
+.\postgres\iniciar-postgres.cmd   # liga o banco, que fica ligado em segundo plano
+.\postgres\parar-postgres.cmd     # desliga o banco
+.\postgres\preparar-postgres.cmd  # só numa máquina nova: cria o banco, as senhas e o acesso do pgAdmin
+```
+
+O `iniciar-keycloak.cmd` e o `iniciar-api.cmd` ligam o banco sozinhos. Depois de reiniciar o Windows, o banco fica desligado até um deles (ou o `iniciar-postgres.cmd`) rodar.
+
+**Ver e gerenciar:**
+
+- **pgAdmin:** o servidor "Caminho Remoto (local)" já está cadastrado e entra sem pedir senha. Em **Databases › keycloak › Schemas**, a área `public` tem as tabelas do Keycloak (as contas ficam em `user_entity`), e a `api`, as da API (`foto_de_perfil`, `vaga` e `busca_de_vagas`). Para consultar, clique com o botão direito no banco › **Query Tool**.
+- **Contas, logins e senhas das pessoas:** no console do Keycloak (http://localhost:8180, `admin` / `admin`), realm `caminho-remoto` › **Users**. Lá dá para criar, desativar e apagar contas e trocar senhas (aba **Credentials** › **Reset password**). Não mude senhas direto no banco: o Keycloak guarda só o hash delas.
+- **Senha dos usuários do banco:** no pgAdmin, **Login/Group Roles** › o usuário › **Properties** › **Definition**. Depois, atualize o `acesso.txt` e o `%APPDATA%\postgresql\pgpass.conf`, senão o Keycloak, a API e o pgAdmin não entram.
+- **Backup:** no pgAdmin, botão direito no banco `keycloak` › **Backup...** (o pgAdmin já traz o `pg_dump`).
+
+**Antes (até 06/12/2026):** o Keycloak guardava as contas no H2 dele (`ProjetoClaudio/keycloak/data/h2`), e a API, no H2 da pasta `dados/`. Os dois continuam lá, sem uso. As 6 contas antigas eram de teste e não foram levadas.
+
+**Numa máquina nova:** baixe o zip do PostgreSQL 17 para Windows em https://www.enterprisedb.com/download-postgresql-binaries, extraia em `ProjetoClaudio/postgres` (para ficar `postgres/pgsql/bin/postgres.exe`) e rode `.\postgres\preparar-postgres.cmd` uma vez. Não precisa ser administrador.
+
+Testado em 07/12/2026: o Keycloak criou as tabelas e importou o realm no PostgreSQL; a API subiu com o perfil `postgres` e criou a área `api`; o `npm run teste:login` passou, com a conta gravada no banco.
+
+Este banco só existe nesta máquina. O site publicado continua com o Postgres do Render.
 
 ## Site publicado (Vercel + Render)
 
@@ -101,7 +141,7 @@ Variáveis na Vercel (Production e Preview, tipo Config):
   KEYCLOAK=https://caminho-remoto-keycloak.onrender.com/realms/caminho-remoto npm run teste:login
   ```
   Cada execução cria uma conta de teste `@example.com` no Keycloak publicado. Esse teste digita uma senha num site em produção: quem roda é o dono, não o Claude.
-- **Plano gratuito:** a API e o Keycloak dormem depois de 15 minutos sem visitas e levam cerca de 1 minuto para acordar. Nesse tempo, o site mostra "Não conseguimos carregar as vagas agora" e o login demora.
+- **Plano gratuito:** a API e o Keycloak dormem depois de 15 minutos sem visitas e levam cerca de 1 minuto para acordar (medido em 07/12/2026: 73 s a API e 84 s o Keycloak). Desde 07/12/2026, o site mostra a última lista de vagas guardada nesse tempo, e o pedido em segundo plano acorda a API. "Não conseguimos carregar as vagas agora" só aparece se não houver lista guardada (por exemplo, se o cache da Vercel for limpo). O login ainda demora nesse tempo.
 - As sessões ficam na memória da API: quando ela dorme ou é publicada de novo, quem estava logado precisa entrar outra vez (a conta continua no Keycloak).
 - A API publica sozinha a cada push na `main` dela; o Keycloak, só quando a pasta `keycloak/` muda. Cada publicação reinicia o serviço, e quem estiver no meio do login cai de volta no início. Depois de um merge na API, espere o deploy terminar antes de testar o login.
 - **O Postgres gratuito do Render vence em 05/01/2027** (30 dias depois de criado) e é apagado 14 dias depois, com as contas do Keycloak. Antes disso, é preciso passar para um plano pago ou para outro banco Postgres. As fotos de perfil ficam no mesmo banco (área `api`) e vão junto.
@@ -210,4 +250,5 @@ Feito no Chrome com o Keycloak 26.8.2, a API Java e o site em desenvolvimento, e
 - **Vagas com "Não conseguimos carregar as vagas agora":** mesma causa.
 - **Só aparecem esmaecer e escrita, e a colagem fica parada:** o sistema está pedindo movimento reduzido, e o site mostra a versão suave. No Windows, é a opção Configurações → Acessibilidade → Efeitos visuais → "Efeitos de animação". Para ver a versão completa sem mudar o sistema, use o DevTools (Rendering → `prefers-reduced-motion` → `no-preference`).
 - **"Next.js static paths worker exited with code: 3221225794":** o servidor de desenvolvimento perdeu o terminal de onde foi aberto (o terminal foi fechado, mas o processo continuou) e não consegue mais abrir os processos de que precisa. Pare o processo da porta 3000 (veja o primeiro item) e rode `npm.cmd run dev` num terminal novo.
+- **O Keycloak ou a API não acham o banco:** rode `.\postgres\iniciar-postgres.cmd` na pasta `caminho-remoto-api` e confira se ele diz "ligado". Se não ligar, o motivo está em `ProjetoClaudio/postgres/log/postgres.log`. Outro PostgreSQL instalado pode estar usando a porta 5432.
 - **`npm run lint` acusa `␍` em arquivos que você não mexeu:** os arquivos ficaram com CRLF, e o Biome exige LF. Desde 06/12/2026, o `.gitattributes` faz o git gravar sempre LF, mesmo com `core.autocrlf=true`. Numa cópia que já estava com CRLF, `npm.cmd run format` regrava os arquivos com LF, sem mudar o conteúdo.

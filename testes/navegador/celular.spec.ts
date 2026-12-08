@@ -15,6 +15,18 @@ test('a página inicial cabe na largura do celular', async ({ page }) => {
   await semRolagemParaOLado(page)
 })
 
+test('o menu do celular leva ao início pelo item com a casinha', async ({ page }) => {
+  await page.goto('/vagas')
+  await page.getByRole('button', { name: 'Abrir menu' }).tap()
+
+  const menu = page.getByRole('navigation', { name: 'Menu' })
+  await menu.getByRole('link', { name: 'Início' }).tap()
+
+  await expect(page).toHaveURL(/\/$/)
+  await expect(menu).toBeHidden()
+  await semRolagemParaOLado(page)
+})
+
 test('o menu do topo abre e fecha pelo botão', async ({ page }) => {
   await page.goto('/')
   const botao = page.getByRole('button', { name: 'Abrir menu' })

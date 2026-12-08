@@ -207,3 +207,50 @@ O dono juntou os PRs da foto de perfil e avisou que o site estava sem nenhuma va
 | Front: "atualizadas a cada 6 horas" virou "atualizadas a cada semana e meia" | O texto fica num lugar só (`FREQUENCIA_DAS_VAGAS`, em `configuracao/site.ts`). A lista vazia agora diz "Estamos buscando as vagas de novo. Volte daqui a pouco." |
 
 O site só volta a ter vagas quando o limite do Jooble voltar. A partir daí, a busca fica guardada, e acordar a API não gasta mais pedidos.
+
+## 14. Ícone de início, vagas sem esperar a API e banco nesta máquina (07/12/2026)
+
+O dono pediu: "ao invés da tela de início ser clicar em cima do Caminho Remoto, quero que você crie um ícone de início" e "arrume um banco isolado que eu tenha acesso, e consiga gerenciar login, senha etc. Baixe ele no meu computador se possível e arrume o ambiente ... tenha acesso total". No meio do trabalho vieram mais três pedidos: "arrume a api lá dentro da aplicação no Render ... ela não tá funcionando lá, se puder arrumar eu aceito", "a api não tá retornando lá no vercel, tente arrumar isso" e "vai colocando isso no contexto do docs".
+
+**Ícone de início**
+
+| Passo | Resultado |
+| --- | --- |
+| A casinha (`casa`, que já existia no `Icone`) num círculo de 44 px, primeiro item do menu do computador, com `aria-label="Início"` | Preenchida de mostarda na página inicial (`aria-current="page"`) |
+| No celular, um botão a mais não cabia ao lado do nome, de "Entrar" e do menu em 360 px | "Início", com a casinha, virou o primeiro item do menu do celular |
+| O nome "Caminho Remoto" deixou de ser link | `MarcaDoSite` perdeu a opção `link` |
+| A 800 px, o nome e "Criar conta" quebravam linha. Antes da casinha, já quebravam entre 761 e 815 px | Entre 761 e 960 px, o menu e o nome ficam mais juntos, e o cabeçalho cabe numa linha a partir de 761 px |
+| Testes | 1 novo no computador e 1 no celular |
+
+**A API "sem conexão" no site publicado**
+
+| Passo | Resultado |
+| --- | --- |
+| `curl` na API e no Keycloak do Render | Os dois responderam, mas em 73 s e 84 s: estavam dormindo (plano gratuito). O site espera 8 s e mostrava "Não conseguimos carregar as vagas agora". Acordada, a API devolveu as 200 vagas guardadas no banco, e `/api/vagas` na Vercel respondeu em 0,3 s |
+| Das três saídas de `07-pendencias.md`, a recomendada, e a única grátis que dá para fazer sem o dono: **o site guarda a última lista de vagas** | `servicos/vagas.ts` pede `/vagas` com `cache: 'force-cache'` e validade de 30 minutos. O Next mostra a lista guardada na hora e, passada a validade, pede outra em segundo plano, sem o limite de 8 s: esse pedido acorda a API e guarda a lista nova. Se a API não responder, a lista antiga continua |
+| A busca pelo título e a vaga por id saem da mesma lista, como a API faz | Um item só no cache (143 KB, abaixo do limite de 2 MB por item), em vez de um por busca |
+| `connection()` antes do pedido | `/`, `/vagas` e `/vagas/[id]` continuam montadas a cada visita (ƒ no build): o Next não guarda uma página com o aviso de "fora do ar" |
+| Testes | 136 de unidade e 24 no navegador passando |
+
+**Banco nesta máquina**
+
+| Passo | Resultado |
+| --- | --- |
+| A conta do Windows não é administradora, e não há Docker | PostgreSQL portátil (zip oficial da EDB), sem instalar serviço, como o Keycloak em `ProjetoClaudio/keycloak` |
+| PostgreSQL 17.12 (a linha que o Keycloak 26 suporta), com o pgAdmin 9.19 junto | Em `ProjetoClaudio/postgres` (386 MB baixados), com a assinatura digital da EnterpriseDB conferida |
+| `caminho-remoto-api/postgres/preparar-postgres.cmd`, uma vez | Senhas sorteadas, banco em `postgres/dados` (só `localhost`, sempre com senha, ordem alfabética do português), usuário e banco `keycloak` iguais aos do Render, senhas em `postgres/acesso.txt` e no pgpass do Windows, e o servidor "Caminho Remoto (local)" já cadastrado no pgAdmin |
+| `iniciar-postgres.cmd`, `parar-postgres.cmd` e `abrir-pgadmin.cmd` | O banco liga em cerca de 1 s e roda numa janela escondida: não desliga quando o terminal do Keycloak fecha ou recebe Ctrl+C |
+| `keycloak/iniciar-keycloak.cmd` e o novo `iniciar-api.cmd` | Com o banco preparado, ligam o banco e usam ele; sem ele, continuam com o H2. Os dois acham sozinhos o JDK 25 do IntelliJ |
+| Keycloak no PostgreSQL | Criou as tabelas (101) e importou o realm em 51 s |
+| API no PostgreSQL | Subiu com o perfil `postgres` e criou a área `api` (`foto_de_perfil`, `vaga` e `busca_de_vagas`). Sem a chave do Jooble, ficou sem vagas, como esperado |
+| `npm run teste:login` com o Keycloak, a API e o site desta máquina | Passou: a conta de teste e o hash da senha ficaram no PostgreSQL |
+| As 6 contas do Keycloak antigo (H2) eram todas de teste (`@example.com`) | Não foram levadas. O H2 continua em `keycloak/data/h2` |
+
+Problemas no caminho:
+
+| Problema | Correção |
+| --- | --- |
+| O `Start-Process -Wait` do PowerShell esperava também o próprio banco, e o preparo nunca terminava | `-PassThru` e `WaitForExit()`, que esperam só o `pg_ctl` |
+| No terminal do Claude, o `cmd` não procura scripts na pasta atual | O `iniciar-api.cmd` chama o `mvnw.cmd` pelo caminho completo. No terminal do dono, os dois jeitos funcionam |
+| O `next build` com outra pasta de build reescreveu o `tsconfig.json` | Desfeito com `git checkout` (problema conhecido, em `03-decisoes.md`) |
+| A conexão do GitHub (MCP) falhou com "Authorization header is badly formatted", e não há GitHub CLI nesta máquina | O envio foi feito pelo `git`, com as credenciais do Windows |

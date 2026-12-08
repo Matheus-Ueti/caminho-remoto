@@ -6,6 +6,8 @@ Criar a pasta `projetosClaudio` dentro de `C:\Users\Mathe\Desktop\ProjetoClaudio
 
 Em 06/12/2026 vieram mais sete: as animações da página inicial (e a versão suave para quem usa movimento reduzido), a ligação com a API Java de verdade, o login com o Keycloak, os testes automatizados, o site publicado com as vagas de verdade, o login funcionando no site publicado e a foto de perfil guardada no banco de dados. O passo a passo está em `02-linha-do-tempo.md`.
 
+Em 07/12/2026 vieram mais quatro: o ícone de início no cabeçalho, um banco de dados nesta máquina que o dono consiga ver e gerenciar, a API "sem conexão" no site publicado e manter este contexto atualizado durante o trabalho.
+
 ## A entrega
 
 - **Onde está:** `C:\Users\Mathe\Desktop\ProjetoClaudio\projetosClaudio\caminho-remoto`.
@@ -32,7 +34,10 @@ Em 06/12/2026 vieram mais sete: as animações da página inicial (e a versão s
 | Área do aluno | Protegida no navegador. Nome e e-mail vêm do login, e a foto de perfil, do banco da API; cursos, pontos, certificados, o resto do perfil e o currículo são exemplos |
 | Foto de perfil | De verdade: enviar, usar a câmera, trocar e remover em `/perfil`, guardada no banco da API (H2 nesta máquina, Postgres no Render). Testada em 06/12/2026 com a API falsa e com a API Java e o Keycloak de verdade. Juntada na `main` em 06/12/2026 (PR #7 do front e #5 da API); no Render, a API conectou no Postgres sem avisos. Falta alguém enviar uma foto no site publicado |
 | Tema do Keycloak | Testado num Keycloak de verdade em 06/12/2026 (as quatro telas, no computador e em 390 px) |
-| Testes automatizados | Vitest (135 testes de unidade) e Playwright (22 no navegador, com a API falsa, e o login real com a foto de perfil), em `testes/` |
+| Ícone de início | A casinha no cabeçalho leva ao início (no celular, o item "Início" do menu). O nome do site deixou de ser link (07/12/2026) |
+| Vagas no site publicado | O servidor do site guarda a última lista por 30 minutos e a mostra enquanto a API acorda no Render (07/12/2026) |
+| Banco nesta máquina | PostgreSQL 17 portátil em `ProjetoClaudio/postgres`, com o pgAdmin. O Keycloak e a API locais guardam nele as contas, as fotos e as vagas. Testado com o login real (07/12/2026) |
+| Testes automatizados | Vitest (136 testes de unidade) e Playwright (24 no navegador, com a API falsa, e o login real com a foto de perfil), em `testes/` |
 
 ## Checagens
 
@@ -42,10 +47,10 @@ Em 06/12/2026 vieram mais sete: as animações da página inicial (e a versão s
 - `npm run teste` e `npm run teste:navegador`: todos passando (desde 06/12/2026). Com a máquina carregada, o `teste:navegador` passou com 4 testes ao mesmo tempo (`npx playwright test --workers=4`); com os 8 do padrão, alguns estouraram o tempo (veja `06-como-rodar-e-testar.md`).
 - Testes no navegador, no computador e em 390 e 360 px, com a API falsa (detalhes em `06-como-rodar-e-testar.md`).
 
-## Branches (06/12/2026)
+## Branches (07/12/2026)
 
 A `main` dos dois repositórios é o que a Vercel e o Render publicam.
 
-Front (`Matheus-Ueti/caminho-remoto`): PR #1 (animações), #2 (movimento reduzido suave), #3 (login e testes), #4 (login no site publicado), #5 e #6 (documentação do login publicado) e #7 (foto de perfil), todos juntados. As vagas a cada semana e meia estão na branch `vagas-semana-e-meia`, com PR aberto.
+Front (`Matheus-Ueti/caminho-remoto`): PR #1 (animações), #2 (movimento reduzido suave), #3 (login e testes), #4 (login no site publicado), #5 e #6 (documentação do login publicado) e #7 (foto de perfil) e #8 (vagas a cada semana e meia), todos juntados. O ícone de início e as vagas guardadas no site estão na branch `icone-de-inicio-e-cache-das-vagas` (07/12/2026).
 
-API (`Matheus-Ueti/caminho-remoto-api`): PR #1 (front novo e hospedagem no Render), #2 (Keycloak e banco no Render), #3 (Keycloak sem o modo cluster) #4 (documentação e filtro de publicação do Keycloak) e #5 (foto de perfil), juntados. As vagas guardadas no banco estão na branch `vagas-guardadas`, com PR aberto. O serviço `caminho-remoto-api` do Render publica a `main`.
+API (`Matheus-Ueti/caminho-remoto-api`): PR #1 (front novo e hospedagem no Render), #2 (Keycloak e banco no Render), #3 (Keycloak sem o modo cluster) #4 (documentação e filtro de publicação do Keycloak) e #5 (foto de perfil) e #6 (vagas guardadas no banco), juntados. Os scripts do PostgreSQL desta máquina estão na branch `postgres-local` (07/12/2026). O serviço `caminho-remoto-api` do Render publica a `main`.

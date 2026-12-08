@@ -43,7 +43,7 @@ Todas as rotas da tabela abaixo existem desde 05/12/2026. As telas sem desenho a
 
 ## Serviços (as telas só falam com eles)
 
-- `vagas.ts`: `buscarVagas(busca?)` e `buscarVagaPorId(id)`. A resposta separa quatro casos: vagas encontradas, nenhum resultado, vaga removida (404) e API fora do ar.
+- `vagas.ts`: `buscarVagas(busca?)` e `buscarVagaPorId(id)`. A resposta separa quatro casos: vagas encontradas, nenhum resultado, vaga removida (404) e API fora do ar. Desde 07/12/2026, guarda a última lista da API por 30 minutos (cache do Next) e tira dela a busca e a vaga por id.
 - `filtrosDeVagas.ts`: detecta contrato (CLT ou PJ) e nível (estágio, júnior, pleno) por palavras no título e no resumo, e o estado pelo campo `local` ("Cidade, UF"; "Brasil" vale para todos). Filtra e pagina de 20 em 20.
 - `autenticacao.ts`: `buscarUsuarioLogado()` (no navegador, com `credentials: 'include'`) e os endereços de entrar, criar conta e sair.
 - `cursos.ts`, `videos.ts`, `aluno.ts`: `// MOCK:` com os dados do apêndice do contexto.

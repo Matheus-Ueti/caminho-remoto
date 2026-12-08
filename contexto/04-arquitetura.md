@@ -72,13 +72,13 @@ rota (src/app)  →  componente (src/componentes)  →  serviço (src/servicos) 
 | --- | --- | --- |
 | Site | `npm run dev`, porta 3000 | Vercel: https://caminho-remoto.vercel.app (publica a `main`; as outras branches viram prévias) |
 | API | Porta 8080 (`./mvnw spring-boot:run`) | Render, plano gratuito: https://caminho-remoto-api.onrender.com (branch `main`) |
-| Keycloak | Porta 8180 (`ProjetoClaudio/keycloak`) | Render, plano gratuito: https://caminho-remoto-keycloak.onrender.com, com banco Postgres do Render |
-| Banco da API (fotos de perfil) | H2 na pasta `dados/` da API, criado sozinho | O Postgres do Render (o mesmo do Keycloak), na área `api` |
+| Keycloak | Porta 8180 (`ProjetoClaudio/keycloak`), com as contas no PostgreSQL desta máquina | Render, plano gratuito: https://caminho-remoto-keycloak.onrender.com, com banco Postgres do Render |
+| Banco (contas do Keycloak, fotos e vagas da API) | PostgreSQL 17 portátil em `ProjetoClaudio/postgres` (porta 5432, só `localhost`): banco `keycloak`, com as áreas `public` (Keycloak) e `api` (API). Sem ele preparado, o H2 de cada um | O Postgres do Render, com os mesmos nomes |
 | Jooble | Chamado pela API, com a chave em `JOOBLE_API_KEY` | O mesmo, com a chave nas variáveis do Render |
 
 - O endereço da API para o navegador vem de `NEXT_PUBLIC_API_URL` (padrão `http://localhost:8080`). Na Vercel, é `/api`: o navegador fala com o próprio site, que repassa para o Render (`rewrites` em `next.config.ts`). Por ser `NEXT_PUBLIC_`, entra no site no build.
 - O servidor do site usa `API_URL` quando ela existe (na Vercel, o endereço do Render), e `NEXT_PUBLIC_API_URL` quando não. A mesma `API_URL` liga o repasse de `/api`.
-- As vagas são pedidas pelo servidor do site (na Vercel, pelas funções dela), com limite de 8 s (`TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS`). Passou disso, a tela diz que as vagas não carregaram.
+- As vagas são pedidas pelo servidor do site (na Vercel, pelas funções dela), e a última lista fica guardada por 30 minutos (cache do Next). Passada a validade, a guardada aparece na hora e uma nova é pedida em segundo plano. O limite de 8 s (`TEMPO_MAXIMO_DE_ESPERA_DA_API_EM_MS`) só vale quando ainda não há lista guardada: passou disso, a tela diz que as vagas não carregaram.
 - O login usa o endereço do navegador. No site publicado, ele passa por `/api`, e assim o cookie da sessão (`JSESSIONID`) fica sendo do próprio site. Por isso, links para a API são `<a>` comuns, nunca o `<Link>` do Next, que carrega o endereço antes do clique (e carregar `/api/auth/sair` encerraria a sessão).
 
 ## Fluxos
@@ -115,7 +115,7 @@ As páginas de aluno, perfil, currículo e pontos são componentes de cliente qu
 
 1. `/vagas` lê busca, filtros e página do endereço (`lerFiltros`).
 2. O topo (título, busca, sugestões) e o painel de filtros aparecem na hora. A lista fica num `Suspense` com a chave igual ao endereço, então o esqueleto aparece a cada mudança.
-3. `ResultadoDaBusca` chama `buscarVagas(busca)` na API, aplica `filtrarVagas` e `paginar` (20 por página) e escolhe o estado: lista, nenhum resultado, filtros sem resultado, catálogo vazio ou fora do ar.
+3. `ResultadoDaBusca` chama `buscarVagas(busca)`, que filtra pelo título a lista guardada (ou pede uma à API, se ela não existe), aplica `filtrarVagas` e `paginar` (20 por página) e escolhe o estado: lista, nenhum resultado, filtros sem resultado, catálogo vazio ou fora do ar.
 4. O painel de filtros (cliente) monta o novo endereço com `montarEnderecoDasVagas` e navega com `router.push`.
 
 ### Afiliados
@@ -158,5 +158,5 @@ As páginas de aluno, perfil, currículo e pontos são componentes de cliente qu
 - Biome com o preset recomendado, `noExplicitAny` como erro e imports organizados. Não confere `docs/`, `public/` nem arquivos `.md`.
 - Nenhum `.js`, `.jsx`, `.mjs` ou `.cjs` escrito por nós. Nenhum `any`.
 - **Testes de unidade (Vitest, `npm run teste`):** utilitários, filtros e páginas de vagas, serviços de vagas, login, foto de perfil, cursos, afiliados e compras (com `fetch`, cookies e `redirect` simulados), as ações dos formulários, o link curto `/s/[codigo]` e componentes (escrita à mão, paginação, cartão de vaga, sessão e proteção da área do aluno).
-- **Testes no navegador (Playwright, `npm run teste:navegador`):** início, busca e filtros de vagas, vaga e vaga removida, 404, UTM do curso, login simulado e proteção da área do aluno, foto de perfil (enviar, recarregar, remover e arquivo recusado), o ciclo inteiro do afiliado, movimento reduzido (nada se desloca) e o celular (menu, filtros, sem rolagem para o lado).
+- **Testes no navegador (Playwright, `npm run teste:navegador`):** início, ícone de início (no computador e no menu do celular), busca e filtros de vagas, vaga e vaga removida, 404, UTM do curso, login simulado e proteção da área do aluno, foto de perfil (enviar, recarregar, remover e arquivo recusado), o ciclo inteiro do afiliado, movimento reduzido (nada se desloca) e o celular (menu, filtros, sem rolagem para o lado).
 - **Login real (Playwright, `npm run teste:login`):** criar conta, enviar a foto de perfil, sair, senha errada, entrar e ver a foto de novo, com o Keycloak, a API e o site rodando.
