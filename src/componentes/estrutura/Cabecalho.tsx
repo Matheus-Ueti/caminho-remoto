@@ -15,6 +15,9 @@ import {
 import { inicial, primeiroNome } from '@/utilitarios/texto'
 import estilos from './Cabecalho.module.css'
 
+// A página inicial tem um ícone próprio (a casinha), pedido do dono em 07/12/2026: o nome do site deixou de ser link.
+const INICIO = '/'
+
 const LINKS_PRINCIPAIS = [
   { rotulo: 'Vagas', endereco: '/vagas' },
   { rotulo: 'Cursos', endereco: '/cursos' },
@@ -49,12 +52,22 @@ export function Cabecalho() {
   const logado = sessao.situacao === 'logado' ? sessao.usuario : undefined
   // Enquanto a API não responde, não mostra nem "Entrar" nem o nome, para não mostrar a informação errada.
   const sessaoConhecida = sessao.situacao !== 'carregando'
+  const noInicio = caminho === INICIO
 
   return (
     <header className={`${estilos.cabecalho} limite-do-site`}>
-      <MarcaDoSite link />
+      <MarcaDoSite />
 
       <nav aria-label="Principal" className={`${estilos.navegacao} ${estilos.soNoComputador}`}>
+        <Link
+          href={INICIO}
+          className={estilos.inicio}
+          aria-label="Início"
+          title="Início"
+          aria-current={noInicio ? 'page' : undefined}
+        >
+          <Icone nome="casa" espessura={2.2} />
+        </Link>
         {LINKS_PRINCIPAIS.map((link) => (
           <Link
             key={link.endereco}
@@ -110,6 +123,16 @@ export function Cabecalho() {
       {menuAberto && (
         <nav id={idDoMenu} aria-label="Menu" className={`${estilos.menuDoCelular} papel-branco`}>
           <ul className={estilos.listaDoCelular}>
+            <li>
+              <Link
+                href={INICIO}
+                className={estilos.itemDoCelular}
+                aria-current={noInicio ? 'page' : undefined}
+              >
+                <Icone nome="casa" />
+                Início
+              </Link>
+            </li>
             {LINKS_PRINCIPAIS.map((link) => (
               <li key={link.endereco}>
                 <Link

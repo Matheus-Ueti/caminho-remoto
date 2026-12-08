@@ -1,28 +1,18 @@
-import Link from 'next/link'
 import { Logo } from '@/componentes/ui/Logo'
 import { NOME_DO_SITE } from '@/configuracao/site'
 import estilos from './MarcaDoSite.module.css'
 
 interface Propriedades {
-  /** Com `link`, leva para a página inicial. */
-  link?: boolean
   pequena?: boolean
 }
 
-/** Logo + nome do site. */
-export function MarcaDoSite({ link = false, pequena = false }: Propriedades) {
+/** Logo + nome do site. Não é link: a página inicial tem o ícone de início no cabeçalho. */
+export function MarcaDoSite({ pequena = false }: Propriedades) {
   const classes = [estilos.marca, pequena && estilos.pequena].filter(Boolean).join(' ')
-  const conteudo = (
-    <>
+  return (
+    <span className={classes}>
       <Logo tamanho={pequena ? 26 : 32} />
       {NOME_DO_SITE}
-    </>
-  )
-  return link ? (
-    <Link href="/" className={classes}>
-      {conteudo}
-    </Link>
-  ) : (
-    <span className={classes}>{conteudo}</span>
+    </span>
   )
 }

@@ -16,8 +16,8 @@
   font-size: 16px;
 }
 
-/* Celular: o nome cabe numa linha ao lado de "Entrar" e do botão do menu. */
-@media (max-width: 420px) {
+/* Celular e computador estreito: o nome cabe numa linha ao lado do menu e dos botões do cabeçalho. */
+@media (max-width: 420px), (min-width: 761px) and (max-width: 960px) {
   .marca:not(.pequena) {
     gap: 8px;
     font-size: 19px;

@@ -19,6 +19,35 @@
   text-transform: uppercase;
 }
 
+/* Início: a casinha num círculo de 44 px, como os botões só com ícone do design. */
+.inicio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--cor-texto);
+  border-radius: 50%;
+  color: var(--cor-texto);
+  transition:
+    translate 0.15s ease,
+    scale 0.15s ease;
+}
+
+.inicio:hover {
+  translate: 0 -2px;
+}
+
+.inicio:active {
+  scale: 0.97;
+}
+
+/* Página atual: a casinha fica preenchida de mostarda, a cor do sublinhado dos outros itens. */
+.inicio[aria-current="page"] {
+  background: var(--cor-mostarda);
+}
+
 .linkDoMenu {
   display: inline-flex;
   align-items: center;
@@ -107,6 +136,7 @@
 .itemDoCelular {
   display: flex;
   align-items: center;
+  gap: 10px;
   min-height: 48px;
   padding: 0 12px;
   border-radius: 10px;
@@ -124,6 +154,18 @@
   height: 0;
   margin: 8px 6px;
   border-top: 1.5px dashed var(--cor-tracejado);
+}
+
+/* Computador estreito: com a casinha, o menu fica mais junto para o nome e "Criar conta" não quebrarem linha. */
+@media (min-width: 761px) and (max-width: 960px) {
+  .cabecalho {
+    gap: 10px;
+  }
+
+  .navegacao {
+    gap: 12px;
+    letter-spacing: 0.02em;
+  }
 }
 
 @media (max-width: 760px) {
