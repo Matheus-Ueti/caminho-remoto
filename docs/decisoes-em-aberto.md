@@ -8,7 +8,7 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 - [ ] Cursos só da plataforma ou também de outros produtores
 - [ ] Quais 2 ou 3 profissões entram no MVP
 - [ ] Regra para ligar vaga e curso (a página da vaga mostra um curso de exemplo no lugar dela)
-- [ ] Banco de dados definitivo. Provisório desde 06/12/2026: o Postgres gratuito do Render, para o Keycloak e para a foto de perfil (área `api`)
+- [ ] Banco de dados definitivo. Provisório desde 06/12/2026: o Postgres gratuito do Render, para o Keycloak e para a foto de perfil (área `api`). Na máquina de desenvolvimento, um PostgreSQL 17 portátil desde 07/12/2026
 - [ ] Manter o Keycloak ou trocar pelo Spring Authorization Server
 - [ ] Servidor de e-mail (libera "Esqueci minha senha" e a confirmação de e-mail)
 - [ ] Hospedagem. Provisória desde 06/12/2026, escolhida pelo dono: site na Vercel; API, Keycloak e banco no Render, no plano gratuito. Falta escolher a hospedagem definitiva
@@ -36,9 +36,15 @@ Nada desta lista pode ser decidido por quem programa. No código, marque cada po
 - [x] Login no site publicado: o dono pediu para fazer funcionar sem esperar a aprovação dele. Ficou **Keycloak e banco Postgres no Render** (plano gratuito) e **a Vercel repassando `/api` para a API** (`contexto/06-como-rodar-e-testar.md`, "Site publicado")
 - [x] Foto de perfil: **guardar no banco**, no Postgres do Render que já existia para o Keycloak, numa área só da API (`api`). Bibliotecas aprovadas na API: `spring-boot-starter-jdbc`, o driver do PostgreSQL e o H2
 
+## Decidido pelo dono em 07/12/2026
+
+- [x] Ícone de início no cabeçalho; o nome do site deixou de ser link
+- [x] Banco nesta máquina que o dono possa ver e gerenciar: **PostgreSQL 17 portátil, com o pgAdmin** (`contexto/06-como-rodar-e-testar.md`, "Banco desta máquina")
+- [x] API dormindo no site publicado ("se puder arrumar eu aceito"): feito com a saída recomendada, **o site guarda a última lista de vagas** (`contexto/03-decisoes.md`)
+
 ## Surgidas na publicação (06/12/2026)
 
-- [ ] A API no plano gratuito do Render dorme sem visitas e leva cerca de 1 minuto para acordar. Saídas: o site guardar a última lista de vagas, um acesso automático a cada 10 minutos ou o plano pago (detalhes em `contexto/07-pendencias.md`)
+- [ ] A API e o Keycloak no plano gratuito do Render dormem sem visitas e levam cerca de 1 minuto para acordar. As vagas já não esperam (07/12/2026), mas o login ainda espera. Saídas para o login: um acesso automático a cada 10 minutos ou o plano pago (detalhes em `contexto/07-pendencias.md`)
 - [ ] Domínio próprio para o site (hoje `caminho-remoto.vercel.app`)
 - [ ] Banco do Keycloak e da API: o Postgres gratuito do Render vence em 05/01/2027 e é apagado 14 dias depois, com as contas e as fotos de perfil. Antes disso: um plano pago do banco no Render ou outro Postgres
 

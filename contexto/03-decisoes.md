@@ -18,6 +18,9 @@
 | Login no site publicado (06/12/2026) | "Va testando e completando ate a autenticação dar certo ... faça as coisas sem a minha permissao". Feito com o Keycloak e um banco Postgres no Render (plano gratuito) e a Vercel repassando `/api` para a API. O domínio próprio continua em aberto |
 | Vagas (06/12/2026) | "Nao precisa atualizar a api a cada 6 horas, pode ser a cada uma semana e meia". Para valer de verdade no Render (a API começa do zero cada vez que acorda), as vagas passaram a ficar guardadas no banco da API |
 | Foto de perfil (06/12/2026) | Guardar a foto no banco de dados. Escolhido: o Postgres do Render que já existia para o Keycloak, numa área só da API (`api`). Bibliotecas aprovadas na API: `spring-boot-starter-jdbc`, o driver do PostgreSQL e o H2 |
+| Ícone de início (07/12/2026) | "Ao invés da tela de início ser clicar em cima do Caminho Remoto, quero que você crie um ícone de início". A casinha no cabeçalho leva ao início, e o nome do site deixou de ser link |
+| API dormindo no site publicado (07/12/2026) | "Arrume a api lá dentro da aplicação no Render ... se puder arrumar eu aceito" e "a api não tá retornando lá no vercel, tente arrumar isso". Feito com a saída recomendada de `07-pendencias.md`: o site guarda a última lista de vagas. As outras duas (acesso automático e plano pago) continuam possíveis para o login |
+| Banco nesta máquina (07/12/2026) | "Arrume um banco isolado que eu tenha acesso, e consiga gerenciar login, senha etc. Baixe ele no meu computador ... tenha acesso total". Feito com o PostgreSQL 17 portátil e o pgAdmin, sem instalar serviço (a conta do Windows não é administradora) |
 
 As perguntas do plano ficaram assim, todas provisórias:
 
@@ -151,6 +154,33 @@ Cada uma segue as regras do `CLAUDE.md`. Nenhuma decide um item em aberto.
 - **A porcentagem do perfil espera a foto carregar,** para não pular de 75% para 100% na tela.
 - **"Remover foto" foi decisão do Claude,** fora do pedido: sem ele, quem enviasse uma foto errada só poderia trocar, nunca apagar. Pode sair se o dono não quiser.
 - **"Usar a câmera" é um campo de arquivo com `capture="user"`:** no celular, abre a câmera da frente; no computador, abre a escolha de arquivo.
+
+### Ícone de início (07/12/2026)
+
+- **A casinha é o primeiro item do menu do computador,** num círculo de 44 px, como os botões só com ícone do design, com `aria-label="Início"` e `title`. Na página inicial, fica preenchida de mostarda (`aria-current="page"`), a cor do sublinhado dos outros itens.
+- **No celular, "Início" entrou no menu,** como primeiro item e com a casinha. Em 360 px, um botão a mais ao lado do nome, de "Entrar" e do menu não cabia.
+- **Entre 761 e 960 px, o menu e o nome ficam mais juntos** (12 px entre os itens e o nome em 19 px). Sem isso, o nome e "Criar conta" quebravam linha. Antes da casinha, já quebravam entre 761 e 815 px.
+
+### Vagas guardadas no site (07/12/2026)
+
+- **Cache do próprio Next** (`fetch` com `cache: 'force-cache'` e `next.revalidate`), sem biblioteca e sem banco no front.
+- **Validade de 30 minutos.** A API só troca as vagas a cada semana e meia. Passada a validade, a lista guardada aparece na hora e o Next pede outra em segundo plano ("stale-while-revalidate"). Só respostas 200 são guardadas: se a API não responder, a lista antiga continua.
+- **O limite de 8 s só vale quando não há lista guardada.** No pedido em segundo plano, o Next tira o `signal` (conferido em `next/dist/server/lib/patch-fetch.js`), então esse pedido espera a API acordar.
+- **Um item só no cache: o catálogo inteiro** (143 KB, abaixo do limite de 2 MB por item). A busca pelo título e a vaga por id saem dele, com a mesma regra da API: o título em minúsculas contém o texto em minúsculas. Com um item por busca, uma busca nova com a API dormindo ainda falharia.
+- **`connection()` antes do pedido,** para `/`, `/vagas` e `/vagas/[id]` continuarem montadas a cada visita. Sem isso, o Next poderia guardar a página inteira, inclusive com o aviso de "fora do ar". Nos testes de unidade, `next/server` é simulado.
+- **O login continua esperando o Keycloak e a API acordarem:** cerca de 1 minuto na primeira entrada depois de 15 minutos sem visitas. Só as vagas ficam guardadas.
+
+### Banco nesta máquina (07/12/2026)
+
+- **PostgreSQL, e não outro banco:** é o mesmo do Render, então o Keycloak e a API rodam aqui como lá (perfil `postgres` na API, `KC_DB=postgres` no Keycloak).
+- **Versão portátil (zip oficial da EDB), sem instalador e sem serviço do Windows,** porque a conta não é administradora. Fica em `ProjetoClaudio/postgres`, fora dos repositórios, como o Keycloak. A 17 é a linha que o Keycloak 26 suporta, e o zip já traz o pgAdmin 4.
+- **Mesmos nomes do Render:** banco `keycloak` e usuário `keycloak`, com as tabelas do Keycloak na área `public` e as da API na área `api`. O administrador do banco é o usuário `postgres`.
+- **Só aceita conexões do próprio computador** (`localhost`) e sempre pede senha (`scram-sha-256`). As senhas foram sorteadas pelo gerador seguro do Windows e ficam em `ProjetoClaudio/postgres/acesso.txt`, fora do Git, e no pgpass do Windows (`%APPDATA%\postgresql\pgpass.conf`), que o `psql` e o pgAdmin usam para entrar sem pedir senha.
+- **O banco roda numa janela escondida** (`Start-Process -WindowStyle Hidden`). Ligado no mesmo terminal do Keycloak, ele desligaria junto quando o Keycloak recebesse Ctrl+C.
+- **Os scripts ficam no repositório da API** (`postgres/` e `iniciar-api.cmd`), ao lado do `iniciar-keycloak.cmd`. O `iniciar-keycloak.cmd` e o `iniciar-api.cmd` ligam o banco sozinhos e, sem o banco preparado, continuam com o H2, como antes.
+- **Ordem alfabética do português** (ICU `pt-BR`) e textos em UTF-8.
+- **As contas do Keycloak antigo não foram levadas:** as 6 eram de teste (`@example.com`). O H2 continua em `ProjetoClaudio/keycloak/data/h2`, e as fotos e as vagas antigas, em `caminho-remoto-api/dados/`.
+- **Logins e senhas das pessoas são gerenciados pelo console do Keycloak,** não direto no banco: o Keycloak guarda só o hash da senha (tabela `credential`). No pgAdmin dá para ver as contas (`user_entity`), as fotos e as vagas.
 
 ### Ferramentas
 

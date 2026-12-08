@@ -17,7 +17,7 @@ O site abre em http://localhost:3000. A porta precisa ser a 3000: é a única qu
 
 > **PowerShell:** se aparecer "npm.ps1 não pode ser carregado porque a execução de scripts foi desabilitada", use `npm.cmd` no lugar de `npm` (ex.: `npm.cmd run dev`), ou rode no Prompt de Comando ou no Git Bash.
 
-Para as vagas e o login funcionarem, suba antes a API (porta 8080) e o Keycloak (porta 8180), como explica o README da API. Sem a API, o site abre do mesmo jeito e mostra o aviso de que as vagas não carregaram.
+Para as vagas e o login funcionarem, suba antes a API (porta 8080) e o Keycloak (porta 8180), como explica o README da API. Nesta máquina, os dois guardam os dados num PostgreSQL local (`contexto/06-como-rodar-e-testar.md`, "Banco desta máquina"). Sem a API, o site abre do mesmo jeito e mostra o aviso de que as vagas não carregaram.
 
 **Para só ver o site, sem a API:** rode `npm run api-falsa` num terminal e `npm run dev` em outro. A API falsa responde na porta 8080 com as vagas de exemplo do design, um login simulado e a foto de perfil guardada na memória (detalhes em `ferramentas/README.md`).
 
@@ -95,7 +95,7 @@ Regras de onde cada coisa vai:
 
 ## O que é de verdade e o que é exemplo
 
-- **De verdade:** login, cadastro e saída (Keycloak pela API), as vagas (Jooble pela API) e a foto de perfil (guardada no banco da API).
+- **De verdade:** login, cadastro e saída (Keycloak pela API), as vagas (Jooble pela API) e a foto de perfil (guardada no banco da API). O servidor do site guarda a última lista de vagas por 30 minutos, para continuar mostrando as vagas enquanto a API acorda.
 - **No site publicado** (https://caminho-remoto.vercel.app): as vagas e o login vêm da API e do Keycloak hospedados no Render, no plano gratuito. O navegador fala com a API por `/api`, e o site repassa. Detalhes em `contexto/06-como-rodar-e-testar.md`, "Site publicado".
 - **Em memória no servidor do front:** afiliados, links, cliques, vendas e comissões. Somem quando o servidor reinicia.
 - **Exemplo (com o selo "Exemplo"):** cursos, vídeos, matrículas, certificados, pontos, o resto do perfil e o currículo. Na área do aluno, o nome e o e-mail vêm do login, e a foto, do banco da API.

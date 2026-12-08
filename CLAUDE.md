@@ -41,6 +41,7 @@ A API (Java 21 + Spring Boot, porta 8080) e o Keycloak (porta 8180) já existem 
 - Login: "Entrar" leva o navegador para `{API}/oauth2/authorization/keycloak` (com `?cadastro=true` para criar conta); "Sair" leva para `{API}/auth/sair`. Os tokens nunca chegam ao navegador.
 - Quem está logado: `GET {API}/auth/eu` chamado **do navegador**, com `credentials: 'include'`. Proteja `/aluno` e as outras telas da área do aluno no navegador (em produção, o servidor do front não recebe o cookie `JSESSIONID`).
 - Site publicado: Vercel, com a API e o Keycloak no Render. Lá o navegador fala com a API por `/api` (`NEXT_PUBLIC_API_URL=/api`), e o site repassa para o Render (`API_URL`), porque o cookie da sessão não passa entre `vercel.app` e `onrender.com`. Endereços da API no navegador sempre por `ENDERECO_DA_API`, que pode ser relativo. Detalhes em `contexto/06-como-rodar-e-testar.md`, "Site publicado".
+- Vagas: o servidor do site guarda a última lista da API por 30 minutos (cache do Next, em `servicos/vagas.ts`) e, passada a validade, pede outra em segundo plano. Assim a página não depende da API acordada (ela dorme no plano gratuito do Render). A busca pelo título e a vaga por id saem dessa lista.
 - Rotas que precisam continuar com o mesmo endereço: `/`, `/aluno`, `/s/[codigo]`, `/cursos/[slug]` (aceitando os parâmetros UTM), `/entrar` e `/cadastro`.
 
 **Conteúdo** (seção 9 do contexto)

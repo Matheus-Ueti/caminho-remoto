@@ -2,7 +2,7 @@
 
 Conferido no código em 05/12/2026: front `caminho-remoto` (commit `ca5c227`) e API `caminho-remoto-api` (commit `6729d6b`), os dois de 11/11/2026.
 
-**Atualizado em 06/12/2026**, com o front novo pronto, o site publicado e a foto de perfil. As seções 2, 3, 8, 11 e 12 contam como está hoje. As seções 4 a 7 descrevem o **front antigo**, de onde veio o comportamento do novo; a seção 5.8 e as notas no fim das seções 7 e 8 dizem o que o novo faz diferente. O passo a passo do front novo está em `contexto/`.
+**Atualizado em 07/12/2026**, com o front novo pronto, o site publicado, a foto de perfil, as vagas guardadas no site e o PostgreSQL da máquina de desenvolvimento. As seções 2, 3, 8, 11 e 12 contam como está hoje. As seções 4 a 7 descrevem o **front antigo**, de onde veio o comportamento do novo; a seção 5.8 e as notas no fim das seções 7 e 8 dizem o que o novo faz diferente. O passo a passo do front novo está em `contexto/`.
 
 Este documento descreve o que o front faz e como ele conversa com a API. Não tem nada de visual: o visual está em `docs/design/`. O plano do front novo (stack, rotas e serviços) foi aprovado em 05/12/2026 e está em `plano-proposto.md`.
 
@@ -23,12 +23,12 @@ Este documento descreve o que o front faz e como ele conversa com a API. Não te
 | API | Java 21 e Spring Boot 4.1 | 8080 | `Matheus-Ueti/caminho-remoto-api` |
 | Login | Keycloak 26 (programa pronto; configuração no repositório da API) | 8180 | nenhum |
 | Fonte das vagas | Jooble Brasil, consumido pela API | — | — |
-| Banco (foto de perfil) | H2 na máquina de desenvolvimento; no Render, o mesmo Postgres do Keycloak, numa área só da API (`api`) | — | tabelas no repositório da API |
+| Banco (contas, foto de perfil e vagas guardadas) | PostgreSQL 17 na máquina de desenvolvimento, desde 07/12/2026 (antes, H2); no Render, o Postgres do Keycloak, com as tabelas da API numa área só dela (`api`) | 5432 | tabelas e scripts no repositório da API |
 
 | Área | Situação hoje | Onde a lógica roda |
 | --- | --- | --- |
 | Login e contas | Real | API + Keycloak |
-| Vagas | Real (cerca de 200), buscadas no Jooble a cada semana e meia e guardadas no banco da API (desde 06/12/2026) | API |
+| Vagas | Real (cerca de 200), buscadas no Jooble a cada semana e meia e guardadas no banco da API (desde 06/12/2026). O servidor do front guarda a última lista por 30 minutos (desde 07/12/2026) | API + servidor do front |
 | Cursos | Mock | front |
 | Compra | Simulada, sem pagamento | servidor do front |
 | Foto de perfil | Real, desde 06/12/2026 | API + banco |
@@ -148,7 +148,7 @@ O front novo manteve esse comportamento, com as mudanças das notas das seções
 
 ### 5.2 Vagas
 
-- Vêm da API, sem guardar cópia no front: cada página busca na hora.
+- Vêm da API, sem guardar cópia no front: cada página busca na hora. (No front novo, desde 07/12/2026, o servidor do site guarda a última lista por 30 minutos e a mostra enquanto a API acorda; veja `contexto/03-decisoes.md`.)
 - A busca do front leva para `/vagas?busca=texto`, que chama a API com o mesmo termo. A API procura só no título.
 - A paginação é feita no front: 20 por página. Um número de página fora do limite vira a primeira ou a última. Busca e página ficam no endereço.
 - Com busca, mostra quantas vagas encontrou. Sem resultado: "Nenhuma vaga com esse texto no título", com sugestão de outra palavra.
@@ -365,10 +365,10 @@ A lista fica em `decisoes-em-aberto.md`, com o que o dono já decidiu e o que su
 
 ## 12. Como rodar o backend
 
-Requisitos: JDK 21 ou mais novo e o Keycloak 26 extraído na pasta `keycloak`, ao lado da pasta da API (`ProjetoClaudio/keycloak`). O banco da foto de perfil é um H2 que a API cria sozinha na pasta `dados/`: não precisa instalar nada. Na máquina de desenvolvimento, o Java não está no PATH (veja `contexto/06-como-rodar-e-testar.md`).
+Requisitos: JDK 21 ou mais novo e o Keycloak 26 extraído na pasta `keycloak`, ao lado da pasta da API (`ProjetoClaudio/keycloak`). O banco é o PostgreSQL 17 portátil em `ProjetoClaudio/postgres` (`contexto/06-como-rodar-e-testar.md`, "Banco desta máquina"). Sem ele preparado, a API usa um H2 na pasta `dados/`, e o Keycloak, o H2 dele. Na máquina de desenvolvimento, o Java não está no PATH (veja `contexto/06-como-rodar-e-testar.md`).
 
 1. `caminho-remoto-api\keycloak\iniciar-keycloak.cmd` (porta 8180). Console em http://localhost:8180, usuário `admin` e senha `admin`, só nesta máquina. No Keycloak publicado, a senha é outra (`contexto/07-pendencias.md`, "Cuidados").
-2. Na pasta da API: `./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-Djavax.net.ssl.trustStoreType=Windows-ROOT"` (porta 8080). A opção é por causa do Avast.
+2. Na pasta da API: `iniciar-api.cmd` (porta 8080), que liga o banco, acha o JDK e passa a opção por causa do Avast. É o mesmo que `./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-Djavax.net.ssl.trustStoreType=Windows-ROOT"`.
 3. Suba o front na porta 3000 (`npm run dev`), ou mude os endereços da seção 3.4. Para ver o site sem a API, use a API falsa (`npm run api-falsa`, em `ferramentas/README.md`).
 
 - A chave do Jooble Brasil fica na variável `JOOBLE_API_KEY`. Sem ela, a API sobe normalmente e `/vagas` devolve uma lista vazia.

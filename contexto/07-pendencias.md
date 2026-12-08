@@ -18,10 +18,9 @@ A lista oficial de decisões em aberto é `docs/decisoes-em-aberto.md`. No códi
 - Hospedagem definitiva. Hoje é provisória: site na Vercel; API, Keycloak e o banco do Keycloak no Render, no plano gratuito.
 - **O banco do Keycloak e da API vence em 05/01/2027.** É o Postgres gratuito do Render, que dura 30 dias e é apagado 14 dias depois, com as contas e as fotos de perfil. Antes disso: um plano pago do banco no Render ou outro Postgres (só muda o `render.yaml` da API: as variáveis `KC_DB_*` do Keycloak e `BANCO_*` da API).
 - Domínio próprio para o site.
-- **A API e o Keycloak do site publicado dormem** depois de 15 minutos sem visitas, e quem chega nesse tempo vê "Não conseguimos carregar as vagas agora" por cerca de 1 minuto (e o login demora). As saídas apresentadas ao dono:
-  1. o site guarda a última lista de vagas e mostra ela enquanto a API acorda. É grátis e muda só `servicos/vagas.ts`, mas muda a decisão de buscar as vagas na hora, sem cópia no front (recomendada);
-  2. um acesso automático a cada 10 minutos para a API não dormir. É grátis, mas gasta quase todas as 750 horas mensais do plano gratuito do Render, que são somadas por conta (a conta já tem outro serviço gratuito);
-  3. o plano pago do Render, US$ 7 por mês: a API nunca dorme e sobe mais rápido.
+- **A API e o Keycloak do site publicado dormem** depois de 15 minutos sem visitas e levam cerca de 1 minuto para acordar. Desde 07/12/2026, o site guarda a última lista de vagas e a mostra nesse tempo: era a saída recomendada, e o dono pediu para arrumar. Continua em aberto o login, que ainda espera o Keycloak e a API acordarem. As saídas para ele:
+  1. um acesso automático a cada 10 minutos para a API e o Keycloak não dormirem. É grátis, mas os dois ligados o mês todo passam das 750 horas mensais do plano gratuito do Render, que são somadas por conta (a conta já tem outro serviço gratuito);
+  2. o plano pago do Render, US$ 7 por mês por serviço: não dorme e sobe mais rápido.
 
 ## Surgidas na construção
 
@@ -59,7 +58,7 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 ## Não testado
 
 - O login completo no site publicado, do começo ao fim, com uma conta de verdade: foi comprovado até o passo da senha (sessão pelo repasse, segredo aceito pelo Keycloak), e o resto é o mesmo código do ensaio local, que passou. Falta o dono entrar uma vez em https://caminho-remoto.vercel.app.
-- A foto de perfil e as vagas guardadas com o Postgres de verdade: a API conectou no Postgres do Render em 06/12/2026, mas ninguém enviou uma foto lá ainda, e as vagas guardadas só funcionam depois do merge da branch `vagas-guardadas` (testadas com o H2).
+- A foto de perfil no Postgres do Render: ninguém enviou uma foto no site publicado ainda. Com o PostgreSQL desta máquina, ela passou no teste do login real em 07/12/2026. As vagas guardadas funcionam no Render: em 07/12/2026, a API acordou com as 200 vagas do banco.
 - "Usar a câmera" num celular de verdade.
 - Celulares de verdade e leitores de tela.
 - "Esqueci minha senha" e a confirmação de e-mail, que dependem de um servidor de e-mail.
@@ -73,6 +72,8 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 - **Ao juntar o PR da foto na API,** o Render passou a aplicar o `render.yaml` também na API (variáveis `SPRING_PROFILES_ACTIVE` e `BANCO_*`). Feito em 06/12/2026: no deploy, a API conectou no Postgres sem o aviso "Não foi possível preparar o banco de dados".
 - O tema de login publicado vem da `main` do front, no build da imagem do Keycloak. Depois de mudar o tema, faça **Manual Deploy** do `caminho-remoto-keycloak` no Render.
 - Prévias da Vercel (branches) usam a mesma API e o mesmo Keycloak do site publicado. O login numa prévia volta para o site publicado, não para a prévia.
+- **O PostgreSQL desta máquina** (`ProjetoClaudio/postgres`) só existe aqui: o site publicado continua com o Postgres do Render, que vence em 05/01/2027. As senhas dele estão em `ProjetoClaudio/postgres/acesso.txt`. Não as coloque no Git.
+- O banco desta máquina desliga quando o Windows reinicia. O `iniciar-keycloak.cmd` e o `iniciar-api.cmd` ligam de novo.
 - A pasta do front antigo, `ProjetoClaudio\caminho-remoto`, ainda tem como `origin` o mesmo endereço do GitHub, que agora guarda este front. Não faça push de lá.
 - `docs/design/referencia-inspiracao.png` é a imagem de outra marca usada só como inspiração de estilo e foi junto para o GitHub. Se o repositório for público, avalie tirar.
 - A API falsa usa a porta 8080, a mesma da API de verdade. Pare uma antes de subir a outra. (Os testes no navegador usam a 8099 e não brigam com nenhuma das duas.)
@@ -81,9 +82,9 @@ Quando cada item da API existir, a mudança no front fica nos serviços:
 
 ## Próximos passos sugeridos
 
-1. Juntar os PRs das branches `vagas-guardadas` (API) e `vagas-semana-e-meia` (front). Quando o limite do Jooble voltar, conferir no log da API "Vagas atualizadas" e, depois que ela dormir e acordar, "Vagas guardadas no banco". Enviar uma foto de perfil no site publicado.
-2. Decidir o que fazer com a API e o Keycloak que dormem no plano gratuito (três saídas acima).
-3. Antes de 05/01/2027, trocar o banco do Keycloak e da API (o Postgres gratuito vence, com as contas e as fotos).
+1. Enviar uma foto de perfil no site publicado e entrar uma vez com uma conta de verdade.
+2. Decidir se o login também precisa parar de esperar a API e o Keycloak acordarem (as duas saídas acima). As vagas já não esperam.
+3. Antes de 05/01/2027, trocar o banco do Keycloak e da API (o Postgres gratuito vence, com as contas e as fotos). O PostgreSQL desta máquina não serve para o site publicado: o computador precisaria ficar ligado e aberto para a internet.
 4. "Esqueci minha senha" e confirmação de e-mail no Keycloak publicado: dependem de um servidor de e-mail.
 5. Rodar os testes num CI (GitHub Actions) a cada push, se o dono quiser.
 6. Mostrar ao dono as telas que não tinham desenho (cursos, curso, compra, vídeos e as de afiliado), como pede `docs/design/telas.md`.
